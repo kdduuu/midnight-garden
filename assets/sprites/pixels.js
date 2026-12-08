@@ -152,3 +152,89 @@ for(let outfit=0;outfit<2;outfit++)for(let d=0;d<3;d++)for(let frame=0;frame<3;f
  const pal=outfit?{...ART_PALETTE,G:'#2b3e4e',o:'#547081'}:ART_PALETTE;
  art('player'+outfit+d+frame,rows,pal);
 }
+
+// Larger, irregular boughs share a restricted warm palette with the rose borders.
+const BARK={...ART_PALETTE,m:'#231d24',r:'#39282a',s:'#745043',t:'#a36a48'};
+const AUTUMN={...ART_PALETTE,m:'#351d28',n:'#592733',o:'#82363d',p:'#b04b41',q:'#d67b54'};
+art('bough',[
+'...........mmmmm........',
+'.........mmnnnnmmm......',
+'.....mmmnnnooonnnmm.....',
+'...mmnnooopppooonnmm....',
+'..mnnooppqqppopooonnm...',
+'.mnnooppqqqppooopoonnm..',
+'.mnooppqppppooopppoonm..',
+'mnnooopppooopppqppoonnm.',
+'mnnooopooonooopppoonnnm.',
+'.mnnnoooonnoooppoonmm...',
+'..mmnnnoonmnnnooonnm....',
+'....mmnnnmmnnnoonnm.....',
+'.......mm...mmnnmm......',
+'..............mm........'],AUTUMN);
+art('boughShade',[
+'...........mmmmm........',
+'.........mmnnnnmmm......',
+'.....mmmnnnooonnnmm.....',
+'...mmnnooopppooonnmm....',
+'..mnnooppqqppopooonnm...',
+'.mnnooppqqqppooopoonnm..',
+'.mnooppqppppooopppoonm..',
+'mnnooopppooopppqppoonnm.',
+'mnnooopooonooopppoonnnm.',
+'.mnnnoooonnoooppoonmm...',
+'..mmnnnoonmnnnooonnm....',
+'....mmnnnmmnnnoonnm.....',
+'.......mm...mmnnmm......',
+'..............mm........'],{...AUTUMN,m:'#25202a',n:'#462631',o:'#682c37',p:'#8c3b3c',q:'#af5845'});
+art('trunk',[
+'.............rr.........','.............rs.........','...rr.......rss.....rr..',
+'....rs......rss....rs...','.....rs....rssr...rs....','......rss..rssr..rs.....',
+'.......rss.rssr.rs......','........rssrssrss.......','.........rsssssr........',
+'..........rsssr.........','..........rsssr.........','..........rsssr.........',
+'..........rsssr.........','..........rsssr.........','.........rssssr.........',
+'.........rssssr.........','.........rssssr.........','.........rssssr.........',
+'........rsssssr.........','.......rssrssssr........','.....rrssr.rssrrr.......',
+'...rrrssr...rrsrrr......','..rrr.........rrr.......'],BARK);
+art('fern',[
+'........i.......','.......iji......','..i....ji...i...','..ji...ji..ij...',
+'...ji..ji.iji...','i..iji.ji.ij...i','ij..ij.ji.ij..ji','iji..ijjiij..ji.',
+'.iji..ijjj..ij..','..ijjjijijjiji..','....ijjjjjji....','.......ih.......']);
+art('groundleaf',[
+'...h....h...','..hih..hih..','.hijiiihiih.','hiiijiiiiihh',
+'.hiijijiiih.','..hhiiihhh..','....hhh.....']);
+art('petals',[
+'..p...q...','...o......','......op..','..........','p......q..','...o......']);
+art('climbingRose',[
+'......i.....','....ji......','...ijii.....','.....i......','.....ipp....',
+'....hopqp...','...hoppop...','....hopo....','...h.i......','..ijhi......',
+'.ijjii......','..ihh.......','...h........','...hii......','..hijji.....',
+'..hiih......','...h........','....h.......','....hop.....','...hopqp....',
+'...hopo.....','...hh.......']);
+// A compact, readable 15 x 23 heroine: copper curls, lace collar, velvet dress.
+const newFront=[
+'.....mmmm......','....mttttm.....','...mtsuutsm....','..mtsuutttsm...',
+'..mtttyyttsm...','..mtxyyyyxtsm..','..mtybybyytm...','..mtyyyyyytm...',
+'..mttxyyxttm...','...mtsffstm....','...mGffGm......','..mGGfGGGm.....',
+'.myGGoGGGym....','.myGooGOGym....','..mGooGoGm.....','..mGooGoGm.....',
+'.mGoooGooGm....','.mGooGoGoGm....','mGoooGoooGGm...','mGffGffGffGm...',
+'.mmmmmmmmmm....','...mb..bm......','...bb..bb......'].map(r=>r.replace('O','o'));
+const newBack=[
+'.....mmmm......','....mttttm.....','...mtsuutsm....','..mtsuutttsm...',
+'..mttuutttsm...','..mtsuutttsm...','..mtsutsttsm...','..mtsutsttsm...',
+'..mtsutsttsm...','...mtsutstm....','...mttttm......','..mGGfGGGm.....',
+'.myGGoGGGym....','.myGooGoGym....','..mGooGoGm.....','..mGooGoGm.....',
+'.mGoooGooGm....','.mGooGoGoGm....','mGoooGoooGGm...','mGffGffGffGm...',
+'.mmmmmmmmmm....','...mb..bm......','...bb..bb......'];
+const newSide=[
+'.....mmmm......','....mttttm.....','...mtsuutsm....','..mtsuutttsm...',
+'..mtttyyttsm...','..mtsxyyyyxm...','..mtsybyyyxm...','..mtsy yyyyxm..'.replace(' ',''),
+'..mtsxyyxm.....','...mttsfm......','...mtsfGm......','..mGGfGGm......',
+'..mGGoGymm.....','..mGooGymm.....','..mGooGom......','..mGooGom......',
+'.mGoooGooGm....','.mGooGoGoGm....','.mGoooGooGm....','.mGffGffGGm....',
+'..mmmmmmmm.....','....mbbm.......','....bbbb.......'];
+for(let o=0;o<2;o++)for(let d=0;d<3;d++)for(let f=0;f<3;f++){
+ const rows=[newFront,newBack,newSide][d].slice();
+ if(f===1)rows.splice(-2,2,'...mb..bm......','..bb....bb.....');
+ if(f===2)rows.splice(-2,2,'....mbbm.......','....bbbb.......');
+ art('player'+o+d+f,rows,o?{...ART_PALETTE,G:'#293e51',o:'#527283'}:{...ART_PALETTE,G:'#402b3b',o:'#803444'});
+}
