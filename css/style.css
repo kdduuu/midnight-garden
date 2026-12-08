@@ -83,3 +83,8 @@ button:active,button.held{background:#602b39}
 /* Keep the letter writing comfortably centered on the paper. */
 .letter{display:flex;flex-direction:column;justify-content:center}.letter[hidden]{display:none}.letter h2{margin-bottom:.8em}.letter-actions{margin-top:clamp(8px,3cqw,25px)}
 @media(max-width:420px){.letter{justify-content:flex-start;padding-top:5%}.letter h2{margin-bottom:.55em}.letter-actions{margin-top:4px}}
+
+/* Estate opening: a brass-framed wine plaque, with room for the distant landscape. */
+.title-copy .start{position:relative;letter-spacing:.2em;border:1px solid #c0a08c;box-shadow:inset 0 0 0 2px #382337,inset 0 0 0 3px #795062,3px 3px #151827;padding:8px 15px;background:#54293e;color:#f0d9b3}
+.title-copy .start::before,.title-copy .start::after{content:"";position:absolute;top:50%;width:5px;height:5px;background:#c7ac8d;transform:translateY(-50%) rotate(45deg);border:1px solid #54293e}
+.title-copy .start::before{left:-4px}.title-copy .start::after{right:-4px}.title-copy .start span{color:#d6b79a}
