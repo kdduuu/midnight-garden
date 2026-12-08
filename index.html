@@ -18,13 +18,13 @@
         <button id="start" class="start" type="button"><span>◇</span> PLAY <span>◇</span></button>
       </div>
       <section id="envelope" class="envelope" aria-labelledby="envelope-heading" hidden>
-        <p class="scene-kicker">A LETTER BY MOONLIGHT</p><h2 id="envelope-heading">For Emily</h2>
-        <div class="envelope-object"><canvas id="letter-icon" width="160" height="100" aria-hidden="true"></canvas><button id="open-envelope" type="button" aria-label="Break the wax seal" title="Break the wax seal"></button></div>
+        <h2 id="envelope-heading" class="sr-only">For Emily</h2>
+        <div class="envelope-object"><canvas id="letter-icon" width="196" height="120" aria-hidden="true"></canvas><button id="open-envelope" type="button" aria-label="Break the wax seal" title="Break the wax seal"></button></div>
         <p class="seal-hint">Touch the wax seal.</p><button id="envelope-back" class="quiet" type="button">◂ BACK</button>
       </section>
       <section id="letter" class="letter" aria-labelledby="letter-heading" hidden>
-        <p class="letter-kicker">A LETTER BY MOONLIGHT</p><h2 id="letter-heading">Dear Emily,</h2>
-        <p>Tonight, a little world awaits you.</p><p>Follow the moonlight, and see where it leads.</p>
+        <h2 id="letter-heading" class="sr-only">Dear Emily,</h2>
+        <p class="letter-body sr-only">Tonight, a little world awaits you.</p><p class="letter-body sr-only">Follow the moonlight, and see where it leads.</p>
         <div class="letter-actions"><button id="letter-back" type="button">◂ BACK</button><button id="letter-begin" type="button">CONTINUE ▸</button></div>
       </section>
       <section id="prologue" class="prologue" aria-labelledby="prologue-heading" hidden>
@@ -40,6 +40,7 @@
 </main>
 <script src="assets/sprites/gothic-art.js"></script>
 <script src="assets/sprites/estate-art.js"></script>
+<script src="assets/sprites/stationery.js"></script>
 <script src="js/courtyard.js"></script>
 <script src="js/game.js"></script>
 </body>

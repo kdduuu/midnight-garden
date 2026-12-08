@@ -88,3 +88,16 @@ button:active,button.held{background:#602b39}
 .title-copy .start{position:relative;letter-spacing:.2em;border:1px solid #c0a08c;box-shadow:inset 0 0 0 2px #382337,inset 0 0 0 3px #795062,3px 3px #151827;padding:8px 15px;background:#54293e;color:#f0d9b3}
 .title-copy .start::before,.title-copy .start::after{content:"";position:absolute;top:50%;width:5px;height:5px;background:#c7ac8d;transform:translateY(-50%) rotate(45deg);border:1px solid #54293e}
 .title-copy .start::before{left:-4px}.title-copy .start::after{right:-4px}.title-copy .start span{color:#d6b79a}
+
+/* The stationery is native canvas art. Live controls sit outside the paper; copy remains accessible in the DOM. */
+.envelope{justify-content:flex-start;padding-top:20%;gap:1.4cqw}
+.envelope-object{width:56%;aspect-ratio:196/120;max-width:none}
+#open-envelope{left:42%;top:46%;width:16%;height:23%;min-width:30px;min-height:30px}
+#open-envelope:disabled{pointer-events:none;outline:none}
+.seal-hint{font-size:clamp(10px,2cqw,17px);color:#ecd8b4}
+.envelope .quiet{background:#382337;border:1px solid #9c766e;color:#e9d9b9;padding:5px 10px}
+.letter{position:absolute;inset:0;width:100%;height:100%;max-height:none;padding:0;margin:0;overflow:visible;display:block;pointer-events:none}
+.letter-actions{position:absolute;left:16%;right:16%;bottom:2.1%;margin:0;pointer-events:auto;align-items:center}
+.letter-actions button,.letter-actions #letter-back{background:#4d293e;border:1px solid #a17e72;color:#eed9b8;box-shadow:2px 2px #211b29;padding:4px 9px;font-size:clamp(9px,1.65cqw,15px)}
+.letter button:focus-visible{outline-color:#f4d5a4}
+@media(max-width:420px){.envelope{gap:1cqw}.letter-actions button,.letter-actions #letter-back{padding:3px 6px;font-size:9px}}
