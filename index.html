@@ -15,18 +15,33 @@
       <div class="title-copy">
         <small>A NOCTURNAL ADVENTURE</small>
         <h1><canvas id="title-logo" width="184" height="76" aria-hidden="true"></canvas><span class="sr-only">The Midnight Garden</span></h1>
-        <div class="hero-select">
-          <canvas id="skin-preview" width="24" height="32" aria-label="Selected outfit"></canvas>
-          <div class="hero-copy"><span>EMILY</span><button id="skin" class="skin" type="button" aria-label="Change outfit">◂ VELVET ▸</button></div>
-        </div>
-        <button id="start" class="start" type="button"><canvas id="letter-icon" width="24" height="17" aria-hidden="true"></canvas><span>OPEN LETTER ▸</span></button>
+        <button id="start" class="start" type="button">PLAY ▸</button>
       </div>
+      <section id="envelope" class="envelope" aria-labelledby="envelope-heading" hidden>
+        <p class="scene-kicker">A LETTER BY MOONLIGHT</p>
+        <h2 id="envelope-heading">For Emily</h2>
+        <button id="open-envelope" type="button"><canvas id="letter-icon" width="84" height="54" aria-hidden="true"></canvas><span>OPEN LETTER ▸</span></button>
+        <button id="envelope-back" class="quiet" type="button">◂ BACK</button>
+      </section>
       <section id="letter" class="letter" aria-labelledby="letter-heading" hidden>
         <p class="letter-kicker">A LETTER BY MOONLIGHT</p>
         <h2 id="letter-heading">Dear Emily,</h2>
-        <p>Beyond the gates, beneath the roses, a few lost melodies await you.</p>
-        <p>Follow the moonlight. The garden is yours to discover.</p>
-        <div class="letter-actions"><button id="letter-back" type="button">◂ BACK</button><button id="letter-begin" type="button">ENTER THE GARDEN ▸</button></div>
+        <p>Tonight, a little world awaits you.</p>
+        <p>Follow the moonlight, and see where it leads.</p>
+        <div class="letter-actions"><button id="letter-back" type="button">◂ BACK</button><button id="letter-begin" type="button">CONTINUE ▸</button></div>
+      </section>
+      <section id="prologue" class="prologue" aria-labelledby="prologue-heading" hidden>
+        <h2 id="prologue-heading">THE CASTLE GATES</h2>
+        <div class="prologue-box">
+          <div id="outfit-panel">
+            <div class="hero-select"><canvas id="skin-preview" width="24" height="32" aria-label="Selected outfit"></canvas><div class="hero-copy"><strong>EMILY</strong><span>Choose your outfit.</span><button id="skin" class="skin" type="button" aria-label="Change outfit">◂ VELVET ▸</button></div></div>
+            <div class="prologue-actions"><button id="prologue-back" class="quiet" type="button">◂ BACK</button><button id="prologue-next" type="button">CONTINUE ▸</button></div>
+          </div>
+          <div id="mission-panel" hidden>
+            <strong>EMILY</strong><p>I wanted to listen to my favorite albums, but they've gone missing. Will you help me find them?</p>
+            <div class="prologue-actions"><button id="mission-back" class="quiet" type="button">◂ BACK</button><button id="garden-preview" type="button">GARDEN PREVIEW ▸</button></div>
+          </div>
+        </div>
       </section>
     </div>
     <div class="dialog" id="dialog" hidden><strong id="speaker"></strong><div id="message"></div><button id="close" type="button">CONTINUE ▸</button></div>

@@ -43,26 +43,58 @@ for(const o of props){
 }
 const titleLayer=document.createElement('canvas');titleLayer.width=W;titleLayer.height=H;drawTitle(titleLayer.getContext('2d'));
 function preview(){const g=el('skin-preview').getContext('2d');g.clearRect(0,0,24,32);char(g,{x:12,y:27,dir:'down',walk:0,moving:false});}
-function render(){if(!started){ctx.drawImage(titleLayer,0,0);return;}ctx.drawImage(layer,0,0);let drawables=props.slice();drawables.push({y:disc.y+3,draw:vinyl},{y:P.y,draw:g=>char(g,P)});drawables.sort((a,b)=>a.y-b.y);for(let o of drawables)o.draw(ctx);for(let m of motes){let x=Math.round(m.x+Math.sin(anim*.45+m.p)*4),y=Math.round(m.y+Math.cos(anim*.35+m.p)*3);if(Math.sin(anim*1.7+m.p)>.18)rect(ctx,x,y,1,1,'#b7a795');}ctx.globalAlpha=1;let o=!found&&near(disc)?disc:near(sign)?sign:null;if(o&&!dialogue){let x=o.x,y=o.y-23;rect(ctx,x-5,y-5,11,10,'#1d1928');rect(ctx,x-4,y-6,9,1,'#bc92a2');rect(ctx,x-4,y+5,9,1,'#bc92a2');ctx.fillStyle='#efc7cb';ctx.font='8px monospace';ctx.textAlign='center';ctx.fillText('E',x,y+3);} }
+function render(){if(!started){drawOpening(ctx);return;}ctx.drawImage(layer,0,0);let drawables=props.slice();drawables.push({y:disc.y+3,draw:vinyl},{y:P.y,draw:g=>char(g,P)});drawables.sort((a,b)=>a.y-b.y);for(let o of drawables)o.draw(ctx);for(let m of motes){let x=Math.round(m.x+Math.sin(anim*.45+m.p)*4),y=Math.round(m.y+Math.cos(anim*.35+m.p)*3);if(Math.sin(anim*1.7+m.p)>.18)rect(ctx,x,y,1,1,'#b7a795');}ctx.globalAlpha=1;let o=!found&&near(disc)?disc:near(sign)?sign:null;if(o&&!dialogue){let x=o.x,y=o.y-23;rect(ctx,x-5,y-5,11,10,'#1d1928');rect(ctx,x-4,y-6,9,1,'#bc92a2');rect(ctx,x-4,y+5,9,1,'#bc92a2');ctx.fillStyle='#efc7cb';ctx.font='8px monospace';ctx.textAlign='center';ctx.fillText('E',x,y+3);} }
 function loop(t){let dt=last===null?0:Math.min((t-last)/1000,.04);last=t;anim+=dt;update(dt);render();requestAnimationFrame(loop);}
 const keyMap={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};
-window.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;let k=e.key.length===1?e.key.toLowerCase():e.key;let dir=keyMap[k];if(dir){e.preventDefault();if(started&&!dialogue)keys.add(dir);}else if(['e',' ','Enter','Escape'].includes(k)){if(e.target.tagName==='BUTTON'&&(k===' '||k==='Enter'))return;e.preventDefault();if(!e.repeat){if(!started){if(k==='Escape')closeLetter();else if(k==='Enter'||k===' '){if(letterOpen)startGame();else openLetter();}return;}if(k==='Escape')closeDialog();else interact();}}});
+window.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;let k=e.key.length===1?e.key.toLowerCase():e.key;let dir=keyMap[k];if(dir){e.preventDefault();if(started&&!dialogue)keys.add(dir);}else if(['e',' ','Enter','Escape'].includes(k)){if(e.target.tagName==='BUTTON'&&(k===' '||k==='Enter'))return;e.preventDefault();if(!e.repeat){if(!started){if(k==='Escape')openingBack();else if(k==='Enter'||k===' ')openingNext();return;}if(k==='Escape')closeDialog();else interact();}}});
 window.addEventListener('keyup',e=>keys.delete(keyMap[e.key.length===1?e.key.toLowerCase():e.key]));window.addEventListener('blur',()=>{keys.clear();clearHeld();last=null;});document.addEventListener('visibilitychange',()=>{keys.clear();clearHeld();last=null;});
 for(let b of document.querySelectorAll('[data-dir]')){b.addEventListener('pointerdown',e=>{e.preventDefault();if(!started||dialogue)return;b.setPointerCapture(e.pointerId);held.set(e.pointerId,b.dataset.dir);b.classList.add('held');});for(let type of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(type,e=>{held.delete(e.pointerId);b.classList.remove('held');});b.addEventListener('contextmenu',e=>e.preventDefault());}
-// The original opening flow: choose an outfit, read the invitation, then enter the story.
-let letterOpen=false;
-function openLetter(){if(started||letterOpen)return;letterOpen=true;document.querySelector('.title-copy').hidden=true;el('letter').hidden=false;el('letter-begin').focus({preventScroll:true});}
-function closeLetter(){if(!letterOpen||started)return;letterOpen=false;el('letter').hidden=true;document.querySelector('.title-copy').hidden=false;el('start').focus({preventScroll:true});}
-function startGame(){if(started||!letterOpen)return;letterOpen=false;started=true;el('letter').hidden=true;el('title-screen').hidden=true;document.querySelector('.cartridge').classList.remove('menu');reset();
-  openDialog('Emily',"I wanted to listen to my favorite albums, but they've gone missing. Will you help me find them?");
-  el('close').focus({preventScroll:true});
+// Opening state machine. The old garden is retained for art/playability review only.
+let openingStage='title';
+const gateLayer=document.createElement('canvas');gateLayer.width=W;gateLayer.height=H;
+const gate=gateLayer.getContext('2d');gate.imageSmoothingEnabled=false;
+rect(gate,0,0,W,H,'#203d35');gate.drawImage(layer,0,0,W,85,0,0,W,85);
+// Reuse the existing entrance and stone palette in a small, non-explorable prologue.
+for(let y=85;y<H;y++){
+  const half=Math.round(32+(y-85)*.37);rect(gate,166-half-2,y,half*2+4,1,'#29283a');rect(gate,166-half,y,half*2,1,'#403b4e');
+  if(y%12===0)rect(gate,166-half,y,half*2,1,'#625769');
+  else if(y%12===1)rect(gate,166-half,y,half*2,1,'#29283a');
+  else if(y%12>1){for(let x=166-half+((Math.floor(y/12)%2)*12);x<166+half;x+=24)rect(gate,x,y,1,1,'#29283a');}
 }
-function drawLetterIcon(){const g=el('letter-icon').getContext('2d');g.clearRect(0,0,24,17);g.imageSmoothingEnabled=false;
-  rect(g,1,2,22,14,'#38252e');rect(g,2,1,20,13,'#b59b80');rect(g,3,2,18,11,'#e8cda4');
-  line(g,3,3,11,9,'#9f806e');line(g,20,3,12,9,'#9f806e');
-  line(g,3,12,8,8,'#9f806e');line(g,20,12,15,8,'#9f806e');
-  rect(g,10,7,4,4,'#6d233a');rect(g,10,7,3,2,'#c34b55');rect(g,11,8,1,1,'#ed9a88');
+for(const [x,y] of [[96,110],[253,113],[70,147],[278,143]])stamp(gate,'fern',x,y);
+function drawOpening(g){
+  if(openingStage==='outfit'||openingStage==='mission'){g.drawImage(gateLayer,0,0);char(g,{x:166,y:151,dir:'down',walk:0,moving:false});}
+  else if(openingStage==='title')g.drawImage(titleLayer,0,0);
+  else rect(g,0,0,W,H,'#151827');
 }
-el('start').addEventListener('click',openLetter);el('letter-back').addEventListener('click',closeLetter);el('letter-begin').addEventListener('click',startGame);
-el('skin').addEventListener('click',()=>{outfit=1-outfit;el('skin').textContent=outfit?'◂ MIDNIGHT ▸':'◂ VELVET ▸';preview();});document.querySelector('.cartridge').classList.add('menu');
+function showOpening(stage,focusId){
+  openingStage=stage;document.querySelector('.title-copy').hidden=stage!=='title';
+  el('envelope').hidden=stage!=='envelope';el('letter').hidden=stage!=='letter';
+  el('prologue').hidden=stage!=='outfit'&&stage!=='mission';
+  el('outfit-panel').hidden=stage!=='outfit';el('mission-panel').hidden=stage!=='mission';
+  if(focusId)el(focusId).focus({preventScroll:true});
+}
+function openingNext(){if(started)return;switch(openingStage){
+  case 'title':showOpening('envelope','open-envelope');break;
+  case 'envelope':showOpening('letter','letter-begin');break;
+  case 'letter':showOpening('outfit','skin');break;
+  case 'outfit':showOpening('mission','garden-preview');break;
+  case 'mission':startGame();break;
+}}
+function openingBack(){if(started)return;switch(openingStage){
+  case 'envelope':showOpening('title','start');break;
+  case 'letter':showOpening('envelope','open-envelope');break;
+  case 'outfit':showOpening('letter','letter-begin');break;
+  case 'mission':showOpening('outfit','skin');break;
+}}
+function startGame(){if(started||openingStage!=='mission')return;started=true;el('title-screen').hidden=true;document.querySelector('.cartridge').classList.remove('menu');reset();cv.focus({preventScroll:true});}
+function drawLetterIcon(){const g=el('letter-icon').getContext('2d');g.clearRect(0,0,84,54);g.imageSmoothingEnabled=false;
+  rect(g,5,9,76,43,'#0e1420');rect(g,3,4,76,43,'#4d172f');rect(g,4,5,74,41,'#89695a');rect(g,6,7,70,37,'#c4a784');
+  for(let y=0;y<31;y++){const half=Math.floor((31-y)*35/31);rect(g,41-half,8+y,half*2+1,1,y<26?'#e9d9b9':'#d4b48e');}
+  line(g,6,44,29,24,'#89695a');line(g,75,44,53,24,'#89695a');line(g,6,7,41,39,'#89695a');line(g,75,7,41,39,'#89695a');
+  ellipse(g,41,33,8,8,'#4d172f');ellipse(g,40,32,6,6,'#8b263f');rect(g,37,29,7,1,'#b32c43');rect(g,36,30,2,2,'#c96870');rect(g,40,30,2,6,'#d59b90');rect(g,38,32,6,2,'#d59b90');
+}
+for(const id of ['start','open-envelope','letter-begin','prologue-next','garden-preview'])el(id).addEventListener('click',openingNext);
+for(const id of ['envelope-back','letter-back','prologue-back','mission-back'])el(id).addEventListener('click',openingBack);
+el('skin').addEventListener('click',()=>{outfit=1-outfit;el('skin').textContent=outfit?'◂ MIDNIGHT ▸':'◂ VELVET ▸';preview();});document.querySelector('.cartridge').classList.add('menu');showOpening('title');
 el('interact').addEventListener('click',interact);el('close').addEventListener('click',closeDialog);el('reset').addEventListener('click',reset);reset();preview();drawLetterIcon();drawGothicLogo(el('title-logo').getContext('2d'));requestAnimationFrame(loop);
