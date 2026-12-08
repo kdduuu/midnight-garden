@@ -1,0 +1,16 @@
+# Private development notes
+CONTEXTO_PROJETO.md
+
+# Editor
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Dependencies
+node_modules/
+
+# Local files
+.env
+*.zip
