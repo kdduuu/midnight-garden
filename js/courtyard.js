@@ -17,6 +17,27 @@ function buildCourtyard(){
     R(x+Math.floor(w/2),y-3,1,4,'#414253');
     R(x+Math.floor(w/2),y+15,1,3,'#806353');
   }
+  // Distant chapel silhouettes sit behind the existing facade, not in the playable garden.
+  // No random draws: keep the exact seeded foliage and stone arrangement.
+  function distantSpire(x,top,w,bottom,tone){
+    const c=x+Math.floor(w/2),roof=Math.max(8,Math.floor(w*1.3));
+    for(let j=0;j<roof;j++){
+      const a=Math.max(0,Math.floor(Math.pow(j/roof,1.45)*w/2));
+      R(c-a,top+j,2*a+1,1,tone);
+    }
+    R(x,top+roof,w,Math.max(0,bottom-top-roof),tone);
+    R(c,top-2,1,3,tone);
+    R(x-1,top+roof,w+2,1,tone);
+    if(bottom>top+roof+5)R(c,top+roof+3,1,3,'#69545b');
+  }
+  R(100,18,117,24,'#2c2b41');
+  for(const x of [103,115,127,139,151,163,175,187,199])R(x,16,6,3,'#2c2b41');
+  distantSpire(111,5,10,35,'#2c2b41');
+  distantSpire(135,1,12,36,'#303047');
+  distantSpire(181,3,11,37,'#303047');
+  distantSpire(207,8,9,38,'#2c2b41');
+  distantSpire(280,22,9,48,'#303047');
+  distantSpire(341,23,10,51,'#303047');
   function masonry(x,y,w,h){R(x,y,w,h,stone[0]);for(let yy=y;yy<y+h;yy+=7){for(let xx=x-((yy-y)/7%2)*7;xx<x+w;xx+=14){let a=Math.max(x,xx),b=Math.min(x+w,xx+13);if(b<=a)continue;R(a,yy,b-a,Math.min(6,y+h-yy),stone[1+Math.floor(rand()*2)]);R(a,yy,b-a,1,stone[2]);}}}
   function arch(x,y,w,h,lit){
     const cx=x+Math.floor(w/2), half=Math.floor(w/2);
@@ -37,7 +58,37 @@ function buildCourtyard(){
   for(let x of [89,119,198,228])arch(x,34,16,32,true);
   tower(14,30,9);tower(58,24,2);tower(246,25,10);tower(354,25,16);
   arch(145,30,38,45,false);for(let x=151;x<181;x+=5)R(x,48,1,24,'#82717b');R(149,59,33,2,'#8f7372');R(149,70,33,2,'#8f7372');
+  // Two wine-and-amber stained-glass lancets, at the original window positions.
+  for(const x of [89,228]){
+    const cx=x+8;
+    R(cx-2,49,5,10,'#72394e');R(cx-2,50,2,4,'#b55263');
+    R(cx+1,54,2,4,'#c48863');R(cx,48,1,12,'#392b42');
+    R(cx-2,53,5,1,'#392b42');
+    R(cx-2,60,5,3,'#543447');R(cx+1,60,1,2,'#916775');
+  }
   for(let x of [2,45,80,137,186,240,275,337,380]){R(x,47,5,29,'#252436');R(x,47,2,28,'#9e8581');R(x-2,72,9,4,'#6e6271');}
+  // A compact rose-window relief and two little stone gargoyles flank the gate.
+  const tracery=[
+    '...sss...','..shhhs..','.shdsdhs.','shdldldhs','shslsls hs'.replace(' ',''),
+    'shdldldhs','.shdsdhs.','..shhhs..','...sss...'
+  ];
+  const carved={s:'#403b4e',h:'#918078',d:'#29283a',l:'#b09a86'};
+  function detail(rows,x,y,palette,mirror=false){
+    rows.forEach((row,j)=>[...row].forEach((p,i)=>{
+      if(p!=='.')R(x+(mirror?row.length-1-i:i),y+j,1,1,palette[p]);
+    }));
+  }
+  detail(tracery,160,18,carved);
+  const gargoyle=[
+    '.d.......d.','.dd.....dd.','.dhd...dhd.','..dhdsdhd..',
+    '..dshhsd...','...shhss...','....shd....','...dhsd....',
+    '..dshssd...','.dddddddd..'
+  ];
+  detail(gargoyle,132,38,carved);
+  detail(gargoyle,183,38,carved,true);
+  for(const [x,y] of [[29,3],[258,4],[366,10]]){
+    R(x,y,1,7,'#ad9384');R(x-2,y+2,5,1,'#ad9384');
+  }
   // Reliefs and recessed stonework enrich the facade without replacing it.
   for(let x of [92,122,201,231]){R(x,31,8,1,'#ac8d7c');R(x+3,29,2,3,'#9a7e79');}
   for(let x of [14,58,246,354]){R(x+2,56,1,14,'#9a807c');R(x+3,69,8,2,'#242236');}
@@ -64,8 +115,8 @@ function buildCourtyard(){
   const ground=g.getImageData(0,0,W,H).data;for(let y=86;y<H;y+=7)for(let x=4;x<W-3;x+=12){let red=ground[(y*W+x)*4];if(red===64||red===72){R(x,y,6+Math.floor(rand()*5),1,'#68606a');R(x+2,y+2,2,1,'#302f3d');}}
   for(let k=0;k<12;k++){let a=k*Math.PI/6,x=Math.round(184+43*Math.cos(a)),y=Math.round(162+32*Math.sin(a));poly(g,[[x,y-3],[x+3,y],[x,y+3],[x-3,y]],'#b29a80');R(x,y,1,1,'#e0c5a4');}
   for(let [x,y] of [[32,74],[126,74],[244,74],[370,74]]){for(let i=0;i<22;i++){let xx=x+Math.round(Math.sin(i*.41)*4),yy=y-i;R(xx,yy,1,3,'#2c4a3d');if(i%3===0){R(xx-3,yy,3,2,'#365644');R(xx+1,yy-1,3,2,'#59704c');}}}
-  function rose(g,x,y,c){rect(g,x,y,1,5,'#41644c');rect(g,x-2,y+2,2,1,'#67875c');rect(g,x+1,y+3,2,1,'#35543e');rect(g,x-2,y-2,5,3,'#502338');rect(g,x-1,y-3,3,4,c);rect(g,x-2,y-1,5,1,c);rect(g,x,y-2,1,1,'#efaf99');}
-  function thicket(x,y,rx,ry,palette){ellipse(g,x,y,rx+2,ry+2,'#0e1b23');ellipse(g,x,y,rx,ry,palette[0]);for(let n=0;n<rx*ry/3;n++){let a=Math.floor(rand()*rx*2)-rx,b=Math.floor(rand()*ry*2)-ry;if((a/rx)**2+(b/ry)**2>1)continue;R(x+a,y+b,2+Math.floor(rand()*3),2,palette[1+Math.floor(rand()*(palette.length-1))]);}for(let i=0;i<rx/2;i++){let a=Math.floor(rand()*rx*2)-rx,b=Math.floor(rand()*ry*2)-ry;if((a/rx)**2+(b/ry)**2<.85)rose(g,x+a,y+b,['#b64059','#e17d83','#ead1b7','#935068'][Math.floor(rand()*4)]);}}
+  function rose(g,x,y,c){rect(g,x,y,1,5,'#41644c');rect(g,x-2,y+2,2,1,'#67875c');rect(g,x+1,y+3,2,1,'#35543e');rect(g,x-2,y-2,5,3,'#4e1d30');rect(g,x-1,y-3,3,4,c);rect(g,x-2,y-1,5,1,c);rect(g,x,y-2,1,1,c==='#ead1b7'?'#fff0cd':'#ed8992');}
+  function thicket(x,y,rx,ry,palette){ellipse(g,x,y,rx+2,ry+2,'#0e1b23');ellipse(g,x,y,rx,ry,palette[0]);for(let n=0;n<rx*ry/3;n++){let a=Math.floor(rand()*rx*2)-rx,b=Math.floor(rand()*ry*2)-ry;if((a/rx)**2+(b/ry)**2>1)continue;R(x+a,y+b,2+Math.floor(rand()*3),2,palette[1+Math.floor(rand()*(palette.length-1))]);}for(let i=0;i<rx/2;i++){let a=Math.floor(rand()*rx*2)-rx,b=Math.floor(rand()*ry*2)-ry;if((a/rx)**2+(b/ry)**2<.85)rose(g,x+a,y+b,['#b73750','#d05265','#ead1b7','#922c48'][Math.floor(rand()*4)]);}}
   for(let [x,y,rx,ry] of [[104,171,29,20],[272,179,32,23],[95,96,23,9],[288,101,25,12],[126,251,19,10],[267,252,23,13],[32,195,20,29],[350,234,19,18]])thicket(x,y,rx,ry,['#203d35','#305445','#496044','#5b754d']);
   // A few lilies and fern tips along the edges, not a new garden layout.
   for(const [x,y] of [[82,162],[114,181],[260,168],[290,181],[23,200],[117,248],[263,246]]){
