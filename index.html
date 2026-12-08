@@ -9,14 +9,23 @@
 <body>
 <main class="cartridge" aria-label="The Midnight Garden">
   <div class="screen">
-    <canvas id="game" width="384" height="272" aria-label="Moonlit courtyard. Use arrow keys or touch controls to explore."></canvas>
+    <canvas id="game" tabindex="-1" width="384" height="272" aria-label="Moonlit courtyard. Use arrow keys or touch controls to explore."></canvas>
     <div class="hud"><span>THE ROSE COURTYARD</span><span id="objective">RECORD 0/1</span></div>
     <div id="title-screen" class="title-screen">
       <div class="title-copy"><small>A NOCTURNAL ADVENTURE</small><h1>The<br>Midnight<br>Garden</h1>
-        <button id="start" class="start" type="button">PRESS START <span>▸</span></button>
-        <button id="skin" class="skin" type="button">OUTFIT: VELVET</button>
-        <canvas id="skin-preview" width="24" height="32" aria-label="Selected outfit"></canvas>
+        <div class="hero-select">
+          <canvas id="skin-preview" width="24" height="32" aria-label="Selected outfit"></canvas>
+          <div class="hero-copy"><span>EMILY</span><button id="skin" class="skin" type="button" aria-label="Change outfit">◂ VELVET ▸</button></div>
+        </div>
+        <button id="start" class="start" type="button"><canvas id="letter-icon" width="24" height="17" aria-hidden="true"></canvas><span>OPEN LETTER ▸</span></button>
       </div>
+      <section id="letter" class="letter" aria-labelledby="letter-heading" hidden>
+        <p class="letter-kicker">A LETTER BY MOONLIGHT</p>
+        <h2 id="letter-heading">Dear Emily,</h2>
+        <p>Beyond the gates, beneath the roses, a few lost melodies await you.</p>
+        <p>Follow the moonlight. The garden is yours to discover.</p>
+        <div class="letter-actions"><button id="letter-back" type="button">◂ BACK</button><button id="letter-begin" type="button">ENTER THE GARDEN ▸</button></div>
+      </section>
     </div>
     <div class="dialog" id="dialog" hidden><strong id="speaker"></strong><div id="message"></div><button id="close" type="button">CONTINUE ▸</button></div>
     <div class="statusbar"><span id="status" role="status">Find the missing record.</span><button id="reset" type="button">RESET</button></div>

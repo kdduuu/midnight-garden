@@ -38,6 +38,16 @@ function buildCourtyard(){
   distantSpire(207,8,9,38,'#2c2b41');
   distantSpire(280,22,9,48,'#303047');
   distantSpire(341,23,10,51,'#303047');
+  // A second, low-contrast ridge of pointed towers, set behind the nearby roofs.
+  // The luminous moon stays unobstructed; these pixels do not affect collision or terrain.
+  R(0,37,75,13,'#26263c');
+  for(let x of [4,17,29,42,56])R(x,34,5,4,'#26263c');
+  distantSpire(5,18,11,48,'#2e2c43');
+  distantSpire(34,12,12,49,'#303047');
+  distantSpire(53,20,8,47,'#2e2c43');
+  R(219,32,53,14,'#2b2b42');
+  distantSpire(226,14,11,49,'#33334a');
+  distantSpire(263,12,9,49,'#2e2c43');
   function masonry(x,y,w,h){R(x,y,w,h,stone[0]);for(let yy=y;yy<y+h;yy+=7){for(let xx=x-((yy-y)/7%2)*7;xx<x+w;xx+=14){let a=Math.max(x,xx),b=Math.min(x+w,xx+13);if(b<=a)continue;R(a,yy,b-a,Math.min(6,y+h-yy),stone[1+Math.floor(rand()*2)]);R(a,yy,b-a,1,stone[2]);}}}
   function arch(x,y,w,h,lit){
     const cx=x+Math.floor(w/2), half=Math.floor(w/2);
@@ -58,6 +68,9 @@ function buildCourtyard(){
   for(let x of [89,119,198,228])arch(x,34,16,32,true);
   tower(14,30,9);tower(58,24,2);tower(246,25,10);tower(354,25,16);
   arch(145,30,38,45,false);for(let x=151;x<181;x+=5)R(x,48,1,24,'#82717b');R(149,59,33,2,'#8f7372');R(149,70,33,2,'#8f7372');
+  // Fine wrought-iron arches between the existing bars, inspired by old estate gates.
+  for(let x=151;x<176;x+=5){line(g,x,51,x+2,47,'#82717b');line(g,x+2,47,x+5,51,'#82717b');R(x+2,57,1,2,'#b09a86');}
+  R(163,47,1,25,'#aa9282');R(160,61,7,1,'#aa9282');R(163,58,1,7,'#aa9282');
   // Two wine-and-amber stained-glass lancets, at the original window positions.
   for(const x of [89,228]){
     const cx=x+8;
@@ -161,7 +174,7 @@ function drawTitle(g){
   }
   r(0,0,384,272,'#182438');
   // Subdued night colours, short dither transitions rather than broad hard bands.
-  const bands=['#182438','#202e41','#2a3b4e','#38495b','#465465'];
+  const bands=['#171b30','#22243a','#303247','#414052','#54505b'];
   for(let y=0;y<180;y++)for(let x=0;x<384;x++){
     const a=Math.min(4,Math.floor(y/38)),t=y%38;
     const k=a<4&&t>28&&((x*3+y*5)%10)<t-28?a+1:a;
@@ -178,6 +191,19 @@ function drawTitle(g){
   shape([[0,118],[17,111],[34,115],[60,91],[83,100],[94,118],[121,108],[153,92],[172,106],[190,117],[220,99],[247,108],[270,124],[295,111],[326,97],[350,111],[384,91],[384,272],[0,272]],'#35465a');
   shape([[0,148],[26,128],[43,134],[58,141],[78,124],[108,143],[124,151],[145,143],[169,123],[192,132],[219,146],[250,129],[278,137],[311,124],[343,144],[384,128],[384,272],[0,272]],'#25334a');
   shape([[0,178],[31,166],[61,178],[91,165],[124,181],[153,165],[179,161],[201,174],[230,162],[262,176],[293,168],[330,183],[357,165],[384,172],[384,272],[0,272]],'#182438');
+  // Distant abbey and forest silhouettes give the valley a sense of scale.
+  function farTower(x,y,w,b,c){
+    r(x,y+8,w,b-y-8,c);
+    for(let j=0;j<9;j++){const a=Math.max(0,Math.floor(j*w/16));r(x+Math.floor(w/2)-a,y+j,a*2+1,1,c);}
+    r(x+Math.floor(w/2),y-2,1,3,c);
+  }
+  r(132,135,64,25,'#23283b');
+  for(let x=134;x<191;x+=10)r(x,132,5,4,'#23283b');
+  farTower(137,116,9,161,'#262a40');farTower(153,107,11,161,'#262a40');farTower(178,121,9,161,'#262a40');
+  // Far treetops along the valley rim, in small connected pixel clusters.
+  for(let i=0;i<21;i++){const x=5+i*10,y=174+Math.round(Math.sin(i*.9)*8),h=7+(i*7)%9;
+    for(let k=0;k<h;k++){const a=Math.floor(k/3);r(x-a,y-h+k,a*2+1,1,'#16242e');}
+  }
   // Dark crag under the manor, irregular outline and cool exposed rock faces.
   shape([[197,154],[220,144],[255,143],[279,150],[321,149],[360,155],[374,174],[356,188],[355,201],[339,218],[329,233],[301,245],[284,272],[185,272],[193,248],[173,239],[180,213],[189,201],[183,186]],'#111820');
   shape([[201,159],[229,150],[265,150],[246,161],[228,182],[235,190],[214,211],[204,237],[188,244],[198,216],[195,198],[205,181],[195,172]],'#38414a');
@@ -204,6 +230,20 @@ function drawTitle(g){
   for(let x of [223,232,241,316,325,334,343,352]){r(x,100,5,5,'#202a32');r(x,105,2,42,'#38414a');}
   tower(205,74,17,152,false);tower(229,51,20,153);tower(269,24,24,153);tower(306,48,19,153);tower(344,76,18,157);
   for(let [x,y] of [[251,97],[259,116],[296,97],[331,116]]){r(x,y,5,15,'#111820');r(x+1,y+3,3,10,'#bc744b');r(x+1,y+4,1,6,'#f4d5a4');}
+  // The manor has larger pointed openings, shadowed buttresses and warm glass.
+  function lancet(x,y,w,h){
+    const mid=x+Math.floor(w/2);
+    for(let j=0;j<h;j++){const a=j<6?Math.floor(j*w/12):Math.floor(w/2);
+      r(mid-a,y+j,a*2+1,1,'#111820');if(a>1)r(mid-a+1,y+j,a*2-1,1,'#79505a');
+    }
+    r(mid,y+5,1,h-5,'#202a32');r(mid-2,y+11,5,1,'#202a32');
+    r(mid-1,y+8,1,3,'#e9a565');r(mid+1,y+13,1,4,'#b87664');
+  }
+  lancet(251,111,9,24);lancet(297,108,7,22);
+  for(const [x,y,h] of [[244,105,44],[260,105,44],[315,108,40],[337,111,36]]){
+    r(x,y,2,h,'#111820');r(x+2,y+4,1,h-4,'#38414a');r(x-1,y+h-2,5,2,'#555962');
+  }
+  for(const [x,y] of [[239,47],[281,20],[315,44]]){r(x,y-4,1,8,'#b7a795');r(x-2,y-2,5,1,'#b7a795');}
   // A chapel window, recessed stone courses and finials keep the castle silhouette readable.
   stamp(g,'crest',256,88);
   for(const [x,y] of [[246,134],[293,132],[326,138]]){r(x,y,14,1,'#38414a');r(x+3,y+4,10,1,'#38414a');}
@@ -223,4 +263,6 @@ function drawTitle(g){
   for(const [x,y,w] of [[207,186,7],[218,212,5],[276,194,8],[325,203,7],[304,231,6]]){r(x,y,w,1,'#47617a');r(x+1,y+1,3,1,'#38414a');}
   for(let [x,y] of [[159,163],[172,170],[185,178],[366,178]])stamp(g,'cypress',x,y);
   stamp(g,'fern',19,252);stamp(g,'fern',353,249,true);
+  // Small dark crimson foliage clusters tie the cliff to the courtyard, not a new art style.
+  for(const [x,y] of [[205,160],[221,153],[346,156],[358,169],[190,234],[317,230]])stamp(g,'boughShade',x,y,x>300);
 }
