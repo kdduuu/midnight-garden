@@ -51,18 +51,35 @@ button:active,button.held{background:#602b39}
 @media(max-width:600px){.title-copy{gap:4px}.hud,.statusbar{font-size:9px}.dialog{font-size:12px;padding:8px}}
 @media(max-width:420px){.letter{padding:10px;inset:4% 5%;width:90%}.letter-actions button{padding:6px 4px}}
 
-/* Distinct opening stages; the garden remains a development preview, not chapter one. */
-.envelope[hidden],.prologue[hidden],#outfit-panel[hidden],#mission-panel[hidden]{display:none}
-.title-copy .start{padding:8px 12px;background:#4d172f;border:1px solid #b89a82;box-shadow:2px 2px #111820;font-size:clamp(12px,2.2cqw,19px)}
-.envelope{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(3px,1.5cqw,14px);text-align:center;background:#151827}
-.scene-kicker{margin:0;font:bold clamp(9px,1.65cqw,15px) Consolas,monospace;letter-spacing:.12em;color:#b7a795}
-.envelope h2{font:bold clamp(18px,4.5cqw,40px)/1 Georgia,serif;color:#e9d9b9;margin:0}
-#open-envelope{display:grid;justify-items:center;gap:clamp(5px,1.2cqw,12px);background:transparent;font-size:clamp(11px,2cqw,18px);padding:4px 12px;color:#e9d9b9}
-#letter-icon{width:min(43cqw,300px);height:auto;image-rendering:pixelated;display:block}
-.quiet{background:transparent;color:#b7a795;padding:6px;font-size:clamp(10px,1.6cqw,14px)}
+/* One visual hierarchy: native pixel scene art, bitmap logo, readable live copy. */
+:root{--ivory:#e9d9b9;--ink:#151827;--gold:#b7a795}
+.title-screen{padding:0 6%;background:none}.title-copy{width:55%;gap:clamp(5px,2cqw,18px)}
+.title-copy .start{background:#4d172f;color:#e9d9b9;border:1px solid #ae847e;box-shadow:2px 2px #151827,inset 0 0 0 2px #633044;padding:7px 12px;letter-spacing:.16em;font-size:clamp(11px,2.1cqw,19px)}
+.title-copy .start span{color:#c6a28a}.title-copy .start:hover{background:#6d2942}
+.envelope[hidden],.prologue[hidden]{display:none}
+.envelope{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:clamp(2px,.8cqw,8px);text-align:center;color:#e9d9b9}
+.scene-kicker{margin:0;font:bold clamp(8px,1.45cqw,14px) Consolas,monospace;letter-spacing:.12em;color:#c8b19a;text-shadow:1px 1px #151827}
+.envelope h2{font:bold clamp(20px,4.5cqw,42px)/1.1 Georgia,serif;margin:0;color:#e9d9b9;text-shadow:2px 2px #151827}
+.envelope-object{position:relative;width:47%;max-width:480px;aspect-ratio:160/100;flex:none}
+#letter-icon{display:block;width:100%;height:100%;image-rendering:pixelated}
+#open-envelope{position:absolute;left:41%;top:46%;width:18%;height:30%;min-width:36px;min-height:36px;background:transparent;border:0;box-shadow:none;border-radius:0;touch-action:manipulation}
+#open-envelope:hover,#open-envelope:focus-visible{outline:2px solid #e9d9b9;outline-offset:1px}
+.seal-hint{margin:0;font:clamp(9px,1.5cqw,14px) Consolas,monospace;color:#e9d9b9;text-shadow:1px 1px #151827}
+.quiet{background:#151827;color:#c8b19a;padding:4px 6px;font-size:clamp(10px,1.6cqw,14px)}
+.letter{inset:11% 19% 12%;margin:0;width:62%;height:auto;max-height:none;overflow:auto;background:transparent;border:0;box-shadow:none;clip-path:none;padding:3% 2%;color:#472c39;text-shadow:none}
+.letter-kicker{font:bold clamp(8px,1.45cqw,14px) Consolas,monospace;border-bottom:1px solid #a78670;color:#713244;margin:0 0 .7em;padding-bottom:.4em}
+.letter h2{font:bold clamp(17px,4cqw,37px)/1.1 Georgia,serif;margin:0 0 .7em;color:#552b3a}
+.letter p:not(.letter-kicker){font:clamp(13px,2.5cqw,23px)/1.45 Georgia,serif;margin:0 0 .7em;color:#402b35}
+.letter-actions{margin-top:clamp(4px,2cqw,16px)}.letter-actions button{background:#4d172f;box-shadow:2px 2px #aa8971;font-size:clamp(10px,1.6cqw,14px);padding:6px 7px}
 .prologue{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;padding:clamp(5px,2cqw,16px)}
-.prologue h2{margin:0;align-self:flex-start;padding:3px 5px;background:#151827;color:#e9d9b9;font:bold clamp(9px,1.65cqw,15px) Consolas,monospace;letter-spacing:.08em}
-.prologue-box{pointer-events:auto;background:#111820;border:2px solid #b7a795;padding:clamp(6px,1.4cqw,12px);font:clamp(11px,1.85cqw,17px)/1.3 Consolas,monospace;color:#e9d9b9}
-.prologue-box strong{color:#e48a69}.prologue-box p{margin:3px 0 6px}.prologue-box .hero-copy{font-size:inherit}.prologue-box #skin-preview{width:clamp(23px,7cqw,56px)}
-.prologue-actions{display:flex;justify-content:space-between;align-items:center;gap:4px;margin-top:3px}.prologue-actions button{font-size:clamp(10px,1.6cqw,14px);padding:5px}.prologue-actions button:not(.quiet){background:#4d172f;color:#e9d9b9}
-@media(max-width:420px){.prologue-box{font-size:10px}.prologue-box .skin{padding:2px 0}.envelope{gap:4px}}
+.prologue h2{align-self:flex-start;margin:0;padding:4px 6px;background:#151827;color:#e9d9b9;font:bold clamp(10px,1.65cqw,15px) Consolas,monospace;letter-spacing:.08em}
+.prologue-box{pointer-events:auto;background:#151827;border:2px solid #b7a795;padding:clamp(6px,1.4cqw,12px);font:clamp(11px,1.85cqw,17px)/1.3 Consolas,monospace;color:#e9d9b9}
+.prologue-box strong{color:#e48a69}.prologue-box .hero-copy{font-size:inherit}.prologue-box #skin-preview{width:clamp(23px,7cqw,56px)}
+.prologue-actions{display:flex;justify-content:space-between;gap:5px;margin-top:3px}.prologue-actions button{font-size:clamp(10px,1.6cqw,14px);padding:5px}.prologue-actions button:not(.quiet){background:#4d172f;color:#e9d9b9}
+.hud,.statusbar{color:#e9d9b9;font-size:clamp(9px,1.45cqw,15px)}.hud{background:#151827d9}.statusbar{background:#151827d9}
+.dialog{background:#151827;border:2px solid #b7a795;color:#e9d9b9}.dialog strong{color:#d08a83}.dialog button{color:#e9d9b9;background:#4d172f;padding:5px 8px}
+@media(max-width:420px){.letter{padding:2% 1%;inset:11% 18% 12%;width:64%}.letter h2{margin-bottom:.45em}.letter p:not(.letter-kicker){font-size:12px;line-height:1.3;margin-bottom:.55em}.letter-kicker{font-size:8px}.letter-actions button{padding:5px 4px}.prologue-box{font-size:11px}.prologue-box .skin{padding:2px 0}}
+
+/* Keep the letter writing comfortably centered on the paper. */
+.letter{display:flex;flex-direction:column;justify-content:center}.letter[hidden]{display:none}.letter h2{margin-bottom:.8em}.letter-actions{margin-top:clamp(8px,3cqw,25px)}
+@media(max-width:420px){.letter{justify-content:flex-start;padding-top:5%}.letter h2{margin-bottom:.55em}.letter-actions{margin-top:4px}}

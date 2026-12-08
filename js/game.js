@@ -16,17 +16,17 @@ buildCourtyard();
 const sign={x:133,y:225,range:27}, disc={x:308,y:147,range:23};
 block(sign.x-5,sign.y-3,10,5);object(sign.y,g=>stamp(g,'sign',sign.x-7,sign.y-12));
 // Character sprite drawn on the actual pixel grid, not scaled vector shapes.
-const P={x:192,y:243,dir:'down',walk:0,moving:false};let found=false,anim=0,last=null,dialogue=false,started=false,outfit=0;
+const P={x:192,y:243,dir:'down',walk:0,moving:false};let found=false,anim=0,last=null,dialogue=false,started=false,outfit=0,area="garden";
 const keys=new Set(), held=new Map(),dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
 function char(g,p){let x=Math.round(p.x),y=Math.round(p.y),step=p.moving?Math.floor(p.walk*9)%4:0,leg=step===1?1:step===3?-1:0,front=p.dir==='down',back=p.dir==='up',side=!front&&!back,flip=p.dir==='left';g.save();g.translate(x,y);if(flip)g.scale(-1,1);const r=(a,b,w,h,c)=>rect(g,a,b,w,h,outfit&&c==='#692d46'?'#293e61':outfit&&c==='#3f2039'?'#26304a':c);ellipse(g,0,1,8,3,'#17242e');const bob=p.moving&&step%2?1:0;g.translate(0,-bob);r(-5,-4+leg,4,5,'#211e2d');r(1,-4-leg,4,5,'#211e2d');r(-5,-4+leg,3,2,'#b9a6b4');r(1,-4-leg,3,2,'#b9a6b4');r(-5,0+leg,4,2,'#372b39');r(1,0-leg,4,2,'#372b39');r(-6,-12,12,9,'#25182d');r(-5,-11,10,6,'#692d46');r(-6,-7,12,3,'#3f2039');r(-7,-5,14,2,'#211d2d');r(-6,-4,12,1,'#b9898d');r(-5,-10,10,1,'#d5b292');r(-8,-11,2,5,'#d9b2a5');r(6,-11,2,5,'#d9b2a5');r(-8,-12,3,3,'#3c2f43');r(5,-12,3,3,'#3c2f43');r(-5,-22,10,12,'#532a37');r(-7,-20,14,12,'#69333b');r(-6,-23,12,11,'#8b493d');r(-5,-24,9,2,'#e18c53');r(-6,-21,3,11,'#a55b44');r(4,-21,3,10,'#a65a43');if(!back){r(-4,-20,8,8,'#f2c6b6');r(-3,-21,7,2,'#ffe1c7');r(-5,-21,3,5,'#a95c44');r(-3,-22,5,2,'#b86649');r(3,-20,2,3,'#a65a43');if(front){r(-2,-17,1,2,'#433345');r(2,-17,1,2,'#433345');r(-3,-15,1,1,'#cf8992');r(3,-15,1,1,'#cf8992');r(0,-14,1,1,'#ae6f78');}else{r(3,-17,1,2,'#3c3242');r(4,-15,1,1,'#c68a86');r(-4,-19,3,8,'#a25843');}r(-1,-12,3,2,'#e6b7a9');r(-2,-10,4,1,'#c1a2a9');}else{r(-4,-21,8,11,'#b55c38');r(-3,-22,2,11,'#ed9a5e');r(2,-21,2,9,'#b96c4c');r(-5,-11,10,3,'#7b3f3d');}r(-6,-21,1,8,'#ce7d52');g.restore();}
 function vinyl(g){if(found)return;let x=disc.x,y=disc.y+Math.round(Math.sin(anim*3)*2);ellipse(g,x,y+8,8,3,'#202a34');rect(g,x-6,y-6,13,13,'#1d1b29');rect(g,x-5,y-5,11,11,'#a88c9b');ellipse(g,x,y,5,5,'#292533');ellipse(g,x,y,4,4,'#454051');ellipse(g,x,y,2,2,'#a45572');rect(g,x,y,1,1,'#e2bac2');rect(g,x-3,y-3,2,1,'#8a758b');rect(g,x+8,y-9,1,5,'#d8c1a0');rect(g,x+6,y-7,5,1,'#d8c1a0');}
 function near(o){return Math.hypot(P.x-o.x,P.y-o.y)<=o.range;}
 function openDialog(s,m){dialogue=true;keys.clear();clearHeld();P.moving=false;el('speaker').textContent=s;el('message').textContent=m;el('dialog').hidden=false;}
 function closeDialog(){dialogue=false;el('dialog').hidden=true;if(started)cv.focus({preventScroll:true});}
-function interact(){if(!started)return;if(dialogue){closeDialog();return;}if(!found&&near(disc)){found=true;el('objective').textContent='RECORD 1/1';el('status').textContent='Record recovered!';openDialog('Emily','There it is! One of my records was here all along.');}else if(near(sign)){openDialog('Courtyard inscription',found?'The record has been found. The garden holds other stories.':'A record rests near the eastern statue, beyond the fountain.');}else{el('status').textContent='Move closer to an object to interact.';}}
+function interact(){if(!started)return;if(dialogue){closeDialog();return;}if(area==='gates'){if(near(gateTarget))enterGarden();else el('status').textContent='Approach the iron gate.';return;}if(!found&&near(disc)){found=true;el('objective').textContent='RECORD 1/1';el('status').textContent='Record recovered!';openDialog('Emily','There it is! One of my records was here all along.');}else if(near(sign)){openDialog('Courtyard inscription',found?'The record has been found. The garden holds other stories.':'A record rests near the eastern statue, beyond the fountain.');}else{el('status').textContent='Move closer to an object to interact.';}}
 function clearHeld(){for(const b of document.querySelectorAll('.held'))b.classList.remove('held');held.clear();}
-function reset(){P.x=192;P.y=243;P.dir='down';P.walk=0;P.moving=false;found=false;keys.clear();clearHeld();closeDialog();el('objective').textContent='RECORD 0/1';el('status').textContent='Find the missing record.';}
-function collision(x,y){if(x<9||x>W-9||y<88||y>H-20)return true;return obstacles.some(o=>x+5>o.x&&x-5<o.x+o.w&&y+2>o.y&&y-5<o.y+o.h);}
+function reset(){P.x=192;P.y=243;P.dir='down';P.walk=0;P.moving=false;found=false;keys.clear();clearHeld();closeDialog();el('area-name').textContent=area==='gates'?'THE CASTLE GATES':'THE ROSE COURTYARD';el('objective').textContent=area==='gates'?'PROLOGUE':'RECORD 0/1';el('status').textContent=area==='gates'?'Approach the iron gate.':'Find the missing record.';}
+function collision(x,y){if(area==='gates')return x<10||x>W-10||y<116||y>H-20||gateBlocks.some(o=>x+5>o.x&&x-5<o.x+o.w&&y+2>o.y&&y-5<o.y+o.h);if(x<9||x>W-9||y<88||y>H-20)return true;return obstacles.some(o=>x+5>o.x&&x-5<o.x+o.w&&y+2>o.y&&y-5<o.y+o.h);}
 function update(dt){if(!started||dialogue){P.moving=false;return;}let active=new Set([...keys,...held.values()].map(v=>typeof v==='string'?v:v.dir));let dx=0,dy=0;for(let k of active){if(dirs[k]){dx+=dirs[k][0];dy+=dirs[k][1];}}P.moving=false;if(dx||dy){if(Math.abs(dx)>Math.abs(dy))P.dir=dx<0?'left':'right';else if(dy)P.dir=dy<0?'up':'down';let d=Math.hypot(dx,dy),s=76*dt;let nx=P.x+dx/d*s,ny=P.y+dy/d*s;if(dx&&!collision(nx,P.y)){P.x=nx;P.moving=true;}if(dy&&!collision(P.x,ny)){P.y=ny;P.moving=true;}if(P.moving)P.walk+=dt;}else P.walk=0;}
 const motes=Array.from({length:15},()=>({x:rand()*W,y:88+rand()*(H-88),p:rand()*6.28}));
 // Cache the original detailed static props once, preserving depth sorting.
@@ -43,58 +43,24 @@ for(const o of props){
 }
 const titleLayer=document.createElement('canvas');titleLayer.width=W;titleLayer.height=H;drawTitle(titleLayer.getContext('2d'));
 function preview(){const g=el('skin-preview').getContext('2d');g.clearRect(0,0,24,32);char(g,{x:12,y:27,dir:'down',walk:0,moving:false});}
-function render(){if(!started){drawOpening(ctx);return;}ctx.drawImage(layer,0,0);let drawables=props.slice();drawables.push({y:disc.y+3,draw:vinyl},{y:P.y,draw:g=>char(g,P)});drawables.sort((a,b)=>a.y-b.y);for(let o of drawables)o.draw(ctx);for(let m of motes){let x=Math.round(m.x+Math.sin(anim*.45+m.p)*4),y=Math.round(m.y+Math.cos(anim*.35+m.p)*3);if(Math.sin(anim*1.7+m.p)>.18)rect(ctx,x,y,1,1,'#b7a795');}ctx.globalAlpha=1;let o=!found&&near(disc)?disc:near(sign)?sign:null;if(o&&!dialogue){let x=o.x,y=o.y-23;rect(ctx,x-5,y-5,11,10,'#1d1928');rect(ctx,x-4,y-6,9,1,'#bc92a2');rect(ctx,x-4,y+5,9,1,'#bc92a2');ctx.fillStyle='#efc7cb';ctx.font='8px monospace';ctx.textAlign='center';ctx.fillText('E',x,y+3);} }
+function render(){if(!started){drawOpening(ctx);return;}if(area==='gates'){ctx.drawImage(gateLayer,0,0);char(ctx,P);if(near(gateTarget)&&!dialogue){rect(ctx,187,106,11,10,'#151827');ctx.fillStyle='#e9d9b9';ctx.font='8px monospace';ctx.textAlign='center';ctx.fillText('E',192,114);}return;}ctx.drawImage(layer,0,0);let drawables=props.slice();drawables.push({y:disc.y+3,draw:vinyl},{y:P.y,draw:g=>char(g,P)});drawables.sort((a,b)=>a.y-b.y);for(let o of drawables)o.draw(ctx);for(let m of motes){let x=Math.round(m.x+Math.sin(anim*.45+m.p)*4),y=Math.round(m.y+Math.cos(anim*.35+m.p)*3);if(Math.sin(anim*1.7+m.p)>.18)rect(ctx,x,y,1,1,'#b7a795');}ctx.globalAlpha=1;let o=!found&&near(disc)?disc:near(sign)?sign:null;if(o&&!dialogue){let x=o.x,y=o.y-23;rect(ctx,x-5,y-5,11,10,'#1d1928');rect(ctx,x-4,y-6,9,1,'#bc92a2');rect(ctx,x-4,y+5,9,1,'#bc92a2');ctx.fillStyle='#efc7cb';ctx.font='8px monospace';ctx.textAlign='center';ctx.fillText('E',x,y+3);} }
 function loop(t){let dt=last===null?0:Math.min((t-last)/1000,.04);last=t;anim+=dt;update(dt);render();requestAnimationFrame(loop);}
 const keyMap={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};
 window.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;let k=e.key.length===1?e.key.toLowerCase():e.key;let dir=keyMap[k];if(dir){e.preventDefault();if(started&&!dialogue)keys.add(dir);}else if(['e',' ','Enter','Escape'].includes(k)){if(e.target.tagName==='BUTTON'&&(k===' '||k==='Enter'))return;e.preventDefault();if(!e.repeat){if(!started){if(k==='Escape')openingBack();else if(k==='Enter'||k===' ')openingNext();return;}if(k==='Escape')closeDialog();else interact();}}});
 window.addEventListener('keyup',e=>keys.delete(keyMap[e.key.length===1?e.key.toLowerCase():e.key]));window.addEventListener('blur',()=>{keys.clear();clearHeld();last=null;});document.addEventListener('visibilitychange',()=>{keys.clear();clearHeld();last=null;});
 for(let b of document.querySelectorAll('[data-dir]')){b.addEventListener('pointerdown',e=>{e.preventDefault();if(!started||dialogue)return;b.setPointerCapture(e.pointerId);held.set(e.pointerId,b.dataset.dir);b.classList.add('held');});for(let type of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(type,e=>{held.delete(e.pointerId);b.classList.remove('held');});b.addEventListener('contextmenu',e=>e.preventDefault());}
-// Opening state machine. The old garden is retained for art/playability review only.
+// A short playable prologue reuses the same movement, interaction and dialogue system.
 let openingStage='title';
-const gateLayer=document.createElement('canvas');gateLayer.width=W;gateLayer.height=H;
-const gate=gateLayer.getContext('2d');gate.imageSmoothingEnabled=false;
-rect(gate,0,0,W,H,'#203d35');gate.drawImage(layer,0,0,W,85,0,0,W,85);
-// Reuse the existing entrance and stone palette in a small, non-explorable prologue.
-for(let y=85;y<H;y++){
-  const half=Math.round(32+(y-85)*.37);rect(gate,166-half-2,y,half*2+4,1,'#29283a');rect(gate,166-half,y,half*2,1,'#403b4e');
-  if(y%12===0)rect(gate,166-half,y,half*2,1,'#625769');
-  else if(y%12===1)rect(gate,166-half,y,half*2,1,'#29283a');
-  else if(y%12>1){for(let x=166-half+((Math.floor(y/12)%2)*12);x<166+half;x+=24)rect(gate,x,y,1,1,'#29283a');}
-}
-for(const [x,y] of [[96,110],[253,113],[70,147],[278,143]])stamp(gate,'fern',x,y);
-function drawOpening(g){
-  if(openingStage==='outfit'||openingStage==='mission'){g.drawImage(gateLayer,0,0);char(g,{x:166,y:151,dir:'down',walk:0,moving:false});}
-  else if(openingStage==='title')g.drawImage(titleLayer,0,0);
-  else rect(g,0,0,W,H,'#151827');
-}
-function showOpening(stage,focusId){
-  openingStage=stage;document.querySelector('.title-copy').hidden=stage!=='title';
-  el('envelope').hidden=stage!=='envelope';el('letter').hidden=stage!=='letter';
-  el('prologue').hidden=stage!=='outfit'&&stage!=='mission';
-  el('outfit-panel').hidden=stage!=='outfit';el('mission-panel').hidden=stage!=='mission';
-  if(focusId)el(focusId).focus({preventScroll:true});
-}
-function openingNext(){if(started)return;switch(openingStage){
-  case 'title':showOpening('envelope','open-envelope');break;
-  case 'envelope':showOpening('letter','letter-begin');break;
-  case 'letter':showOpening('outfit','skin');break;
-  case 'outfit':showOpening('mission','garden-preview');break;
-  case 'mission':startGame();break;
-}}
-function openingBack(){if(started)return;switch(openingStage){
-  case 'envelope':showOpening('title','start');break;
-  case 'letter':showOpening('envelope','open-envelope');break;
-  case 'outfit':showOpening('letter','letter-begin');break;
-  case 'mission':showOpening('outfit','skin');break;
-}}
-function startGame(){if(started||openingStage!=='mission')return;started=true;el('title-screen').hidden=true;document.querySelector('.cartridge').classList.remove('menu');reset();cv.focus({preventScroll:true});}
-function drawLetterIcon(){const g=el('letter-icon').getContext('2d');g.clearRect(0,0,84,54);g.imageSmoothingEnabled=false;
-  rect(g,5,9,76,43,'#0e1420');rect(g,3,4,76,43,'#4d172f');rect(g,4,5,74,41,'#89695a');rect(g,6,7,70,37,'#c4a784');
-  for(let y=0;y<31;y++){const half=Math.floor((31-y)*35/31);rect(g,41-half,8+y,half*2+1,1,y<26?'#e9d9b9':'#d4b48e');}
-  line(g,6,44,29,24,'#89695a');line(g,75,44,53,24,'#89695a');line(g,6,7,41,39,'#89695a');line(g,75,7,41,39,'#89695a');
-  ellipse(g,41,33,8,8,'#4d172f');ellipse(g,40,32,6,6,'#8b263f');rect(g,37,29,7,1,'#b32c43');rect(g,36,30,2,2,'#c96870');rect(g,40,30,2,6,'#d59b90');rect(g,38,32,6,2,'#d59b90');
-}
-for(const id of ['start','open-envelope','letter-begin','prologue-next','garden-preview'])el(id).addEventListener('click',openingNext);
-for(const id of ['envelope-back','letter-back','prologue-back','mission-back'])el(id).addEventListener('click',openingBack);
+const gateTarget={x:192,y:116,range:25},gateBlocks=[{x:50,y:135,w:40,h:12},{x:294,y:135,w:40,h:12},{x:121,y:201,w:8,h:8},{x:255,y:201,w:8,h:8}];
+function sceneLayer(draw){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;draw(g);return c;}
+const gateLayer=sceneLayer(paintCastleGates),deskLayer=sceneLayer(g=>paintStationery(g,false)),paperLayer=sceneLayer(g=>paintStationery(g,true));
+function drawOpening(g){if(openingStage==='outfit'){g.drawImage(gateLayer,0,0);char(g,{x:192,y:164,dir:'down',walk:0,moving:false});}else if(openingStage==='title')g.drawImage(titleLayer,0,0);else g.drawImage(openingStage==='letter'?paperLayer:deskLayer,0,0);}
+function showOpening(stage,focusId){openingStage=stage;document.querySelector('.title-copy').hidden=stage!=='title';el('envelope').hidden=stage!=='envelope';el('letter').hidden=stage!=='letter';el('prologue').hidden=stage!=='outfit';if(focusId)el(focusId).focus({preventScroll:true});}
+function openingNext(){if(started)return;switch(openingStage){case 'title':showOpening('envelope','open-envelope');break;case 'envelope':showOpening('letter','letter-begin');break;case 'letter':showOpening('outfit','skin');break;case 'outfit':startGame();break;}}
+function openingBack(){if(started)return;switch(openingStage){case 'envelope':showOpening('title','start');break;case 'letter':showOpening('envelope','open-envelope');break;case 'outfit':showOpening('letter','letter-begin');break;}}
+function startGame(){if(started||openingStage!=='outfit')return;started=true;area='gates';el('title-screen').hidden=true;document.querySelector('.cartridge').classList.remove('menu');reset();openDialog('Emily',"I wanted to listen to my favorite albums, but they've gone missing. Will you help me find them?");el('close').focus({preventScroll:true});}
+function enterGarden(){area='garden';reset();openDialog('The Midnight Garden','This is a garden preview. The first musical chapter is still to come.');el('close').focus({preventScroll:true});}
+for(const id of ['start','open-envelope','letter-begin','prologue-next'])el(id).addEventListener('click',openingNext);
+for(const id of ['envelope-back','letter-back','prologue-back'])el(id).addEventListener('click',openingBack);
 el('skin').addEventListener('click',()=>{outfit=1-outfit;el('skin').textContent=outfit?'◂ MIDNIGHT ▸':'◂ VELVET ▸';preview();});document.querySelector('.cartridge').classList.add('menu');showOpening('title');
-el('interact').addEventListener('click',interact);el('close').addEventListener('click',closeDialog);el('reset').addEventListener('click',reset);reset();preview();drawLetterIcon();drawGothicLogo(el('title-logo').getContext('2d'));requestAnimationFrame(loop);
+el('interact').addEventListener('click',interact);el('close').addEventListener('click',closeDialog);el('reset').addEventListener('click',reset);reset();preview();paintEnvelope(el('letter-icon').getContext('2d'));drawEstateLogo(el('title-logo').getContext('2d'));requestAnimationFrame(loop);
