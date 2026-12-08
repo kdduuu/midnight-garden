@@ -1,3 +1,5 @@
+// Historical construction source for the initial estate artwork.
+// Current title, horizon and gate artwork is maintained as native PNG masters in assets/maps; estate-art.js is their synchronous indexed mirror.
 // Original estate artwork, painted on the 384 x 272 native grid and cached by game.js.
 // Recurring motifs: moon, pointed arch, iron tracery, crimson rose and aged ivory.
 const ESTATE={night:'#151827',deep:'#101321',blue:'#202d43',mist:'#35485c',stone:'#383849',shade:'#252638',edge:'#625769',silver:'#918c99',ivory:'#e9d9b9',wine:'#4d172f',rose:'#b32c43',leaf:'#203d35'};
