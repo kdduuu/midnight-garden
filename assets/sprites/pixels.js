@@ -31,7 +31,7 @@ art('stone',[
 'ccccccbbbbcccccc','cddddcbbbccccdcc','cdeedcbbccddedcc','cddddcbbccddddcc',
 'ccccccbbbccccccc','bbbbbbbbbbbbbbbb','bcccccccccbbbbbb','bcdddddddcbbcccc',
 'bcdddddddcbbcdcc','bcdddddddcbbcccc','bcccccccccbbbbbb','bbbbbbbbbbbbbbbb',
-'cccccbbbbccccccc','cdddcbbbccddedcc','cdddcbbbccddddcc','cccccbbbbccccccc']);
+'cccccbbbbccccccc','cdddcbbbccddedcc','cdddcbbbccddddcc','cccccbbbbccccccc'],{...ART_PALETTE,b:'#31343a',c:'#45454a',d:'#505054',e:'#62605d'});
 art('masonry',[
 'cddddddddddddddc','cdeeeeeedddddddc','cddddddddddddddc','cccccccccccccccc',
 'bbbbbbbbbbbbbbbb','dddddddcdddddddc','eeeeeddcdeeedddc','dddddddcdddddddc',
