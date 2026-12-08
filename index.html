@@ -9,19 +9,21 @@
 <body>
 <main class="cartridge" aria-label="The Midnight Garden">
   <div class="screen">
-    <div class="hud"><span>THE ROSE COURTYARD</span><span id="objective">RECORD 0/1</span></div>
     <canvas id="game" width="384" height="272" aria-label="Moonlit courtyard. Use arrow keys or touch controls to explore."></canvas>
+    <div class="hud"><span>THE ROSE COURTYARD</span><span id="objective">RECORD 0/1</span></div>
     <div id="title-screen" class="title-screen">
-      <span class="crest" aria-hidden="true">☾</span><small>A NOCTURNAL ADVENTURE</small>
-      <h1>The Midnight<br>Garden</h1><div class="ornament">◆ ━━━━━ ◆</div>
-      <button id="start" class="start" type="button">PRESS START <span>▸</span></button>
-      <button id="skin" class="skin" type="button">OUTFIT: VELVET</button>
+      <div class="title-copy"><small>A NOCTURNAL ADVENTURE</small><h1>The Midnight<br>Garden</h1>
+        <button id="start" class="start" type="button">PRESS START <span>▸</span></button>
+        <button id="skin" class="skin" type="button">OUTFIT: VELVET</button>
+        <canvas id="skin-preview" width="24" height="32" aria-label="Selected outfit"></canvas>
+      </div>
     </div>
     <div class="dialog" id="dialog" hidden><strong id="speaker"></strong><div id="message"></div><button id="close" type="button">CONTINUE ▸</button></div>
-  <div class="statusbar"><span id="status" role="status">Find the missing record.</span><button id="reset" type="button">RESET</button></div>
-  <div class="controls"><div class="pad" aria-label="Movement"><button class="up" data-dir="up" aria-label="Up">▲</button><button class="left" data-dir="left" aria-label="Left">◀</button><span class="center">◆</span><button class="right" data-dir="right" aria-label="Right">▶</button><button class="down" data-dir="down" aria-label="Down">▼</button></div><div class="hint">WASD / ARROWS<br>E / SPACE</div><button class="action" id="interact" aria-label="Interact">A<small>INTERACT</small></button></div>
+    <div class="statusbar"><span id="status" role="status">Find the missing record.</span><button id="reset" type="button">RESET</button></div>
   </div>
+  <div class="controls"><div class="pad" aria-label="Movement"><button class="up" data-dir="up" aria-label="Up">▲</button><button class="left" data-dir="left" aria-label="Left">◀</button><button class="right" data-dir="right" aria-label="Right">▶</button><button class="down" data-dir="down" aria-label="Down">▼</button></div><button class="action" id="interact" aria-label="Interact">A<small>INTERACT</small></button></div>
 </main>
+<script src="assets/sprites/pixels.js"></script>
 <script src="js/courtyard.js"></script>
 <script src="js/game.js"></script>
 </body></html>
