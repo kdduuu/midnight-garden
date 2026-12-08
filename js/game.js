@@ -65,4 +65,4 @@ function drawLetterIcon(){const g=el('letter-icon').getContext('2d');g.clearRect
 }
 el('start').addEventListener('click',openLetter);el('letter-back').addEventListener('click',closeLetter);el('letter-begin').addEventListener('click',startGame);
 el('skin').addEventListener('click',()=>{outfit=1-outfit;el('skin').textContent=outfit?'◂ MIDNIGHT ▸':'◂ VELVET ▸';preview();});document.querySelector('.cartridge').classList.add('menu');
-el('interact').addEventListener('click',interact);el('close').addEventListener('click',closeDialog);el('reset').addEventListener('click',reset);reset();preview();drawLetterIcon();requestAnimationFrame(loop);
+el('interact').addEventListener('click',interact);el('close').addEventListener('click',closeDialog);el('reset').addEventListener('click',reset);reset();preview();drawLetterIcon();drawGothicLogo(el('title-logo').getContext('2d'));requestAnimationFrame(loop);
