@@ -31,3 +31,12 @@ button:active,button.held{background:#602b39}
 @media(pointer:coarse),(max-width:600px){.controls{display:flex}.cartridge{width:min(100vw,calc((100svh - 145px)*1.4117647))}.cartridge.menu{width:min(100vw,calc(100svh * 1.4117647))}}
 @media(max-height:500px) and (orientation:landscape) and (pointer:coarse){.cartridge{display:flex;align-items:center;width:100%;justify-content:center}.screen{width:min(calc(100vw - 172px),calc(100svh * 1.4117647));flex:none}.controls{position:relative;flex-direction:column;justify-content:center;padding:4px;width:164px;gap:8px}.pad{grid-template-columns:repeat(3,42px);grid-template-rows:repeat(3,38px)}.action{width:56px;height:56px}.cartridge.menu .screen{width:min(100vw,calc(100svh * 1.4117647))}}
 @media(max-width:600px){.title-copy{gap:3px}.title-copy h1{font-size:clamp(22px,7vw,42px)}.hud,.statusbar{font-size:9px}.dialog{font-size:12px;padding:8px}}
+
+/* Title scales with the actual game screen, not the browser window. */
+.screen{container-type:inline-size}
+.title-copy{width:55%}
+.title-copy h1{font-size:clamp(24px,9.5cqw,80px);line-height:.94}
+.title-copy small{font-size:clamp(7px,1.6cqw,13px)}
+.start{font-size:clamp(9px,2cqw,18px)}
+.skin{font-size:clamp(8px,1.5cqw,13px)}
+#skin-preview{width:clamp(24px,6cqw,64px)}
