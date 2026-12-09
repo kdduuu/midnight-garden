@@ -1,7 +1,7 @@
 'use strict';
 // Native 384×272 pixel art. A small, walkable Victorian music room, not a new quest map.
 const musicTarget={x:305,y:151,range:25};
-const musicBlocks=[{x:270,y:116,w:70,h:35},{x:149,y:108,w:86,h:14},{x:27,y:107,w:80,h:14},{x:62,y:177,w:43,h:22},{x:110,y:155,w:30,h:14},{x:272,y:216,w:71,h:18},{x:30,y:230,w:22,h:12}];
+const musicBlocks=[{x:270,y:116,w:70,h:35},{x:149,y:108,w:86,h:14},{x:27,y:107,w:80,h:14},{x:36,y:175,w:46,h:21},{x:89,y:188,w:30,h:14},{x:284,y:210,w:70,h:18},{x:20,y:133,w:22,h:12},{x:0,y:248,w:158,h:24},{x:226,y:248,w:158,h:24},{x:146,y:232,w:12,h:16},{x:226,y:232,w:12,h:16}];
 let roomPlayed=0,roomRecord=-1,roomFinished=false;
 function paintMusicRoom(g){
  const R=(x,y,w,h,c)=>rect(g,x,y,w,h,c),L=(x,y,a,b,c)=>line(g,x,y,a,b,c),E=(x,y,a,b,c)=>ellipse(g,x,y,a,b,c);
@@ -16,14 +16,25 @@ function paintMusicRoom(g){
  for(let x=21;x<359;x+=37){R(x,83,31,23,'#251f2c');R(x+1,84,29,1,'#775663');R(x+1,85,1,19,'#75515a');R(x+3,87,25,16,'#4a303d');R(x+5,89,21,1,'#60404b');R(x+5,90,1,11,'#60404b');D(x+15,96,3,'#88695e');D(x+15,96,1,'#c09a7b');}
  R(15,108,354,3,'#795b57');R(15,111,354,3,'#211f2d');
  // Staggered walnut boards; smaller towards the back of the room.
- R(0,114,384,158,'#342a35');let y=114,row=0;while(y<272){const h=9+Math.floor((y-114)/37);for(let x=-((row%3)*19);x<384;x+=57){const n=((Math.floor((x+114)/57)+row*3)%5+5)%5;R(x+1,y+1,56,h-1,['#4b383e','#503b41','#46353e','#543d43','#48363e'][n]);R(x+2,y+1,53,1,'#61474a');if(n%2===0){R(x+8,y+3,19,1,'#584044');R(x+29,y+h-3,20,1,'#3d3039');}R(x+4,y+h-2,1,1,'#73534e');}y+=h;row++;}
+ R(0,114,384,158,'#342a35');let y=114,row=0;while(y<272){const h=9+Math.floor((y-114)/37);for(let x=-((row%4)*13),j=0;x<384;j++){const w=[49,63,41,72,55][(j+row*2)%5],n=(j+row*3)%5;R(x+1,y+1,w-1,h-1,['#4b383e','#503b41','#46353e','#543d43','#48363e'][n]);R(x+2,y+1,w-4,1,'#61474a');if(n%2===0){R(x+8,y+3,Math.min(19,w-12),1,'#584044');R(x+22,y+h-3,Math.min(20,w-25),1,'#3d3039');}R(x+4,y+h-2,1,1,'#73534e');x+=w;}y+=h;row++;}
  // A more intimate open casement in the east bay, with a deep carved reveal.
  g.save();g.translate(278,10);
  const opening=[[5,82],[5,30],[11,20],[22,12],[34,4],[46,12],[57,20],[63,30],[63,82]];
  const surround=(d)=>[[5-d,82+d],[5-d,30],[11-d,20-d],[22-d,12-d],[34,4-d],[46+d,12-d],[57+d,20-d],[63+d,30],[63+d,82+d]];
  P(surround(7),'#242333');P(surround(5),'#6f6575');P(surround(3),'#96838a');P(surround(1),'#4c4558');P(opening,'#1c2334');
  g.save();g.beginPath();opening.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.closePath();g.clip();
- const view=document.createElement('canvas');view.width=384;view.height=85;paintEstateHorizon(view.getContext('2d'));g.imageSmoothingEnabled=false;g.drawImage(view,49,0,74,85,5,15,58,67);g.restore();
+ // Elevated view: the same blue-black skies, moon palette and stepped silhouettes as the estate, but beyond its walls.
+ R(5,4,58,78,'#1c2334');R(5,46,58,36,'#202a3d');
+ for(const [x,y] of [[12,25],[23,13],[51,21],[59,39],[15,47],[47,7],[55,28]])R(x,y,1,1,'#88929b');
+ E(35,30,14,14,'#303a50');E(35,30,12,12,'#e7dbb6');E(34,29,11,11,'#f4e6bd');
+ for(const [x,y,w,h] of [[29,25,4,2],[39,33,4,3],[32,37,3,2],[40,23,2,3],[26,31,3,2]]){R(x,y,w,h,'#d5cba9');R(x+1,y-1,Math.max(1,w-2),1,'#ded4b2');}
+ P([[5,65],[5,54],[12,50],[19,55],[27,48],[32,52],[42,45],[48,48],[55,42],[63,47],[63,82],[5,82]],'#303c52');
+ P([[5,71],[5,63],[13,57],[22,61],[31,57],[40,63],[50,53],[56,57],[63,54],[63,82],[5,82]],'#263449');
+ P([[5,75],[5,67],[15,68],[22,65],[29,69],[36,66],[43,68],[52,63],[63,65],[63,82],[5,82]],'#202c3e');
+ // A few distant treetops and a thin ribbon of silver mist, seen from above rather than at ground level.
+ for(const [x,y,h] of [[9,72,8],[16,73,10],[22,76,7],[46,75,7],[53,71,11],[59,74,8]]){P([[x,y-h],[x-3,y-3],[x-2,y-3],[x-4,y],[x+4,y],[x+2,y-3],[x+3,y-3]],'#192837');R(x,y,1,3,'#192837');}
+ P([[21,73],[30,71],[40,72],[35,74],[26,75],[36,77],[47,77],[39,79],[26,79],[18,76]],'#3a4a60');R(29,72,9,1,'#45556a');R(31,77,10,1,'#4a5969');
+ g.restore();
  // Narrow, angled wooden casements and leaded glass; moon remains clear.
  for(const side of [-1,1]){const x=side<0?5:63;const q=(u,v)=>[x+side*u,v];P([q(0,30),q(13,22),q(13,83),q(0,80)],'#242330');P([q(2,32),q(11,27),q(11,79),q(2,77)],'#65515e');P([q(3,35),q(9,31),q(9,75),q(3,74)],'#29394c');L(x+side*6,33,x+side*6,75,'#9b8074');L(x+side*3,53,x+side*10,51,'#887174');R(x+side*2,63,2,3,gold);}
  R(-2,82,72,3,'#a18d8c');R(-5,85,78,3,'#675d70');R(-2,88,72,2,ink);
@@ -43,6 +54,8 @@ function paintMusicRoom(g){
  for(const x of [34,88]){R(x,53,5,54,'#98807d');R(x+1,56,1,45,'#b49a8b');R(x+5,56,2,47,'#4e4151');R(x-2,104,9,4,'#82717b');}R(24,45,78,4,'#a3897c');R(27,49,72,3,'#423747');R(22,111,82,5,'#7a6b72');R(20,116,86,6,'#37303d');R(24,116,78,2,'#574957');
  R(49,19,29,22,'#211f2c');R(50,20,27,20,'#947463');R(52,22,23,16,'#4d3446');E(63,30,6,5,'#6f3e50');E(62,29,3,3,'#b65b6b');R(64,31,1,5,'#587158');R(57,34,5,1,'#67806a');
  for(const x of [32,92]){for(let yy=58;yy<102;yy+=9){R(x,yy,2,3,'#86737a');R(x+1,yy+1,1,1,'#b49a8b');}}for(let x=29;x<98;x+=9){D(x,47,2,'#76606a');R(x,46,1,1,'#c1a28d');}
+ for(const x of [37,89]){D(x,61,3,'#806d73');D(x,61,1,'#c5a99b');for(let yy=72;yy<101;yy+=7){L(x,yy-3,x,yy+3,'#7d6972');L(x,yy,x-2,yy-2,'#ae9389');L(x,yy+2,x+2,yy,'#a28a83');}}
+ D(63,52,3,'#8b7478');D(63,52,1,'#c7a794');R(45,53,12,1,'#7d6972');R(69,53,12,1,'#7d6972');
  // Books, a little brass clock and flowers live on the mantel.
  R(31,41,13,3,'#58424b');R(32,39,10,2,'#8e7161');E(84,37,6,7,'#60404a');E(84,37,4,5,'#bd9e75');L(84,37,84,34,'#4b3640');L(84,37,86,38,'#4b3640');R(79,42,10,2,'#78574f');
  g.restore();
@@ -60,13 +73,29 @@ function paintMusicRoom(g){
  R(132,66,3,12,'#74565b');E(133,68,4,6,'#9f795e');R(129,65,9,2,gold);R(132,57,3,8,'#c7ac83');R(133,54,1,4,'#ecc28c');
  // Side wall returns: visible thickness, carved pilasters, and a low skirting.
  for(const s of [-1,1]){const x=s<0?0:384,t=-s;P([[x,0],[x+t*15,0],[x+t*15,114],[x+t*7,272],[x,272]],'#282636');R(s<0?7:374,0,8,113,'#494354');R(s<0?9:375,6,2,100,'#766977');R(s<0?5:367,108,17,5,'#70616c');L(x+t*15,114,x+t*7,271,'#6e535d');L(x+t*13,115,x+t*5,271,'#261f2c');}
- // A compact woven rug, with floral border and rose motif rather than a ceremonial aisle.
- g.save();g.translate(-10,-3);
- const rug=[[145,160],[239,160],[256,173],[263,231],[246,248],[138,248],[121,231],[128,173]];
- P(rug.map(([x,y])=>[x+2,y+3]),'#292330');P(rug,'#382539');P([[146,163],[238,163],[253,175],[259,230],[244,245],[140,245],[125,230],[131,175]],'#987269');P([[148,166],[236,166],[250,177],[256,229],[242,242],[142,242],[128,229],[134,177]],'#4d293e');P([[151,171],[233,171],[246,180],[251,227],[239,237],[145,237],[133,227],[138,180]],'#653348');
- for(let x=151;x<=233;x+=13)for(const yy of [168,240]){D(x,yy,2,'#be917b');L(x-4,yy,x+4,yy,'#9b716e');}for(let y=180;y<=229;y+=12)for(const s of [-1,1]){const x=192+s*(55+Math.floor((y-180)/13));D(x,y,3,'#b28c77');L(x,y-4,x-s*3,y-1,'#877b6e');L(x,y+3,x-s*3,y+1,'#877b6e');}
- E(192,204,23,19,'#48273b');E(192,204,21,17,'#aa7f74');E(192,204,19,15,'#603147');for(const [x,y] of [[185,201],[199,201],[192,196],[192,211]])E(x,y,6,5,'#934b5c');E(192,202,5,5,'#c16b78');E(192,202,2,2,'#e3a1a0');L(192,209,192,218,'#998d78');L(192,214,185,210,'#998d78');L(192,214,199,210,'#998d78');
- g.restore();
+ // Compact central rose carpet. Every edge and stitch stays on the native integer pixel grid.
+ const rug=[[152,158],[232,158],[246,169],[251,216],[237,230],[147,230],[133,216],[138,169]];
+ P(rug.map(([x,y])=>[x+2,y+3]),'#292330');P(rug,'#382539');
+ P([[153,161],[231,161],[243,171],[247,215],[235,227],[149,227],[137,215],[141,171]],'#987269');
+ P([[155,164],[229,164],[240,173],[244,214],[233,224],[151,224],[140,214],[144,173]],'#4d293e');
+ P([[157,168],[227,168],[237,176],[240,212],[231,220],[153,220],[144,212],[147,176]],'#653348');
+ for(let x=157;x<=227;x+=10)for(const yy of [166,222]){D(x,yy,1,'#be917b');L(x-3,yy,x+3,yy,'#9b716e');}
+ for(let y=177;y<=211;y+=9)for(const side of [-1,1]){const x=192+side*(47+Math.floor((y-177)/11));D(x,y,2,'#b28c77');L(x,y-3,x-side*2,y-1,'#877b6e');L(x,y+2,x-side*2,y,'#877b6e');}
+ E(192,194,19,16,'#48273b');E(192,194,17,14,'#aa7f74');E(192,194,15,12,'#603147');
+ for(const [x,y] of [[186,192],[198,192],[192,188],[192,199]])E(x,y,5,4,'#934b5c');E(192,193,4,4,'#c16b78');E(192,193,2,2,'#e3a1a0');L(192,198,192,205,'#998d78');L(192,203,187,200,'#998d78');L(192,203,197,200,'#998d78');
+ // A smaller companion rug anchors the reading pair below the library; leave the central aisle open.
+ const nook=[[31,165],[103,165],[119,176],[122,211],[110,223],[31,223],[20,212],[20,178]];
+ P(nook.map(([x,y])=>[x+2,y+2]),'#2b2531');P(nook,'#492d40');P([[32,168],[102,168],[116,178],[119,210],[108,220],[33,220],[23,210],[23,179]],'#8c6a64');P([[34,171],[100,171],[113,180],[116,209],[107,217],[35,217],[26,209],[26,180]],'#583747');
+ for(let x=35;x<109;x+=9)for(const y of [169,219])D(x,y,1,'#c09b80');for(let y=181;y<212;y+=8)for(const x of [24,116])D(x,y,1,'#b58e79');
+ // The listening seat belongs to the music bay; a discreet carpet underfoot joins the zone without symmetry.
+ P([[282,199],[350,199],[362,208],[362,237],[352,245],[281,245],[273,235],[273,208]],'#302e38');P([[284,201],[349,201],[359,209],[359,235],[351,242],[283,242],[276,234],[276,209]],'#6e7770');P([[285,204],[348,204],[356,211],[356,233],[349,239],[285,239],[279,233],[279,211]],'#354a49');for(let x=286;x<350;x+=9){D(x,202,1,'#a19a79');D(x,240,1,'#a19a79');}
+ // Foreground doorway: the lower wall ends in a real opening aligned with the hearth and main rug.
+ R(0,253,158,19,'#272332');R(226,253,158,19,'#272332');R(0,253,158,3,'#76636d');R(226,253,158,3,'#76636d');R(0,257,158,3,'#493747');R(226,257,158,3,'#493747');
+ R(160,247,64,25,'#3c3542');R(160,247,64,2,'#8f7779');R(161,249,62,3,'#64505a');R(161,253,62,2,'#211f2d');R(161,257,62,15,'#272534');for(let x=163;x<224;x+=15){R(x,258,1,14,'#393343');R(x+1,258,12,1,'#41394a');}R(162,264,60,1,'#1e202c');
+ for(const x of [147,226]){R(x,245,12,27,'#211e2c');R(x+2,246,8,26,'#5b505e');R(x+3,247,2,25,'#89767c');R(x-2,245,16,3,'#82717b');R(x-1,249,14,2,'#39303e');}
+ // Open door leaves rest against each side of the entrance, out of the central walking path.
+ P([[158,252],[158,240],[146,232],[146,249]],'#372734');P([[157,250],[157,241],[148,236],[148,248]],'#694854');L(151,239,151,247,'#a27a68');R(155,246,2,2,'#c5a47f');
+ P([[226,252],[226,240],[238,232],[238,249]],'#372734');P([[227,250],[227,241],[236,236],[236,248]],'#694854');L(233,239,233,247,'#a27a68');R(227,246,2,2,'#c5a47f');
  // Lighting comes from the actual hearth and the window. Quantized levels retain native pixel art.
  const image=g.getImageData(0,0,384,272);for(let yy=0;yy<272;yy++)for(let xx=0;xx<384;xx++){const i=(yy*384+xx)*4;if(xx>=278&&xx<=346&&yy<99)continue;const warm=Math.max(0,1-Math.hypot((xx-192)/86,(yy-109)/88)),cool=yy>=101?Math.max(0,1-Math.abs(xx-(312-(yy-101)*.55))/(24+(yy-101)*.28)-(yy-101)/160):Math.max(0,1-Math.hypot((xx-311)/55,(yy-70)/52));const a=Math.floor(warm*8),b=Math.floor(cool*7);image.data[i]+=a*5-b;image.data[i+1]+=a*2+b*2;image.data[i+2]-=a;image.data[i+2]+=b*5;}g.putImageData(image,0,0);
  // Candles on the central mantel and one beside the window.
@@ -82,7 +111,7 @@ function roomFurniture(g,x,y,kind){
   for(const s of [-1,1]){const u=s*17;E(u,-17,7,5,'#5c3743');R(u-6,-17,12,12,'#6d414c');R(u-5,-19,10,3,'#a37a69');R(u-3,-16,2,9,'#a16b64');R(u-2,-4,4,8,'#3b2834');R(u-1,-3,1,5,'#976c60');}R(-17,-4,34,4,'#966c60');R(-13,-3,26,1,'#c18b71');
   for(const [u,v] of [[-10,-32],[-7,-30],[8,-28],[-5,-15],[5,-15]]){R(u,v,3,1,stitch);R(u+1,v+1,1,1,lit);}
  }else if(kind==='settee'){
-  E(0,3,38,8,'#262331');R(-35,-17,70,17,'#352731');E(-24,-23,13,15,'#3a2b39');E(-24,-23,10,12,'#36534e');R(-25,-22,51,12,'#395850');R(-24,-21,48,2,'#526d60');E(27,-15,9,7,'#4b695e');R(-30,-12,60,10,'#4c695e');E(-29,-15,7,6,'#557368');R(-32,-14,5,10,'#456359');R(-32,-17,6,2,'#7a8877');R(-27,-11,53,2,'#71877a');R(-34,-4,67,4,'#936e60');for(const u of [-28,25]){R(u,0,4,6,'#513741');R(u+1,1,1,4,'#a37a64');}for(const u of [-18,-6,6,18]){L(u,-20,u+4,-16,'#2e4542');R(u+3,-16,2,1,'#a69d7f');}R(-20,-15,13,5,'#774354');R(-20,-16,10,1,'#9b5c70');R(-8,-14,2,4,'#b17d76');R(-19,-15,11,1,'#b3787f');R(8,-11,14,4,'#66586b');R(9,-11,12,1,'#9b8390');for(const [u,v] of [[-25,-8],[-8,-6],[4,-8],[20,-6]])R(u,v,4,1,'#637d6e');
+  E(0,3,38,8,'#262331');R(-35,-17,70,17,'#352731');E(-24,-23,13,15,'#3a2b39');E(-24,-23,10,12,'#36534e');R(-25,-22,51,12,'#395850');R(-24,-21,48,2,'#526d60');E(27,-15,9,7,'#4b695e');R(-30,-12,60,10,'#4c695e');E(-29,-15,7,6,'#557368');R(-32,-14,5,10,'#456359');R(-32,-17,6,2,'#7a8877');R(-27,-11,53,2,'#71877a');R(-34,-4,67,4,'#936e60');for(const u of [-28,25]){R(u,0,4,6,'#513741');R(u+1,1,1,4,'#a37a64');}for(const u of [-18,-6,6,18]){L(u,-20,u+4,-16,'#2e4542');R(u+3,-16,2,1,'#a69d7f');}R(-20,-15,13,5,'#774354');R(-20,-16,10,1,'#9b5c70');R(-8,-14,2,4,'#b17d76');R(-19,-15,11,1,'#b3787f');R(8,-11,14,4,'#66586b');R(9,-11,12,1,'#9b8390');for(const [u,v] of [[-25,-8],[-8,-6],[4,-8],[20,-6]])R(u,v,4,1,'#637d6e');E(-24,-26,8,9,'#48685c');L(-30,-26,-24,-33,'#83917d');L(-24,-33,-19,-28,'#718777');for(const u of [-24,-12,0,12,24]){R(u,-3,2,1,'#c3a087');R(u+1,-2,1,1,'#a17b67');}for(const u of [-28,25]){R(u-1,5,6,2,'#76544c');R(u,6,4,1,'#a37a64');}R(11,-13,13,5,'#675060');R(12,-12,12,1,'#a1858a');R(14,-10,9,1,'#8c7180');
  }else if(kind==='table'){
   E(0,3,15,5,'#28232e');R(-2,-14,4,18,'#63414a');R(-1,-13,1,14,'#a17b66');R(-9,2,19,2,'#815b55');E(0,-15,16,6,'#362833');E(0,-17,16,6,'#936d5b');E(0,-18,14,4,'#66444d');
   R(-10,-21,12,3,'#bfab8c');R(-9,-24,12,3,'#5d495b');R(-8,-23,10,1,'#ae9b83');R(6,-31,3,11,'#d8b68c');R(7,-30,1,9,'#f1d6a5');R(7,-35,1,4,'#edb273');R(6,-32,3,2,'#f8d999');
@@ -107,7 +136,7 @@ function drawRecordCabinet(g){
  g.restore();
 }
 function musicStatus(){el('objective').textContent=`RECORDS ${roomPlayed}/2`;el('status').textContent=roomPlayed===2?'Both records returned.':roomPlayed===1?'Place the second record.':'Approach the record player.';if(roomFinished)el('status').textContent='The musical journey is complete.';}
-function resetMusic(){roomPlayed=0;roomRecord=-1;roomFinished=false;P.x=192;P.y=238;P.dir='up';el('area-name').textContent='THE MUSIC ROOM';musicStatus();}
+function resetMusic(){roomPlayed=0;roomRecord=-1;roomFinished=false;P.x=192;P.y=249;P.dir='up';el('area-name').textContent='THE MUSIC ROOM';musicStatus();}
 function enterMusicRoom(){if(!cemeteryRecovered||!found)return;area='music';reset();openDialog('Emily','Finally, somewhere to play my records.');el('close').focus({preventScroll:true});}
 function showRoomCover(i){const c=el('recovered-cover'),g=c.getContext('2d');g.clearRect(0,0,68,68);rect(g,0,0,68,68,'#34313e');for(let k=0;k<4;k++)(i===0?coverPixel:gardenCoverPixel)(g,k,2+k%2*32,2+Math.floor(k/2)*32);c.dataset.coverSource=i===0?coverSource:lanaSource;c.setAttribute('aria-label',i===0?'Avenged Sevenfold':'Ultraviolence');c.hidden=false;}
 function interactMusic(){if(!near(musicTarget)){el('status').textContent='Approach the record player.';return;}if(roomPlayed<2){roomRecord=roomPlayed++;musicStatus();openDialog('Emily',roomRecord===0?'Avenged Sevenfold. Right where it belongs.':'Ultraviolence. Both records, finally.');showRoomCover(roomRecord);return;}roomFinished=true;musicStatus();openDialog('Emily','Well, that was worth the trouble.');}
@@ -119,6 +148,6 @@ function drawMusicRoom(g){g.drawImage(musicLayer,0,0);
  for(const [x,y,w,h,c] of [[53,97,20,5,'#b85b43'],[50,96,8,4,'#c36b47'],[55,91,5,10,'#d18451'],[58,87+f,4,12-f,'#e6a25f'],[62,92,9,9,'#df9556'],[65,83+(2-f),3,14+f,'#d28651'],[68,89,4,11,'#e9ab65'],[72,94-f,3,7+f,'#b96a4b'],[57,97,13,5,'#e7ab63'],[60,92+f,4,8-f,'#f5cb83'],[64,96,4,5,'#f7d99b']])rect(g,x,y,w,h,c);
  if(f===1)rect(g,67,79,1,1,'#d49b6b');if(f===2)rect(g,58,83,1,1,'#e7ad72');
  g.restore();
- const props=[{y:195,draw:()=>roomFurniture(g,83,195,'chair')},{y:166,draw:()=>roomFurniture(g,125,166,'table')},{y:229,draw:()=>roomFurniture(g,307,229,'settee')},{y:238,draw:()=>roomFurniture(g,41,238,'vase')},{y:151,draw:()=>drawRecordCabinet(g)},{y:P.y,draw:()=>char(g,P)}];props.sort((a,b)=>a.y-b.y);for(const p of props)p.draw();
+ const props=[{y:192,draw:()=>roomFurniture(g,59,192,'chair')},{y:199,draw:()=>roomFurniture(g,104,199,'table')},{y:225,draw:()=>roomFurniture(g,319,225,'settee')},{y:143,draw:()=>roomFurniture(g,31,143,'vase')},{y:151,draw:()=>drawRecordCabinet(g)},{y:P.y,draw:()=>char(g,P)}];props.sort((a,b)=>a.y-b.y);for(const p of props)p.draw();
  if(near(musicTarget)&&!dialogue){rect(g,300,132,11,10,'#1d1928');rect(g,301,131,9,1,'#bc92a2');g.fillStyle='#e9d9b9';g.font='8px monospace';g.textAlign='center';g.fillText('E',305,140);}else if(!roomFinished&&!dialogue&&Math.sin(anim*3)>.1){rect(g,343,111,1,5,'#e9d9b9');rect(g,341,113,5,1,'#e9d9b9');}
 }
