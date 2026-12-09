@@ -144,11 +144,11 @@ function drawRecordCabinet(g){
  R(157,113,13,12,'#211e2b');R(214,113,13,12,'#211e2b');for(let i=0;i<4;i++){coverPixel(g,i,158+i%2*5,114+Math.floor(i/2)*5,5);gardenCoverPixel(g,i,215+i%2*5,114+Math.floor(i/2)*5,5);}
  g.restore();
 }
-function musicStatus(){el('objective').textContent=`RECORDS ${roomPlayed}/2`;el('status').textContent=roomPlayed===2?'Both records returned.':roomPlayed===1?'Place the second record.':'Approach the record player.';if(roomFinished)el('status').textContent='The musical journey is complete.';}
-function resetMusic(){roomPlayed=0;roomRecord=-1;roomFinished=false;P.x=192;P.y=249;P.dir='up';el('area-name').textContent='THE MUSIC ROOM';musicStatus();}
+function musicStatus(){setText('objective',`RECORDS ${roomPlayed}/2`);setText('status',roomPlayed===2?'Both records returned.':roomPlayed===1?'Place the second record.':'Approach the record player.');if(roomFinished)setText('status','The musical journey is complete.');}
+function resetMusic(){roomPlayed=0;roomRecord=-1;roomFinished=false;P.x=192;P.y=249;P.dir='up';setText('area-name','THE MUSIC ROOM');musicStatus();}
 function enterMusicRoom(){if(!cemeteryRecovered||!found)return;area='music';reset();openDialog('Emily','Finally, somewhere to play my records.');el('close').focus({preventScroll:true});}
-function showRoomCover(i){const c=el('recovered-cover'),g=c.getContext('2d');g.clearRect(0,0,68,68);rect(g,0,0,68,68,'#34313e');for(let k=0;k<4;k++)(i===0?coverPixel:gardenCoverPixel)(g,k,2+k%2*32,2+Math.floor(k/2)*32);c.dataset.coverSource=i===0?coverSource:lanaSource;c.setAttribute('aria-label',i===0?'Avenged Sevenfold':'Ultraviolence');c.hidden=false;}
-function interactMusic(){if(!near(musicTarget)){el('status').textContent='Approach the record player.';return;}if(roomPlayed<2){roomRecord=roomPlayed++;musicStatus();openDialog('Emily',roomRecord===0?'Avenged Sevenfold. Right where it belongs.':'Ultraviolence. Both records, finally.');showRoomCover(roomRecord);return;}roomFinished=true;musicStatus();openDialog('Emily','Well, that was worth the trouble.');}
+function showRoomCover(i){showAlbumPanel(i===0?'avenged':'lana',new Set([0,1,2,3]));}
+function interactMusic(){if(!near(musicTarget)){setText('status','Approach the record player.');return;}if(roomPlayed<2){roomRecord=roomPlayed++;musicStatus();openDialog('Emily',roomRecord===0?'Avenged Sevenfold. Right where it belongs.':'Ultraviolence. Both records, finally.');showRoomCover(roomRecord);return;}roomFinished=true;musicStatus();openDialog('Emily','Well, that was worth the trouble.');}
 function drawMusicRoom(g){g.drawImage(musicLayer,0,0);
  // Flames in the hearth and tiny sparks, drawn at native pixel scale.
  g.save();g.translate(129,0);
