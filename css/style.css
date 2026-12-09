@@ -134,3 +134,32 @@ button:active,button.held{background:#602b39}
 /* Album reconstruction appears only in the first chapter’s dialogue. */
 #recovered-cover{float:right;width:clamp(40px,12cqw,72px);height:auto;image-rendering:pixelated;margin:0 0 4px 10px;border:1px solid #b7a795}
 #recovered-cover[hidden]{display:none}
+
+/* Game UI: restrained brass, wine and ink, with pixel-stepped arrows. */
+.language-menu{display:flex;align-items:center;gap:clamp(4px,1cqw,10px);position:absolute;top:100%;left:5px;margin-top:5px;color:#988477;font:bold clamp(10px,1.45cqw,14px) Consolas,monospace;letter-spacing:.09em}
+.language-menu button{background:#151827b8;border-bottom:1px solid transparent;padding:5px 7px;min-height:28px;color:#b7a795;font:inherit}
+.language-menu button[aria-pressed="true"]{color:#f0dfbe;border-bottom-color:#c29881;background:#382337b8}
+.language-menu button:hover{color:#fff0cd}
+[data-nav]{display:inline-flex!important;align-items:center;justify-content:center;gap:7px;min-height:28px;letter-spacing:.05em;line-height:1.15;font-weight:bold}
+.nav-arrow{display:inline-block;width:9px;height:9px;flex:none;background:currentColor;clip-path:polygon(0 0,33% 0,33% 22%,66% 22%,66% 39%,100% 39%,100% 61%,66% 61%,66% 78%,33% 78%,33% 100%,0 100%)}
+[data-nav="back"] .nav-arrow{transform:scaleX(-1)}
+.envelope .quiet,.letter-actions button,.letter-actions #letter-back,.prologue-actions button,.dialog #close{background:#272333;border:1px solid #a17e72;box-shadow:inset 0 0 0 2px #3e3040,2px 2px #101624;color:#ecd8b4;padding:6px 10px;font-size:clamp(10px,1.55cqw,15px)}
+[data-nav="next"]{background:#4d293e!important}
+[data-nav]:hover{background:#654052!important;color:#fff1ce}
+.seal-hint{top:79%;height:3.5%;display:flex;justify-content:center;align-items:center}
+#seal-caption{width:30.2%;height:auto;image-rendering:pixelated}
+#open-envelope:not(:disabled)::after{content:"";position:absolute;left:72%;top:17%;width:11%;aspect-ratio:1;background:#f3d3a2;clip-path:polygon(40% 0,60% 0,60% 40%,100% 40%,100% 60%,60% 60%,60% 100%,40% 100%,40% 60%,0 60%,0 40%,40% 40%);animation:seal-glint 1.8s steps(3,end) infinite;pointer-events:none}
+@keyframes seal-glint{0%,100%{opacity:.2}45%{opacity:1}70%{opacity:.3}}
+@media(prefers-reduced-motion:reduce){#open-envelope:not(:disabled)::after{animation:none;opacity:.85}}
+.dialog,.prologue-box{background:#171b2a;border:1px solid #ad9080;box-shadow:inset 0 0 0 2px #302838,inset 0 0 0 3px #67515d,3px 3px #11131f;color:#eadac0;padding:clamp(10px,1.8cqw,19px);font:clamp(12px,1.75cqw,18px)/1.45 Consolas,'Courier New',monospace}
+.dialog{left:2%;right:2%;bottom:clamp(23px,3.6cqw,42px);display:flex;align-items:center;gap:clamp(10px,2cqw,24px)}
+.dialog-copy{flex:1;min-width:0;display:flex;flex-direction:column;gap:clamp(4px,.7cqw,8px)}
+.dialog strong,.prologue-box strong{color:#e0aa94;font-size:.9em;letter-spacing:.12em;margin:0;text-transform:uppercase}
+.dialog strong::after{content:"";display:block;width:32px;height:1px;background:#96616d;margin-top:3px}
+.dialog #message{overflow-wrap:break-word}
+.dialog #close{align-self:flex-end;margin:4px 0 0}
+.prologue-box .hero-copy{gap:4px;color:#eadac0}.prologue-box .skin{padding:4px 8px;background:#2c2635;border:1px solid #8d6e6a;color:#eadac0;box-shadow:inset 0 0 0 2px #382b3a}.prologue-actions{margin-top:7px}
+#album-panel{flex:none;margin:0;display:flex;flex-direction:column;align-items:center;gap:5px;width:clamp(65px,15cqw,132px);padding:5px 5px 4px;background:#24212f;box-shadow:inset 0 0 0 1px #66515f}
+#album-panel[hidden]{display:none}#recovered-cover{float:none;display:block;width:100%;height:auto;aspect-ratio:1;margin:0;border:0;box-shadow:0 0 0 1px #191b29;image-rendering:pixelated}
+#recovered-cover[hidden]{display:none}#album-name{font:bold clamp(9px,1.3cqw,13px)/1.2 Consolas,monospace;color:#d7bda3;text-align:center;overflow-wrap:anywhere}
+@media(max-width:600px){.dialog,.prologue-box{font-size:clamp(11px,2.8cqw,14px);padding:9px}.dialog{gap:8px;bottom:25px}.dialog #close,[data-nav]{min-height:26px;padding:4px 6px}.hero-select{gap:8px}#album-panel{width:clamp(84px,20cqw,100px)}.language-menu{gap:3px}.language-menu button{padding:3px 6px}}
