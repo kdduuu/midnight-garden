@@ -54,10 +54,25 @@ let openingStage='title';
 const gateTarget={x:192,y:116,range:25},gateBlocks=[{x:50,y:135,w:40,h:12},{x:294,y:135,w:40,h:12},{x:121,y:201,w:8,h:8},{x:255,y:201,w:8,h:8},{x:16,y:155,w:12,h:8},{x:356,y:164,w:12,h:8}];
 function sceneLayer(draw){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;draw(g);return c;}
 const gateLayer=sceneLayer(paintCastleGates),deskLayer=sceneLayer(g=>paintInvitationDesk(g,false)),paperLayer=sceneLayer(g=>paintInvitationDesk(g,true));
-let sealStart=null,sealFrame=-1;
-function resetSeal(){sealStart=null;sealFrame=-1;el('open-envelope').disabled=false;paintInvitationEnvelope(el('letter-icon').getContext('2d'));}
-function breakSeal(){if(sealStart!==null)return;if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){showOpening('letter','letter-begin');return;}sealStart=performance.now();el('open-envelope').disabled=true;}
-function drawOpening(g){if(openingStage==='envelope'&&sealStart!==null){const elapsed=performance.now()-sealStart;const phase=elapsed<150?0:elapsed<350?1:elapsed<550?2:elapsed<750?3:elapsed<950?4:5;if(phase!==sealFrame){sealFrame=phase;paintInvitationEnvelope(el('letter-icon').getContext('2d'),phase);}if(performance.now()-sealStart>=1150){showOpening('letter','letter-begin');}} if(openingStage==='outfit'){g.drawImage(gateLayer,0,0);char(g,{x:192,y:164,dir:'down',walk:0,moving:false});}else if(openingStage==='title')g.drawImage(titleLayer,0,0);else g.drawImage(openingStage==='letter'?paperLayer:deskLayer,0,0);}
+// Show each frame in sequence, even when reduced motion is requested.
+let sealTimer=null,sealOpening=false;
+function resetSeal(){clearTimeout(sealTimer);sealTimer=null;sealOpening=false;el('open-envelope').disabled=false;paintInvitationEnvelope(el('letter-icon').getContext('2d'));}
+function breakSeal(){
+ if(sealOpening||openingStage!=='envelope')return;
+ sealOpening=true;el('open-envelope').disabled=true;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const frames=reduced?[[1,320],[2,380]]:[[1,240],[2,240],[3,120],[4,120],[5,150],[6,140],[7,140],[8,300]];
+ let i=0;
+ function advance(){
+  if(!sealOpening||openingStage!=='envelope')return;
+  if(i===frames.length){showOpening('letter','letter-begin');return;}
+  const [phase,hold]=frames[i++];
+  paintInvitationEnvelope(el('letter-icon').getContext('2d'),phase);
+  sealTimer=setTimeout(advance,hold);
+ }
+ advance();
+}
+function drawOpening(g){if(openingStage==='outfit'){g.drawImage(gateLayer,0,0);char(g,{x:192,y:164,dir:'down',walk:0,moving:false});}else if(openingStage==='title')g.drawImage(titleLayer,0,0);else g.drawImage(openingStage==='letter'?paperLayer:deskLayer,0,0);}
 function showOpening(stage,focusId){resetSeal();openingStage=stage;document.querySelector('.title-copy').hidden=stage!=='title';el('envelope').hidden=stage!=='envelope';el('letter').hidden=stage!=='letter';el('prologue').hidden=stage!=='outfit';if(focusId)el(focusId).focus({preventScroll:true});}
 function openingNext(){if(started)return;switch(openingStage){case 'title':showOpening('envelope','open-envelope');break;case 'envelope':breakSeal();break;case 'letter':showOpening('outfit','skin');break;case 'outfit':startGame();break;}}
 function openingBack(){if(started)return;switch(openingStage){case 'envelope':showOpening('title','start');break;case 'letter':showOpening('envelope','open-envelope');break;case 'outfit':showOpening('letter','letter-begin');break;}}
