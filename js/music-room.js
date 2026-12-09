@@ -144,11 +144,11 @@ function drawRecordCabinet(g){
  R(157,113,13,12,'#211e2b');R(214,113,13,12,'#211e2b');for(let i=0;i<4;i++){coverPixel(g,i,158+i%2*5,114+Math.floor(i/2)*5,5);gardenCoverPixel(g,i,215+i%2*5,114+Math.floor(i/2)*5,5);}
  g.restore();
 }
-function musicStatus(){setText('objective',`RECORDS ${roomPlayed}/2`);setText('status',roomPlayed===2?'Both records returned.':roomPlayed===1?'Place the second record.':'Approach the record player.');if(roomFinished)setText('status','The musical journey is complete.');}
+function musicStatus(){setText('objective',`RECORDS ${roomPlayed}/2`);setText('status',roomPlayed===2?'Both records returned.':roomPlayed===1?'Place the second record.':'Approach the record player.');}
 function resetMusic(){roomPlayed=0;roomRecord=-1;roomFinished=false;P.x=192;P.y=249;P.dir='up';setText('area-name','THE MUSIC ROOM');musicStatus();}
-function enterMusicRoom(){if(!cemeteryRecovered||!found)return;area='music';reset();openDialog('Emily','Finally, somewhere to play my records.');el('close').focus({preventScroll:true});}
+function enterMusicRoom(){if(!cemeteryRecovered||!found)return;area='music';reset();openStory('musicEnter');}
 function showRoomCover(i){showAlbumPanel(i===0?'avenged':'lana',new Set([0,1,2,3]));}
-function interactMusic(){if(!near(musicTarget)){setText('status','Approach the record player.');return;}if(roomPlayed<2){roomRecord=roomPlayed++;musicStatus();openDialog('Emily',roomRecord===0?'Avenged Sevenfold. Right where it belongs.':'Ultraviolence. Both records, finally.');showRoomCover(roomRecord);return;}roomFinished=true;musicStatus();openDialog('Emily','Well, that was worth the trouble.');}
+function interactMusic(){if(!near(musicTarget)){setText('status','Approach the record player.');return;}if(roomPlayed<2){roomRecord=roomPlayed++;roomFinished=roomPlayed===2;musicStatus();openStory(roomRecord===0?'musicAvenged':'musicLana',()=>showRoomCover(roomRecord));return;}musicStatus();}
 function drawMusicRoom(g){g.drawImage(musicLayer,0,0);
  // Flames in the hearth and tiny sparks, drawn at native pixel scale.
  g.save();g.translate(129,0);
@@ -164,5 +164,5 @@ function drawMusicRoom(g){g.drawImage(musicLayer,0,0);
  if(f===1)rect(g,67,79,1,1,'#d49b6b');if(f===2)rect(g,58,83,1,1,'#e7ad72');
  g.restore();
  const props=[{y:192,draw:()=>roomFurniture(g,59,192,'chair')},{y:199,draw:()=>roomFurniture(g,104,199,'table')},{y:217,draw:()=>roomFurniture(g,319,217,'settee')},{y:143,draw:()=>roomFurniture(g,31,143,'vase')},{y:151,draw:()=>drawRecordCabinet(g)},{y:P.y,draw:()=>char(g,P)}];props.sort((a,b)=>a.y-b.y);for(const p of props)p.draw();
- if(near(musicTarget)&&!dialogue){rect(g,300,132,11,10,'#1d1928');rect(g,301,131,9,1,'#bc92a2');g.fillStyle='#e9d9b9';g.font='8px monospace';g.textAlign='center';g.fillText('E',305,140);}else if(!roomFinished&&!dialogue&&Math.sin(anim*3)>.1){rect(g,343,111,1,5,'#e9d9b9');rect(g,341,113,5,1,'#e9d9b9');}
+ if(near(musicTarget)&&!dialogue&&!roomFinished){rect(g,300,132,11,10,'#1d1928');rect(g,301,131,9,1,'#bc92a2');g.fillStyle='#e9d9b9';g.font='8px monospace';g.textAlign='center';g.fillText('E',305,140);}else if(!roomFinished&&!dialogue&&Math.sin(anim*3)>.1){rect(g,343,111,1,5,'#e9d9b9');rect(g,341,113,5,1,'#e9d9b9');}
 }

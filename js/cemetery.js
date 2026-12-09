@@ -10,9 +10,9 @@ function cemeteryTarget(){return cemeteryFragments.find((f,i)=>!recoveredPieces.
 function interactCemetery(){
  const target=cemeteryTarget();if(!target){setText('status','Move closer to a shining object.');return;}
  const index=cemeteryFragments.indexOf(target);
- if(index>=0){recoveredPieces.add(index);cemeteryStatus();if(recoveredPieces.size===4){openDialog('Emily','All four pieces! Now where did the record go? The chapel, perhaps.');showRecoveredCover();}else{openDialog('Emily',`A piece of the album cover. ${recoveredPieces.size} of 4 found.`);showRecoveredCover();}return;}
- if(target===cemeteryRecord){if(recoveredPieces.size<4){openDialog('Emily','The record is here, but its cover is scattered through the cemetery.');return;}cemeteryRecovered=true;cemeteryStatus();openDialog('Emily','Avenged Sevenfold. Found it! One album down. The rose garden is just ahead.');showRecoveredCover();return;}
- if(cemeteryRecovered)enterGarden();else openDialog('Emily','Not yet. I still have an album to find.');
+ if(index>=0){recoveredPieces.add(index);cemeteryStatus();if(recoveredPieces.size===4)openStory('cemeteryCover',showRecoveredCover);return;}
+ if(target===cemeteryRecord){if(recoveredPieces.size<4){cemeteryStatus();return;}cemeteryRecovered=true;cemeteryStatus();openStory('cemeteryRecord',showRecoveredCover);return;}
+ if(cemeteryRecovered)enterGarden();else cemeteryStatus();
 }
 // Offline placeholder retained from the previous version; the label artwork is loaded separately.
 const coverMotif=['........................','........................','..##................##..','..####............####..','...#####........#####...','....##.###.##.###.##....','.....##.######.##.....','.......##########.......','........########........','.........######.........','.........#.#..#.#.......','.........########.......','..........######........','...........####.........','...........#..#.........','........................','........................','........................','........................','........................','........................','........................','........................','........................'];
