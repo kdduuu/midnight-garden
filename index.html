@@ -32,7 +32,7 @@
         <div class="prologue-actions"><button id="prologue-back" class="quiet" type="button">◂ BACK</button><button id="prologue-next" type="button">CONTINUE ▸</button></div></div>
       </section>
     </div>
-    <div class="dialog" id="dialog" hidden><strong id="speaker"></strong><div id="message"></div><button id="close" type="button">CONTINUE ▸</button></div>
+    <div class="dialog" id="dialog" hidden><strong id="speaker"></strong><canvas id="recovered-cover" width="28" height="28" hidden aria-label="Recovered album cover fragments"></canvas><div id="message"></div><button id="close" type="button">CONTINUE ▸</button></div>
     <div class="statusbar"><span id="status" role="status">Find the missing record.</span><button id="reset" type="button">RESET</button></div>
   </div>
   <div class="controls"><div class="pad" aria-label="Movement"><button class="up" data-dir="up" aria-label="Up">▲</button><button class="left" data-dir="left" aria-label="Left">◀</button><button class="right" data-dir="right" aria-label="Right">▶</button><button class="down" data-dir="down" aria-label="Down">▼</button></div><button class="action" id="interact" aria-label="Interact">A<small>INTERACT</small></button></div>
@@ -41,6 +41,7 @@
 <script src="assets/sprites/estate-art.js"></script>
 <script src="assets/sprites/stationery.js"></script>
 <script src="js/courtyard.js"></script>
+<script src="js/cemetery.js"></script>
 <script src="js/game.js"></script>
 </body>
 </html>

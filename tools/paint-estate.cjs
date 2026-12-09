@@ -384,7 +384,48 @@ function horizon(){
  for(const x of [5,37,79,115,209,237,322,378]){const h=ir(13,21);a.line(x,81,x+ir(-4,4),81-h,19);for(let j=0;j<5;j++){const y=81-j*3;a.sprite(x+ir(-5,0),y,leaf2,[17,19,20,21]);if(j%2===0)rose(a,x+ir(-4,4),y);}}
  return a;
 }
+// Western burial garden: same estate craftsmanship, but an independent composition.
+function cemetery(){
+ seed=730;const a=art(384,272,2),{rect,poly,line,dot,ell}=a;
+ sky(a,76,28,20,99);hills(a,52,19,62,2.8);hills(a,68,16,61,.8);hills(a,82,13,46,3.5);
+ skyline(a,-20,83,.7,46,61,62);skyline(a,125,88,.57,46,61,62);
+ const m=art(150,112);manor(m,7,108);const shade={30:42,31:47,32:48,33:53,34:54,35:55,36:55,37:72,38:73,42:46};
+ for(let y=0;y<84;y++)for(let x=0;x<113;x++){const c=m.p[Math.floor(y/.75)*150+Math.floor(x/.75)];if(c)dot(244+x,3+y,shade[c]??c);}
+ for(let x=0;x<384;x+=5)fir(a,x,88+ir(-2,3),ir(9,23),3,46);
+ // Low perimeter, a distant open passage toward the rose garden; no duplicate main gate.
+ gateWall(a,-4,282,94);gateWall(a,349,390,94);gateTower(a,6,94,24,43,24);gateTower(a,223,94,17,27,16);pillar(a,284,94,43,10);pillar(a,350,94,43,10);
+ railing(a,40,79,93,22);poly([[293,94],[341,94],[332,79],[312,75]],47);rect(0,94,384,178,17);
+ poly([[0,112],[39,101],[78,119],[126,110],[164,126],[203,108],[247,119],[284,107],[334,119],[384,111],[384,272],[0,272]],18);
+ poly([[0,211],[30,204],[63,219],[104,232],[138,255],[150,272],[0,272]],17);poly([[384,189],[348,200],[328,229],[299,245],[274,272],[384,272]],17);
+ // Winding, connected walkways: distinctive fork, no fountain or copied garden plan.
+ const routes=[[[192,272],[192,225],[178,192],[179,165],[209,144],[253,138],[292,117],[318,94]],[[178,192],[139,180],[112,167],[88,168]],[[179,165],[146,145],[116,143]],[[192,225],[236,224],[270,210],[318,210],[350,185]]];
+ function road(w){for(let y=94;y<272;y++)for(let x=0;x<384;x++){let d=999;for(const pts of routes)for(let i=1;i<pts.length;i++){const [u,v]=pts[i-1],[q,z]=pts[i],dx=q-u,dy=z-v,t=Math.max(0,Math.min(1,((x-u)*dx+(y-v)*dy)/(dx*dx+dy*dy)));d=Math.min(d,Math.hypot(x-u-dx*t,y-v-dy*t));}if(d<w/2+2)dot(x,y,d<w/2?32:d<w/2+1?54:11);}}
+ road(24);
+ for(let y=98;y<272;y+=6)for(let x=0;x<384;x++){if(a.p[y*384+x]===32){dot(x,y,31);if((x+y)%5===0)dot(x,y+1,33);}if(a.p[y*384+x]===17||a.p[y*384+x]===18){if(rnd()<.035)rect(x,y,ir(1,3),1,19);}}
+ for(let y=99;y<272;y+=6)for(let x=ir(0,11);x<384;x+=13)for(let j=1;j<6;j++)if(a.p[(y+j)*384+x]===32)dot(x,y+j,31);
+ // Irregular beds, quieter than the rose courtyard. Clear walking lanes and fragment sites.
+ gateBorder(a,[[18,111,21,10],[62,111,18,8],[127,106,20,9],[186,111,17,9],[260,102,17,7],[370,113,13,9],[17,219,17,12],[43,245,22,11],[110,249,22,11],[144,266,18,8],[281,260,22,10],[339,251,23,12],[375,231,15,9]]);
+ for(const [x,y,w,h,n] of [[27,156,21,12,5],[133,188,16,10,4],[217,111,19,8,4],[243,182,19,11,5],[65,229,19,10,4],[309,163,18,9,4],[337,239,19,12,5]])gateRoseBed(a,x,y,w,h,n);
+ // Mausoleum, a miniature chapel with the manor's native pointed windows and slate roofing.
+ const cx=86,b=153;ell(cx+6,b+4,36,7,11);rect(64,104,46,46,31);rect(66,107,42,41,32);poly([[61,104],[85,79],[112,104]],30);poly([[61,104],[85,79],[80,91],[68,104]],42);line(60,105,85,79,35,2);line(85,79,112,105,33,2);
+ rect(107,106,12,43,31);poly([[108,105],[119,98],[132,111],[119,111]],30);rect(119,111,10,36,31);windowAt(a,119,119,7,16,0);
+ line(66,103,85,84,34);line(85,84,107,103,31);ell(86,97,6,6,35);ell(86,97,4,4,30);rect(85,93,2,8,34);rect(82,96,8,2,34);rect(82,72,2,9,36);rect(79,75,8,2,35);stoneArch(a,86,147,27,34,false);poly([[77,147],[77,125],[86,116],[95,125],[95,147]],30);line(86,119,86,145,33);rect(82,141,2,5,37);rect(89,139,2,7,37);dot(82,139,38);dot(89,137,38);
+ for(const x of [63,108]){rect(x,107,4,42,33);rect(x-1,105,6,3,35);rect(x-1,146,6,3,35);}
+ rect(63,149,50,3,35);rect(60,152,56,3,33);rect(57,155,62,3,34);
+ // Different headstones and memorials, small carved silhouettes rather than repeated tiles.
+ function grave(x,y,w,h,kind){ell(x+2,y+1,w/2+3,4,11);const l=x-Math.floor(w/2),r=l+w;rect(l-2,y-4,w+4,4,31);rect(l-2,y-5,w+4,1,35);
+  if(kind===2){rect(x-3,y-h,6,h-4,33);rect(x-2,y-h,2,h-4,35);rect(x-9,y-h+5,18,5,33);rect(x-9,y-h+5,18,1,35);return;}
+  const p=kind===1?[[l,y-5],[l,y-h+7],[x,y-h],[r,y-h+7],[r,y-5]]:[[l,y-5],[l,y-h+6],[l+4,y-h+2],[x,y-h],[r-4,y-h+2],[r,y-h+6],[r,y-5]];
+  poly(p,33);line(l,y-6,l,y-h+7,35);line(l+1,y-h+6,x,y-h,35);line(x,y-h,r-1,y-h+6,34);rect(l+3,y-h+9,w-6,h-16,32);rect(x-1,y-h+10,2,7,35);rect(x-4,y-h+12,8,1,35);for(let i=0;i<2;i++)rect(l+5,y-11+i*3,w-10-i*2,1,34);}
+ for(const v of [[38,189,19,25,0],[144,127,18,25,1],[233,161,19,23,2],[267,200,23,27,0],[333,149,18,26,1],[93,214,22,23,2],[127,237,19,25,0],[307,246,21,26,1],[353,177,17,21,0]])grave(...v);
+ gateStatue(a,204,126);gateStatue(a,55,258);
+ gateOak(a,17,177,.77);gateOak(a,371,226,.85,true);
+ for(const [x,y,h] of [[19,121,35],[49,125,31],[142,105,32],[189,108,34],[259,120,40],[367,128,39],[20,265,38],[158,259,32],[354,268,39]])gateCypress(a,x,y,h);
+ for(const p of [[153,205],[213,206],[289,135],[342,115],[118,170]])gateLantern(a,...p);
+ return a;
+}
+
 function treeAsset(seed0){seed=seed0;const a=art(76,78);a.ell(42,74,25,4,17);titleOak(a,37,73,seed0===243?.77:.94);return a;}
-return {colors,images:{title:title(),gates:gates(),horizon:horizon(),treeWest:treeAsset(77),treeEast:treeAsset(243)}};
+return {colors,images:{title:title(),gates:gates(),horizon:horizon(),treeWest:treeAsset(77),treeEast:treeAsset(243),cemetery:cemetery()}};
 }
 if(typeof module!=='undefined')module.exports=makeEstate;
