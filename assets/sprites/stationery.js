@@ -34,6 +34,8 @@ function paintInvitationDesk(g,opened){
   R(0,y,384,41,y%86===35?'#352730':'#30242c');R(0,y,384,2,'#48323a');R(0,y+40,384,3,'#1e1923');
   for(let x=8;x<384;x+=64){let k=((x+y+512)*17)%23;R(x,y+9+k%9,18+k,1,'#3b2a31');R(x+12,y+23+k%5,25+k,1,'#3b2930');R(x+16,y+24+k%5,9,1,'#2b2129');}
  }
+ // Grouped walnut grain follows the existing boards.
+ for(let j=0;j<7;j++){const yy=-8+j*43;for(let i=0;i<7;i++){const x=7+(i*57+j*19)%360,y=yy+6+(i*11+j*7)%29;R(x,y,8+(i*7+j)%20,1,'#392a32');R(x+3,y+1,5+(i*3)%10,1,'#35262e');if((i+j)%3===0){R(x+5,y-1,4,1,'#433039');R(x+9,y,2,1,'#292029');}}}
  // Loose cloth seen from above: shallow folds, irregular hem, no rigid frame.
  const cloth=[[46,26],[87,25],[128,24],[173,26],[221,24],[263,25],[302,27],[306,57],[304,92],[307,131],[305,178],[308,222],[305,242],[268,244],[221,242],[177,245],[137,243],[94,244],[47,241],[44,204],[46,164],[44,120],[46,80],[43,48]];
  P(cloth.map(([x,y])=>[x+2,y+3]),'#231b27');P(cloth,'#4b3041');
@@ -45,6 +47,10 @@ function paintInvitationDesk(g,opened){
  P([[50,36],[64,31],[81,31],[65,35],[55,42],[50,57]],'#533546');
  P([[49,221],[57,232],[72,239],[54,236],[49,230]],'#553646');
  P([[279,236],[292,228],[302,217],[301,229],[291,237]],'#533546');
+ // Woven fold highlights, leaving the letter and seal uncluttered.
+ for(const [x,y,w] of [[58,32,24],[91,31,17],[241,31,24],[271,32,13],[54,48,2],[52,66,2],[53,88,1],[53,196,2],[56,220,3],[62,232,15],[95,237,21],[242,236,18],[287,224,6]]){R(x,y,w,1,'#624050');R(x+2,y+2,Math.max(1,w-5),1,'#503345');}
+ // Localized candlelight on exposed wood and cloth, before painting the paper.
+ const desk=g.getImageData(0,0,384,272);for(let y=28;y<245;y++)for(let x=250;x<384;x++){const i=(y*384+x)*4,n=Math.floor(Math.max(0,1-Math.hypot((x-341)/101,(y-98)/106))*5);desk.data[i]+=n*3;desk.data[i+1]+=n*2;desk.data[i+2]+=n;}g.putImageData(desk,0,0);
  if(opened){
   const edge=[[76,45],[90,42],[132,43],[160,41],[220,42],[280,41],[294,45],[299,53],[299,223],[292,230],[256,231],[227,230],[160,232],[121,230],[78,231],[71,226],[72,53]];
   P(edge.map(([x,y])=>[x+4,y+5]),'#241c27');P(edge,'#97705a');
