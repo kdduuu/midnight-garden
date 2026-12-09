@@ -390,11 +390,16 @@ function cemetery(){
  sky(a,76,28,20,99);hills(a,52,19,62,2.8);hills(a,68,16,61,.8);hills(a,82,13,46,3.5);
  skyline(a,-20,83,.7,46,61,62);skyline(a,125,88,.57,46,61,62);
  const m=art(150,112);manor(m,7,108);const shade={30:42,31:47,32:48,33:53,34:54,35:55,36:55,37:72,38:73,42:46};
- for(let y=0;y<84;y++)for(let x=0;x<113;x++){const c=m.p[Math.floor(y/.75)*150+Math.floor(x/.75)];if(c)dot(244+x,3+y,shade[c]??c);}
+ for(let y=0;y<84;y++)for(let x=0;x<113;x++){const c=m.p[Math.floor(y/.75)*150+Math.floor(x/.75)];if(c)dot(126+x,3+y,shade[c]??c);}
  for(let x=0;x<384;x+=5)fir(a,x,88+ir(-2,3),ir(9,23),3,46);
- // Low perimeter, a distant open passage toward the rose garden; no duplicate main gate.
+ // The manor sits well to the left of the open passage. A receding stone path
+ // joins the existing playable road, with the pillars in the foreground.
+ poly([[290,94],[344,94],[339,85],[332,76],[315,72],[300,81]],12);
+ poly([[305,94],[331,94],[327,85],[320,76],[316,70],[310,70],[313,80],[309,88]],47);
+ line(305,93,309,88,53);line(309,88,313,80,53);line(331,93,327,85,46);line(327,85,320,76,46);
+ line(307,90,329,90,42);line(311,84,325,84,42);line(313,79,321,79,42);line(312,74,318,74,42);
  gateWall(a,-4,282,94);gateWall(a,349,390,94);gateTower(a,6,94,24,43,24);gateTower(a,223,94,17,27,16);pillar(a,284,94,43,10);pillar(a,350,94,43,10);
- railing(a,40,79,93,22);poly([[293,94],[341,94],[332,79],[312,75]],47);rect(0,94,384,178,17);
+ railing(a,40,79,93,22);rect(0,94,384,178,17);
  poly([[0,112],[39,101],[78,119],[126,110],[164,126],[203,108],[247,119],[284,107],[334,119],[384,111],[384,272],[0,272]],18);
  poly([[0,211],[30,204],[63,219],[104,232],[138,255],[150,272],[0,272]],17);poly([[384,189],[348,200],[328,229],[299,245],[274,272],[384,272]],17);
  // Winding, connected walkways: distinctive fork, no fountain or copied garden plan.
