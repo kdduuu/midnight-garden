@@ -46,6 +46,16 @@ function buildCourtyard(){
     for(let i=0;i<Math.ceil(rx*.43);i++){const theta=i*2.399+x*.04,r=.34+.44*(i%3)/2,u=Math.round(x+Math.cos(theta)*rx*r),v=Math.round(y+Math.sin(theta)*ry*r);rect(t,u,v+2,1,3,meadowPalette[2]);if(i%4===3){rect(t,u,v,2,2,'#b34b60');rect(t,u,v,1,1,'#e6a39a');}else stamp(t,'crimson'+i%4,u-3,v-4);}
     const d=t.getImageData(0,0,W,H);for(let yy=0;yy<H;yy++)for(let xx=0;xx<W;xx++)if(!grass(xx,yy))d.data[(yy*W+xx)*4+3]=0;t.putImageData(d,0,0);g.drawImage(tmp,0,0);
   }
+  // Low connecting foliage at the feet of the existing beds, clipped to meadow, never the paths.
+  // Broad clusters make a planted border rather than isolated ovals; keep the large blossoms as focal points.
+  const savedSeed=seed;
+  for(const [x,y,rx,ry] of [[19,178,15,12],[45,200,14,13],[18,218,13,9],[82,177,12,8],[125,185,13,9],[251,176,13,9],[295,187,13,9],[344,215,12,10],[364,226,13,9],[112,103,13,7],[274,101,14,8],[112,260,12,7],[285,260,14,7]]){
+    const t=document.createElement('canvas');t.width=W;t.height=H;const c=t.getContext('2d');
+    poly(c,[[x-rx,y],[x-rx+3,y-ry+3],[x-3,y-ry],[x+5,y-ry+2],[x+rx,y-2],[x+rx-3,y+ry-3],[x+2,y+ry],[x-rx+4,y+ry-2]],meadowPalette[0]);
+    for(let i=0;i<7;i++){const u=Math.round(x+(rand()-.5)*rx*1.5),v=Math.round(y+(rand()-.5)*ry*1.2);stamp(c,'foliage',u-3,v-3,i%2===0);}
+    const img=c.getImageData(0,0,W,H);for(let yy=0;yy<H;yy++)for(let xx=0;xx<W;xx++)if(!grass(xx,yy))img.data[(yy*W+xx)*4+3]=0;c.putImageData(img,0,0);g.drawImage(t,0,0);
+  }
+  seed=savedSeed;
   for(const [x,y,rx,ry] of [[104,171,29,20],[272,179,32,23],[95,96,23,9],[288,101,25,12],[126,251,19,10],[267,252,23,13],[32,195,20,29],[350,234,19,18],[16,106,12,8],[220,98,13,8],[14,231,11,8],[366,177,12,8]])thicket(x,y,rx,ry);
   for(const [x,y] of [[82,162],[260,168],[117,248]])stamp(g,'lily',x,y);
   for(const [x,y] of [[15,219],[53,176],[99,190],[289,205],[352,249]])stamp(g,'fern',x,y,x%2===0);
@@ -74,15 +84,22 @@ function buildCourtyard(){
   }
   for(let p of [[145,105],[205,112],[116,203],[253,206],[154,243],[232,242],[329,153]]){
     lamp(...p);const [x,y]=p;
-    // Broken local reflections, preserving paving texture and avoiding hard luminous rings.
-    const img=g.getImageData(x-13,y-6,27,14);for(let v=0;v<14;v++)for(let u=0;u<27;u++){
-      const d=Math.hypot((u-13)/13,(v-7)/6),i=(v*27+u)*4;
-      const strength=Math.max(0,1-d),pattern=((Math.imul(x+u,374761393)^Math.imul(y+v,668265263))>>>0)%101/101;
-      if(pattern>strength*.72)continue;
-      img.data[i]=Math.min(255,img.data[i]+Math.round(12*strength));
-      img.data[i+1]=Math.min(255,img.data[i+1]+Math.round(8*strength));
-      img.data[i+2]=Math.min(255,img.data[i+2]+Math.round(3*strength));
-    }g.putImageData(img,x-13,y-6);
+    // Warm native-pixel reflected light, restricted to grass and broken into broad clusters.
+    // Paving, fountain and their existing masonry remain untouched.
+    const left=x-23,top=y-17,ww=47,hh=33,img=g.getImageData(left,top,ww,hh);
+    for(let v=0;v<hh;v++)for(let u=0;u<ww;u++){
+      if(!grass(left+u,top+v))continue;
+      const i=(v*ww+u)*4,red=img.data[i],green=img.data[i+1];
+      if(red>90||green<red)continue;
+      const d=Math.hypot((u-23)/23,(v-14)/15),strength=Math.max(0,1-d+.04*Math.sin(u*.7+v*.8));
+      const pattern=((Math.imul((left+u)>>1,374761393)^Math.imul((top+v)>>1,668265263))>>>0)%101/101;
+      if(pattern>strength*.70)continue;
+      const warm=strength>.52?1:.52;
+      img.data[i]=Math.min(255,red+Math.round(23*warm));
+      img.data[i+1]=Math.min(255,green+Math.round(15*warm));
+      img.data[i+2]=Math.min(255,img.data[i+2]+Math.round(3*warm));
+    }g.putImageData(img,left,top);
+
   }
 }
 function drawTitle(g){paintEstateTitle(g);}

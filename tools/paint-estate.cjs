@@ -347,22 +347,30 @@ function gates(){seed=111;const a=art(384,272,2);gateBackground(a);gateMeadow(a)
  gateCypress(a,106,147,38);gateCypress(a,278,147,40);gateStatue(a,70,145);gateStatue(a,314,145);gateLantern(a,125,207);gateLantern(a,259,207);
  return a;}
 function horizon(){
- seed=52;const a=art(384,85,2);sky(a,83,25,17,85);
- // Garden viewpoint: the manor is seen beyond the eastern gallery, not copied from the approach.
- hills(a,43,13,62,1.7);hills(a,57,14,61,3.2);
- skyline(a,-21,70,.53,46,61,62);skyline(a,126,73,.43,62,61,62);
- for(let x=0;x<384;x+=5){let y=71+Math.round(3*Math.sin(x*.051));fir(a,x,y,ir(6,15),46,46);}
+ seed=52;const a=art(384,85,2);sky(a,83,28,17,85);
+ // Garden viewpoint: a coherent distant landscape, then the eastern manor, then the rose gallery.
+ a.poly([[0,48],[25,44],[43,47],[62,50],[85,49],[106,48],[124,39],[139,32],[157,29],[175,32],[191,37],[209,43],[233,47],[260,39],[282,34],[302,36],[323,43],[349,38],[373,43],[384,46],[384,85],[0,85]],62);
+ a.poly([[0,60],[25,55],[48,58],[74,55],[97,57],[120,50],[147,44],[168,43],[190,48],[215,55],[238,52],[265,48],[284,52],[305,45],[331,47],[358,50],[384,45],[384,85],[0,85]],61);
+ a.poly([[0,65],[24,55],[43,50],[63,54],[86,49],[113,59],[139,55],[157,65],[183,54],[206,49],[231,58],[259,50],[284,55],[312,45],[336,49],[360,43],[384,52],[384,85],[0,85]],46);
+ skyline(a,-23,67,.62,62,61,62);skyline(a,94,70,.47,61,46,61);
+ for(let x=0;x<384;x+=4){const y=73+Math.round(3*Math.sin(x*.054));fir(a,x,y,ir(7,18),3,46);}
+ // The same distinctive roofline and warm lancets as the approach, from a different viewpoint.
  const m=art(150,112);manor(m,7,108);
  const shade={30:42,31:47,32:48,33:53,34:54,35:55,36:55,37:72,38:73,42:46};
- const scale=.72;for(let y=0;y<Math.round(m.h*scale);y++)for(let x=0;x<Math.round(m.w*scale);x++){const c=m.p[Math.floor(y/scale)*m.w+Math.floor(x/scale)];if(c)a.dot(237+x,3+y,shade[c]??c);}
- // A recessed passage beyond the northern gate suggests the route toward the manor.
- a.poly([[151,82],[181,82],[200,64],[198,61],[177,67],[164,75]],47);
- for(const [x,y,h] of [[9,72,13],[33,71,19],[54,74,17],[111,75,16],[130,74,12],[205,75,15],[221,75,22],[232,73,15],[346,76,18],[373,75,22]])fir(a,x,y,h,3,46);
- // Lower, intimate rose gallery: shared slate stone and lancets, with the original exit at x166.
- gateWall(a,-8,116,83);gateWall(a,307,392,83);
- gateTower(a,3,83,18,39,18);gateTower(a,87,83,17,27,12);gateTower(a,358,83,20,40,19);
- railing(a,113,137,82,22);railing(a,196,308,82,22);
- pillar(a,136,82,42,9);pillar(a,196,82,42,9);pillar(a,245,82,26,8);pillar(a,306,82,32,9);
+ const scale=.80;for(let y=0;y<Math.round(m.h*scale);y++)for(let x=0;x<Math.round(m.w*scale);x++){const c=m.p[Math.floor(y/scale)*m.w+Math.floor(x/scale)];if(c)a.dot(221+x,y,shade[c]??c);}
+ // Quiet terrace and a winding passage on the far side of the gate. The manor remains above a low iron gallery.
+ a.poly([[201,76],[234,69],[265,72],[296,68],[331,72],[350,82],[201,85]],12);
+ a.poly([[151,82],[181,82],[205,74],[238,75],[263,70],[268,73],[240,80],[208,79],[184,85]],47);
+ for(const [x,y,h] of [[8,75,20],[30,72,17],[48,73,22],[113,75,17],[125,74,12],[210,75,18],[221,75,13],[345,76,20],[374,75,22]])fir(a,x,y,h,3,46);
+ // Taller end towers bookend the garden, the lower eastern arcade lets the manor silhouette breathe.
+ gateWall(a,-8,116,83);gateWall(a,337,392,83);
+ gateTower(a,3,83,20,44,23);gateTower(a,87,83,19,31,15);gateTower(a,354,83,24,45,23);
+ railing(a,113,137,82,22);railing(a,196,226,82,22);
+ // Deliberately low, dark iron foreground beneath the manor, separated by a stone plinth.
+ a.rect(226,76,112,6,31);a.line(226,76,338,76,35);
+ for(let x=228;x<338;x+=6){a.rect(x,65,1,11,74);a.dot(x,64,76);a.line(x,72,x,75,76);}
+ a.line(226,68,338,68,76);a.line(226,74,338,74,74);
+ pillar(a,136,82,45,10);pillar(a,196,82,45,10);pillar(a,226,82,25,8);pillar(a,336,82,30,9);
  // Cleaner iron tracery in the same family as the approved entrance, scaled for this smaller gate.
  const iron=art(384,85),l=143,r=189,b=81,cx=166,top=35,contour=x=>top+Math.round(22*Math.pow(Math.abs(x-cx)/23,.72));
  for(let x=l;x<=r;x++){const y=contour(x);iron.dot(x,y,77);iron.dot(x,y+2,75);}
@@ -373,7 +381,7 @@ function horizon(){
  for(let i=0;i<iron.p.length;i++)if(iron.p[i])a.p[i]=iron.p[i];a.ell(cx,70,4,4,74);rose(a,cx,70);
  a.rect(0,82,384,3,34);
  // Climbing roses are distinct from the simpler entrance: low, irregular stems with spaced flowers.
- for(const x of [5,37,79,115,209,294,328,378]){const h=ir(13,21);a.line(x,81,x+ir(-4,4),81-h,19);for(let j=0;j<5;j++){const y=81-j*3;a.sprite(x+ir(-5,0),y,leaf2,[17,19,20,21]);if(j%2===0)rose(a,x+ir(-4,4),y);}}
+ for(const x of [5,37,79,115,209,237,322,378]){const h=ir(13,21);a.line(x,81,x+ir(-4,4),81-h,19);for(let j=0;j<5;j++){const y=81-j*3;a.sprite(x+ir(-5,0),y,leaf2,[17,19,20,21]);if(j%2===0)rose(a,x+ir(-4,4),y);}}
  return a;
 }
 function treeAsset(seed0){seed=seed0;const a=art(76,78);a.ell(42,74,25,4,17);titleOak(a,37,73,seed0===243?.77:.94);return a;}
