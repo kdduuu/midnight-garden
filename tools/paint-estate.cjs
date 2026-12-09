@@ -82,10 +82,19 @@ function titleOak(a,x,y,scale){
  const lobes=[[-24,-50,17,14],[-12,-62,18,15],[5,-64,17,15],[20,-53,16,15],[-31,-38,15,13],[-12,-43,23,16],[9,-43,22,16],[27,-34,14,13],[-8,-29,18,12]];
  for(const [u,v,w,h] of lobes){P([[u-w,v],[u-w+2,v-h/2],[u-w/2,v-h+2],[u-3,v-h],[u+w*.3,v-h+1],[u+w*.7,v-h*.65],[u+w,v-3],[u+w-1,v+5],[u+w*.45,v+h-1],[u-1,v+h],[u-w*.6,v+h-3],[u-w,v+4]],23);}
  for(const [u,v,w,h] of lobes){P([[u-w+2,v],[u-w*.8,v-h/2],[u-w*.4,v-h+3],[u+1,v-h+2],[u+w*.5,v-h+4],[u+w*.8,v-2],[u+w*.6,v+5],[u+2,v+h*.55],[u-w*.6,v+h*.5]],24);P([[u-w*.72,v-2],[u-w*.35,v-h*.6],[u+1,v-h*.7],[u+w*.46,v-h*.42],[u+w*.52,v-1],[u+w*.18,v+3],[u-w*.4,v+2]],65);}
- // Medium leaf clusters follow the lit upper and left edges; small shapes, not all-over texture.
- const clusters=[[-32,-53,7],[-25,-62,6],[-18,-67,8],[-10,-70,7],[-2,-72,5],[7,-69,8],[15,-65,7],[25,-58,6],[-37,-45,6],[-29,-43,8],[-22,-50,7],[-12,-53,8],[-4,-58,6],[6,-54,8],[16,-50,7],[25,-45,6],[-35,-33,5],[-23,-35,8],[-14,-40,7],[-4,-41,8],[5,-36,8],[15,-36,6],[24,-32,7],[-11,-28,6],[0,-29,7],[9,-25,5]];
- for(let i=0;i<clusters.length;i++){const [u,v,w]=clusters[i],z=i%3===0?26:66;P([[u,v+2],[u+2,v+2],[u+2,v],[u+w-2,v],[u+w-2,v+1],[u+w,v+2],[u+w-1,v+4],[u+w-4,v+4],[u+w-4,v+5],[u+1,v+4]],z);if(i%3!==1)P([[u+2,v+1],[u+w-3,v+1],[u+w-4,v+2],[u+2,v+2]],67);}
- for(const [u,v] of [[-24,-61],[-8,-68],[5,-66],[-28,-44],[-12,-51],[4,-53],[16,-48],[-8,-38],[20,-34]]){const [px,py]=q(u,v);a.dot(px,py,28);a.dot(px+1,py,67);}
+ // Paint smaller interlocking leaf groups inside the crown, not parallel bright bands.
+ const groups=[[-32,-52,8],[-24,-61,7],[-18,-66,8],[-11,-69,6],[-5,-67,7],[3,-70,6],[12,-65,8],[20,-60,7],[25,-54,6],[-37,-44,7],[-29,-47,8],[-23,-52,7],[-17,-46,8],[-9,-57,8],[-2,-53,6],[6,-58,8],[15,-52,7],[23,-44,8],[-34,-36,6],[-27,-39,8],[-20,-33,7],[-13,-42,8],[-5,-37,7],[4,-44,8],[12,-38,7],[20,-34,7],[-10,-28,7],[-2,-30,6],[8,-26,5]];
+ const shade=a.p.slice();
+ for(let i=0;i<groups.length;i++){
+  const [u,v,w]=groups[i],h=4+i%3;
+  // The rim facing the moon receives small, stepped highlights; the lower lobes stay in shadow.
+  P([[u-1,v+2],[u+1,v+2],[u+1,v],[u+3,v],[u+4,v-1],[u+w-2,v],[u+w-2,v+1],[u+w,v+2],[u+w-1,v+h-1],[u+w-4,v+h-1],[u+w-4,v+h],[u+2,v+h-1],[u,v+h-2]],i%4===0?26:66);
+  P([[u+1,v+1],[u+3,v+1],[u+3,v],[u+w-3,v],[u+w-3,v+1],[u+w-4,v+2],[u+2,v+2]],i%4===0?66:67);
+  if(i%3===0){const [px,py]=q(u+2,v+1);a.dot(px,py,27);}
+ }
+ // Keep the existing silhouette exactly: leaf highlights never leak into the sky or meadow.
+ for(let k=0;k<a.p.length;k++)if(![23,24,65].includes(shade[k]))a.p[k]=shade[k];
+
 
 }
 function titleRoseBorder(a,cx,cy,w,h){
@@ -116,8 +125,27 @@ function titleRoseBorder(a,cx,cy,w,h){
    if([12,13,17,18,19].includes(meadow[y*a.w+x]))fir(a,x,y,h,17,19);
   }
   for(let y=0;y<a.h;y++)for(let x=0;x<a.w;x++){const k=y*a.w+x;if(y<160||![12,13,17,18,19].includes(meadow[k]))a.p[k]=meadow[k];}
-  const lamp=(x,y,h)=>{const t=y-h;rect(x-3,y,7,2,11);rect(x-1,t+5,3,h-4,30);line(x,t+6,x,y,35);poly([[x-4,t+1],[x,t-3],[x+4,t+1]],30);rect(x-3,t+1,7,7,30);rect(x-2,t+2,5,5,37);rect(x-1,t+2,2,4,38);rect(x,t+2,1,5,39);rect(x-4,t+7,9,1,33);dot(x,t-4,35);};
-  lamp(144,223,15); // Keep the left roadside lantern; remove the isolated second one.
+  // Fine cast-iron street lamp on the near left verge. Warm light remains local.
+  function roadsideLamp(x,y){
+   const t=y-30;
+   // Small, broken pool of reflected light on the grass, not a luminous circle in the air.
+   a.ell(x+1,y+1,12,4,18);a.ell(x+1,y,8,2,19);
+   for(const [u,v,w] of [[-7,0,3],[-2,2,4],[5,-1,3]])rect(x+u,y+v,w,1,20);
+   rect(x-6,y+1,2,1,21);rect(x+6,y-1,2,1,21);dot(x+8,y,40);
+   // Base, fluted pedestal, narrow iron shaft and collar.
+   rect(x-5,y+1,11,2,11);rect(x-4,y-2,9,3,30);rect(x-3,y-4,7,2,33);
+   rect(x-2,y-8,5,4,30);rect(x-1,y-9,3,1,35);rect(x-1,t+11,3,y-t-19,30);line(x,t+12,x,y-10,33);
+   rect(x-2,t+10,5,2,34);rect(x-3,t+9,7,1,30);
+   // Glazed hexagonal lantern, carved cornice and pointed finial.
+   poly([[x-5,t-1],[x+5,t-1],[x+4,t+7],[x+2,t+9],[x-2,t+9],[x-4,t+7]],30);
+   poly([[x-4,t],[x+4,t],[x+3,t+7],[x-3,t+7]],37);
+   rect(x-2,t+1,4,6,38);rect(x-3,t+1,1,5,40);line(x,t,x,t+7,39);rect(x+3,t+1,1,5,39);
+   rect(x-5,t-2,11,2,33);rect(x-4,t-2,8,1,35);
+   poly([[x-6,t-2],[x-4,t-4],[x-2,t-5],[x,t-8],[x+2,t-5],[x+4,t-4],[x+6,t-2]],30);
+   line(x-5,t-3,x,t-8,34);rect(x,t-10,1,2,35);dot(x,t-11,37);
+   // Tiny warm edge reflections on iron and nearby foliage; no blur or radial gradient.
+   dot(x-6,t+2,40);dot(x+6,t+4,40);dot(x-2,t+8,37);
+  }
   // Ground foliage has broken silhouettes, individual stems, paired leaves and rose heads.
   function bed(cx,cy,w,h,phase){
    const pts=[[cx-w,cy+2],[cx-w+3,cy-3],[cx-w*.72,cy-h*.48],[cx-w*.42,cy-h*.75],[cx-w*.12,cy-h],[cx+w*.18,cy-h+2],[cx+w*.48,cy-h*.68],[cx+w*.8,cy-h*.35],[cx+w,cy+2],[cx+w*.5,cy+5],[cx-w*.5,cy+5]];
@@ -133,17 +161,33 @@ function titleRoseBorder(a,cx,cy,w,h){
   }
   // These upper beds extend the existing foreground rather than repeating identical border strips.
   bed(25,238,23,13,1);bed(66,253,22,14,5);bed(100,269,20,14,2);
-  // Right foreground: staggered, organic clumps rather than a uniform line of flowers.
-  // Match the existing rose palette, vary plant height and leave visible pockets of dark foliage.
-  const savedSeed=seed;seed=173;
-  shrub(a,306,258,16,10,6);shrub(a,322,252,12,8,4);
-  shrub(a,344,234,13,9,4);shrub(a,357,240,14,10,5);
-  shrub(a,374,259,17,11,6);
-  for(const [x,y,h] of [[289,263,9],[300,248,10],[319,245,9],[332,257,8],[349,227,10],[368,250,12],[378,244,9]]){
-   line(x,y+3,x-1,y-h+2,19);a.sprite(x-4,y-4,leaf2,[17,19,20,21]);rose(a,x-1,y-h+1);
+  // Right foreground: interconnected foliage with irregular layers and gaps.
+  // Leaf clusters share the existing palette; flowers vary by size, shade and angle.
+  const foliageSeed=seed;seed=173;
+  for(const [x,y,rx,ry] of [[287,270,13,7],[306,262,17,10],[318,251,12,8],[336,255,13,11],[347,239,16,10],[364,246,15,10],[379,260,18,13]]){
+   a.poly([[x-rx,y+2],[x-rx+3,y-4],[x-rx*.5,y-ry+2],[x-2,y-ry],[x+rx*.28,y-ry+1],[x+rx*.7,y-ry*.6],[x+rx,y+1],[x+rx*.55,y+5],[x-rx*.45,y+5]],17);
+   for(let i=0;i<rx*2;i++){
+    const u=ir(-rx+2,rx-2),v=ir(-ry+1,4);if((u/rx)**2+((v+ry*.28)/(ry*.8))**2>1)continue;
+    const px=x+u,py=y+v;
+    a.sprite(px-3,py-2,i%3===0?leaf2:leaf,[17,18,19,i%5===0?21:20]);
+   }
   }
-  seed=savedSeed;
+  const blooms=[[281,268,1],[294,262,2],[302,250,1],[311,257,0],[321,244,2],[327,260,1],[337,247,0],[343,235,2],[349,224,1],[355,243,0],[363,235,2],[369,253,1],[379,246,0],[371,269,2],[345,267,1],[316,271,0],[333,271,2],[303,268,2],[315,249,1],[352,250,2],[365,260,1],[383,265,1]];
+  for(const [x,y,size] of blooms){
+   line(x,y+2,x-1,y+7,19);a.sprite(x-4,y+3,leaf2,[17,18,19,20]);
+   if(size===2){a.sprite(x-3,y-3,['..111..','.12221.','1232321','1234321','.12221.','..111..'],[23,24,25,27,29]);dot(x-1,y-2,28);}
+   else if(size===1){a.sprite(x-2,y-2,['.111.','12221','12321','.121.','..1..'],[23,24,26,28]);}
+   else {a.sprite(x-1,y-2,['.1.','121','.1.'],[23,25,27]);}
+  }
+  seed=foliageSeed;
+  // Scattered grass tufts and small mossy stones, restricted to quiet meadow pixels.
+  const ground=a.p.slice();
+  for(const [x,y,h] of [[111,185,3],[119,194,4],[44,220,4],[89,226,3],[123,235,4],[134,247,3],[140,258,3],[266,232,4],[250,241,3],[257,258,4],[282,240,4],[294,232,3],[320,225,4],[226,223,3],[236,232,3],[214,254,3],[244,264,4],[274,251,3]]){
+   if(![12,13,17,18,19].includes(ground[y*a.w+x]))continue;
+   line(x,y,x-2,y-h+1,19);line(x,y,x+1,y-h,20);if(h>3)line(x+1,y,x+3,y-h+2,19);dot(x-1,y,18);
+  }
   for(const [x,y] of [[87,238],[119,254],[256,252],[269,239],[333,223]]){poly([[x-2,y],[x,y-3],[x+4,y-2],[x+6,y],[x+2,y+1]],11);line(x,y-2,x+3,y-2,14);}
+  roadsideLamp(146,263);
  }
 
 function title(){seed=29;const a=art(384,272,2);sky(a,286,49,27,139);hills(a,106,29,5,2);hills(a,126,21,62,1.2);hills(a,151,29,12,3);hills(a,177,24,13,1);a.poly([[179,151],[203,140],[215,128],[232,124],[273,124],[300,127],[317,142],[337,163],[321,175],[268,184],[224,171]],12);a.poly([[204,146],[224,130],[274,128],[304,132],[315,147],[291,155],[253,166],[224,164]],14);skyline(a,134,122,.60,62,61,62);skyline(a,310,130,.47,61,46,61);for(let x=174;x<339;x+=5){let y=151+Math.round(6*Math.sin(x*.07));fir(a,x,y,ir(5,12),18,19);}manor(a,193,132);for(const [x,y,w,h] of [[211,146,15,10],[285,151,25,12],[306,151,19,14],[197,151,17,8]]){a.poly([[x,y],[x+5,y-h],[x+w-4,y-h+2],[x+w,y],[x+w-5,y+3],[x+2,y+2]],12);a.poly([[x+2,y-1],[x+5,y-h+1],[x+w-5,y-h+2],[x+w-9,y-h+5],[x+8,y-4]],14);a.line(x+5,y-h+1,x+2,y-2,13);}a.poly([[193,133],[327,133],[319,143],[288,146],[261,144],[236,145],[199,141]],31);a.line(194,133,326,133,35);for(let x=197;x<325;x+=9){if(x>241&&x<266)continue;a.rect(x,130,4,3,33);a.rect(x,130,4,1,35);}for(const [x,y] of [[204,139],[219,140],[281,143],[300,141],[313,138]]){a.poly([[x,y],[x,y-4],[x+2,y-7],[x+4,y-4],[x+4,y]],30);a.dot(x+2,y-3,37);}a.poly([[216,141],[235,141],[230,147],[210,145]],33);a.poly([[272,143],[315,142],[306,148],[274,149]],33);for(let x=277;x<314;x+=8){a.rect(x,139,3,5,34);}a.poly([[243,133],[266,133],[266,140],[243,140]],31);a.poly([[249,140],[249,135],[255,131],[261,135],[261,140]],30);a.line(249,135,255,131,35);a.line(255,131,261,135,35);a.rect(245,137,2,3,37);a.rect(263,137,2,3,37);a.line(249,141,260,141,34);a.line(247,143,259,143,33);a.poly([[248,141],[252,141],[249,149],[244,153],[241,150]],15);a.poly([[242,145],[249,150],[239,158],[225,164],[220,173],[238,179],[248,187],[225,203],[189,212],[178,227],[203,242],[234,259],[250,272],[115,272],[137,255],[153,242],[145,227],[159,208],[211,195],[232,187],[213,180],[209,171],[219,163],[239,155]],14);a.poly([[241,146],[246,151],[228,164],[214,173],[238,181],[241,187],[212,199],[166,212],[157,225],[167,239],[149,254],[128,271],[191,271],[188,258],[176,242],[171,225],[190,210],[222,203],[245,189],[241,181],[219,172],[232,161]],15);for(let i=0;i<55;i++){let x=ir(110,245),y=ir(151,271);if(a.p[y*384+x]===15)a.rect(x,y,ir(2,9),1,i%5?16:8);}hills(a,219,15,18,1.6); // banks are broken around the river; repaint the near channel
