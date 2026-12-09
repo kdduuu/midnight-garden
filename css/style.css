@@ -126,3 +126,7 @@ button:active,button.held{background:#602b39}
 .envelope .quiet{position:absolute;bottom:3%;left:50%;transform:translateX(-50%);background:#382934;border-color:#927263}
 .letter-actions{left:19%;right:22%;bottom:3%}
 .letter-actions button,.letter-actions #letter-back{background:#382934;border-color:#927263}
+
+/* Invitation controls share a restrained, consistent menu treatment. */
+.envelope .quiet,.letter-actions button,.letter-actions #letter-back{background:#382934;border:1px solid #927263;color:#eed9b8;box-shadow:1px 1px #211b29;padding:4px 9px;font-size:clamp(9px,1.65cqw,15px);user-select:none;-webkit-user-select:none}
+.envelope .quiet:focus-visible,.letter-actions button:focus-visible{outline-color:#f4d5a4}
