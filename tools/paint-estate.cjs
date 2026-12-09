@@ -346,8 +346,37 @@ function gates(){seed=111;const a=art(384,272,2);gateBackground(a);gateMeadow(a)
  gateOak(a,22,162,.94);gateOak(a,362,171,.94,true);gateOak(a,37,271,.76,true);gateOak(a,373,273,.78);
  gateCypress(a,106,147,38);gateCypress(a,278,147,40);gateStatue(a,70,145);gateStatue(a,314,145);gateLantern(a,125,207);gateLantern(a,259,207);
  return a;}
-function horizon(){seed=52;const a=art(384,85,2);sky(a,226,28,17,85);farLandscape(a,"garden");arcade(a,-8,116,83,25);arcade(a,307,392,83,25);tower(a,3,83,18,42,20,0);tower(a,87,83,17,30,16,1);tower(a,358,83,20,42,20,0);railing(a,113,137,82,22);railing(a,196,308,82,22);pillar(a,136,82,42,9);pillar(a,196,82,42,9);pillar(a,245,82,26,8);pillar(a,306,82,32,9);ironGate(a,166,82,47,50);a.rect(0,82,384,3,34);for(let i=0;i<8;i++){let x=[5,37,79,115,209,294,328,378][i];a.line(x,80,x+ir(-4,4),60+i%3*4,19);for(let j=0;j<8;j++){let y=ir(61,80);a.sprite(x+ir(-4,2),y,leaf2,[17,19,20,21]);if(j%3===0)rose(a,x+ir(-4,4),y);}}return a;}
-function treeAsset(seed0){seed=seed0;const a=art(76,78);a.ell(42,74,25,4,17);tree(a,37,73,seed0===243?.77:1.0);return a;}
+function horizon(){
+ seed=52;const a=art(384,85,2);sky(a,83,25,17,85);
+ // Garden viewpoint: the manor is seen beyond the eastern gallery, not copied from the approach.
+ hills(a,43,13,62,1.7);hills(a,57,14,61,3.2);
+ skyline(a,-21,70,.53,46,61,62);skyline(a,126,73,.43,62,61,62);
+ for(let x=0;x<384;x+=5){let y=71+Math.round(3*Math.sin(x*.051));fir(a,x,y,ir(6,15),46,46);}
+ const m=art(150,112);manor(m,7,108);
+ const shade={30:42,31:47,32:48,33:53,34:54,35:55,36:55,37:72,38:73,42:46};
+ const scale=.72;for(let y=0;y<Math.round(m.h*scale);y++)for(let x=0;x<Math.round(m.w*scale);x++){const c=m.p[Math.floor(y/scale)*m.w+Math.floor(x/scale)];if(c)a.dot(237+x,3+y,shade[c]??c);}
+ // A recessed passage beyond the northern gate suggests the route toward the manor.
+ a.poly([[151,82],[181,82],[200,64],[198,61],[177,67],[164,75]],47);
+ for(const [x,y,h] of [[9,72,13],[33,71,19],[54,74,17],[111,75,16],[130,74,12],[205,75,15],[221,75,22],[232,73,15],[346,76,18],[373,75,22]])fir(a,x,y,h,3,46);
+ // Lower, intimate rose gallery: shared slate stone and lancets, with the original exit at x166.
+ gateWall(a,-8,116,83);gateWall(a,307,392,83);
+ gateTower(a,3,83,18,39,18);gateTower(a,87,83,17,27,12);gateTower(a,358,83,20,40,19);
+ railing(a,113,137,82,22);railing(a,196,308,82,22);
+ pillar(a,136,82,42,9);pillar(a,196,82,42,9);pillar(a,245,82,26,8);pillar(a,306,82,32,9);
+ // Cleaner iron tracery in the same family as the approved entrance, scaled for this smaller gate.
+ const iron=art(384,85),l=143,r=189,b=81,cx=166,top=35,contour=x=>top+Math.round(22*Math.pow(Math.abs(x-cx)/23,.72));
+ for(let x=l;x<=r;x++){const y=contour(x);iron.dot(x,y,77);iron.dot(x,y+2,75);}
+ for(let x=l;x<=r;x+=5){const y=contour(x);iron.line(x,y+3,x,b,74,2);iron.line(x,y+3,x,b,76);}
+ iron.line(l,b-3,r,b-3,76);iron.line(cx,top,cx,b,76,2);iron.dot(cx,top-3,77);
+ for(const side of [-1,1]){const pts=[[2,14],[7,19],[11,24],[16,25],[19,21],[17,17],[13,19],[14,22]];for(let i=1;i<pts.length;i++)iron.line(cx+side*pts[i-1][0],b-pts[i-1][1],cx+side*pts[i][0],b-pts[i][1],77);}
+ for(let y=31;y<82;y++)for(let x=l-1;x<=r+1;x++)if(iron.p[y*384+x]){a.dot(x+1,y,30);a.dot(x,y+1,30);}
+ for(let i=0;i<iron.p.length;i++)if(iron.p[i])a.p[i]=iron.p[i];a.ell(cx,70,4,4,74);rose(a,cx,70);
+ a.rect(0,82,384,3,34);
+ // Climbing roses are distinct from the simpler entrance: low, irregular stems with spaced flowers.
+ for(const x of [5,37,79,115,209,294,328,378]){const h=ir(13,21);a.line(x,81,x+ir(-4,4),81-h,19);for(let j=0;j<5;j++){const y=81-j*3;a.sprite(x+ir(-5,0),y,leaf2,[17,19,20,21]);if(j%2===0)rose(a,x+ir(-4,4),y);}}
+ return a;
+}
+function treeAsset(seed0){seed=seed0;const a=art(76,78);a.ell(42,74,25,4,17);titleOak(a,37,73,seed0===243?.77:.94);return a;}
 return {colors,images:{title:title(),gates:gates(),horizon:horizon(),treeWest:treeAsset(77),treeEast:treeAsset(243)}};
 }
 if(typeof module!=='undefined')module.exports=makeEstate;

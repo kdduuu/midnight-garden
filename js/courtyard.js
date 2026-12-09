@@ -8,7 +8,14 @@ function buildCourtyard(){
   for(let i=0;i<385;i++)rand();
   paintEstateHorizon(g);block(0,0,W,85);
   // Broken paving and irregular paths, with a circular fountain court.
-  for(let y=85;y<H;y+=5)for(let x=0;x<W;x+=5){R(x,y,5,5,['#15292c','#192e30','#1c3433','#203936'][Math.floor(rand()*4)]);if(rand()<.5)R(x+1,y+2,2,1,'#294039');}
+  // Meadow in contiguous dark planes, using the approved entrance palette instead of a tiled checkerboard.
+  R(0,85,W,H-85,'#20383a');
+  poly(g,[[0,85],[384,85],[384,104],[337,99],[293,113],[250,105],[200,119],[146,103],[102,115],[48,104],[0,119]],'#142a2e');
+  poly(g,[[0,213],[33,226],[58,252],[108,264],[162,272],[0,272]],'#142a2e');
+  poly(g,[[384,190],[352,201],[340,235],[288,258],[243,272],[384,272]],'#142a2e');
+  // Keep the exact historic random consumption before road drawing, so its masonry stays identical.
+  for(let y=85;y<H;y+=5)for(let x=0;x<W;x+=5){const n=rand(),m=rand();if(m<.43){R(x+1,y+2,1+Math.floor(n*3),1,n<.18?'#3a514a':'#2c4943');if(n>.89)R(x+2,y+1,1,1,'#536b53');}}
+
   function road(points,width){
     const minX=Math.max(0,Math.floor(Math.min(...points.map(p=>p[0]))-width/2-3));
     const maxX=Math.min(W-1,Math.ceil(Math.max(...points.map(p=>p[0]))+width/2+3));
@@ -26,21 +33,20 @@ function buildCourtyard(){
   ellipse(g,184,164,55,43,'#131c28');ellipse(g,184,162,53,40,'#746675');ellipse(g,184,162,50,38,'#484451');
   const ground=g.getImageData(0,0,W,H).data;for(let y=86;y<H;y+=7)for(let x=4;x<W-3;x+=12){let red=ground[(y*W+x)*4];if(red===64||red===72){R(x,y,6+Math.floor(rand()*5),1,'#625c66');R(x+2,y+2,2,1,'#302f3d');if(x%3===1)R(x+7,y+1,1,3,'#302f3d');}}
   for(let k=0;k<12;k++){let a=k*Math.PI/6,x=Math.round(184+43*Math.cos(a)),y=Math.round(162+32*Math.sin(a));poly(g,[[x,y-3],[x+3,y],[x,y+3],[x-3,y]],'#b29a80');R(x,y,1,1,'#e0c5a4');}
-  // Preserve the placement and volume of every bed. Group pixels into leaf sprites, not random grain.
-  function thicket(x,y,rx,ry,palette){
-    ellipse(g,x,y,rx+2,ry+2,'#0e1b23');ellipse(g,x,y,rx,ry,palette[0]);
-    for(let v=-ry+3;v<ry-1;v+=5)for(let u=-rx+3;u<rx-1;u+=7){
-      const a=u+Math.floor(rand()*5)-2,b=v+Math.floor(rand()*3)-1;
-      if((a/rx)**2+(b/ry)**2>.83)continue;
-      stamp(g,'foliage',x+a-3,y+b-3,(u+v)%2===0);
-      if((a/rx)**2+(b/ry)**2<.55)R(x+a-1,y+b-2,2,1,palette[2]);
-    }
-    for(let i=0;i<rx/2;i++){
-      let a=Math.floor(rand()*rx*2)-rx,b=Math.floor(rand()*ry*2)-ry;
-      if((a/rx)**2+(b/ry)**2<.85)stamp(g,'crimson'+Math.floor(rand()*4),x+a-3,y+b-4);
-    }
+  // Keep the established bed centers, but break the oval silhouettes into planted foliage masses.
+  // The existing paths and fountain court remain the geometry and gameplay anchors.
+  const meadowPalette=['#142a2e','#20383a','#2c4943','#3c5a4b','#536b53'];
+  const roadMask=g.getImageData(0,0,W,H).data;
+  const grass=(x,y)=>x>=0&&x<W&&y>=85&&y<H&&[20,32,44,58,83].includes(roadMask[(y*W+x)*4]);
+  function thicket(x,y,rx,ry){
+    const pts=[[-1,.05],[-.89,-.35],[-.65,-.7],[-.36,-.65],[-.12,-.94],[.20,-.86],[.42,-.62],[.65,-.76],[.83,-.42],[1,-.06],[.89,.4],[.66,.58],[.39,.87],[.05,.80],[-.28,.97],[-.56,.65],[-.83,.51]].map(([u,v])=>[x+u*rx,y+v*ry]);
+    const tmp=document.createElement('canvas');tmp.width=W;tmp.height=H;const t=tmp.getContext('2d');poly(t,pts,meadowPalette[0]);
+    for(let v=-ry+3;v<ry-2;v+=5)for(let u=-rx+3;u<rx-2;u+=6){const a=u+Math.floor(rand()*5)-2,b=v+Math.floor(rand()*3)-1;if((a/rx)**2+(b/ry)**2>.83)continue;stamp(t,'foliage',x+a-3,y+b-3,(u+v)%2===0);}
+    // A varied rose rhythm: red, blush, buds and a few ivory flowers, without glitter or noise.
+    for(let i=0;i<Math.ceil(rx*.43);i++){const theta=i*2.399+x*.04,r=.34+.44*(i%3)/2,u=Math.round(x+Math.cos(theta)*rx*r),v=Math.round(y+Math.sin(theta)*ry*r);rect(t,u,v+2,1,3,meadowPalette[2]);if(i%4===3){rect(t,u,v,2,2,'#b34b60');rect(t,u,v,1,1,'#e6a39a');}else stamp(t,'crimson'+i%4,u-3,v-4);}
+    const d=t.getImageData(0,0,W,H);for(let yy=0;yy<H;yy++)for(let xx=0;xx<W;xx++)if(!grass(xx,yy))d.data[(yy*W+xx)*4+3]=0;t.putImageData(d,0,0);g.drawImage(tmp,0,0);
   }
-  for(let [x,y,rx,ry] of [[104,171,29,20],[272,179,32,23],[95,96,23,9],[288,101,25,12],[126,251,19,10],[267,252,23,13],[32,195,20,29],[350,234,19,18]])thicket(x,y,rx,ry,['#193b36','#31534a','#46674e','#69845e']);
+  for(const [x,y,rx,ry] of [[104,171,29,20],[272,179,32,23],[95,96,23,9],[288,101,25,12],[126,251,19,10],[267,252,23,13],[32,195,20,29],[350,234,19,18],[16,106,12,8],[220,98,13,8],[14,231,11,8],[366,177,12,8]])thicket(x,y,rx,ry);
   for(const [x,y] of [[82,162],[260,168],[117,248]])stamp(g,'lily',x,y);
   for(const [x,y] of [[15,219],[53,176],[99,190],[289,205],[352,249]])stamp(g,'fern',x,y,x%2===0);
   function cypress(x,y,h){block(x-5,y-5,10,7);object(y,g=>{ellipse(g,x+3,y,10,4,'#10202a');rect(g,x-2,y-h+9,4,h-8,'#44313b');poly(g,[[x,y-h],[x-8,y-h/2],[x-9,y-7],[x,y-2],[x+9,y-7],[x+8,y-h/2]],'#10252c');poly(g,[[x-1,y-h+4],[x-6,y-h/2],[x-6,y-9],[x,y-5],[x+3,y-12],[x+2,y-h/2]],'#345445');for(let k=8;k<h-7;k+=5)rect(g,x-3,y-h+k,3,2,'#557052');});}
@@ -58,16 +64,25 @@ function buildCourtyard(){
   }
   statue(78,204);statue(307,113);
   block(164,154,40,20);object(177,g=>{ellipse(g,184,174,29,13,'#151d2b');ellipse(g,184,169,28,12,'#625769');for(let x=162;x<=206;x+=7){rect(g,x,169,2,5,'#383849');rect(g,x+2,169,1,4,'#91808a');}ellipse(g,184,166,28,11,'#b1a2a0');ellipse(g,184,165,24,8,'#23384b');ellipse(g,184,165,21,6,'#3e6371');rect(g,180,139,8,24,'#625769');rect(g,181,139,2,24,'#b1a2a0');rect(g,185,140,2,23,'#383849');ellipse(g,184,161,6,2,'#91808a');ellipse(g,184,151,5,2,'#91808a');ellipse(g,184,139,12,4,stone[3]);ellipse(g,184,137,10,3,stone[4]);ellipse(g,184,137,7,2,'#4d7480');rect(g,183,130,3,8,stone[4]);let q=Math.floor(anim*12)%14;for(let j=0;j<6;j++){let d=(q+j*3)%18;rect(g,184+(j%2?1:-1)*(5+Math.floor(d/3)),141+d,1,2,'#bad5c5');}rect(g,169+q,165,5,1,'#a4b9b1');},true);
-  function lamp(x,y){lamps.push([x,y-17]);block(x-3,y-3,6,6);object(y,g=>{ellipse(g,x,y,6,3,'#12202a');rect(g,x-1,y-17,3,18,'#292637');rect(g,x,y-15,1,15,'#9b7869');rect(g,x-5,y-23,11,3,'#41313b');rect(g,x-4,y-20,9,10,'#97624e');rect(g,x-2,y-19,5,7,'#ffd18a');rect(g,x,y-19,1,7,'#fff0c3');rect(g,x-5,y-10,11,2,'#3d303b');rect(g,x-2,y-25,5,2,'#b18c70');});}
+  function lamp(x,y){
+    lamps.push([x,y-24]);block(x-3,y-3,6,6);
+    object(y,g=>{const t=y-26,R=(u,v,w,h,c)=>rect(g,x+u,t+v,w,h,c);ellipse(g,x,y,6,3,'#142a2e');
+      R(-5,26,11,2,'#242c3b');R(-4,24,9,3,'#211d2c');R(-3,22,7,2,'#655d69');R(-2,18,5,4,'#211d2c');R(-1,10,3,9,'#211d2c');R(0,11,1,8,'#655d69');R(-2,9,5,2,'#857b82');
+      poly(g,[[x-5,t-1],[x+5,t-1],[x+4,t+7],[x+2,t+9],[x-2,t+9],[x-4,t+7]],'#211d2c');R(-3,0,7,7,'#d9a46e');R(-2,1,4,6,'#f7d591');R(0,0,1,7,'#623b37');R(-5,-2,11,2,'#655d69');
+      poly(g,[[x-6,t-2],[x-4,t-4],[x,t-8],[x+4,t-4],[x+6,t-2]],'#211d2c');line(g,x-5,t-3,x,t-8,'#857b82');R(0,-10,1,2,'#a19a94');R(0,-11,1,1,'#d9a46e');
+    });
+  }
   for(let p of [[145,105],[205,112],[116,203],[253,206],[154,243],[232,242],[329,153]]){
     lamp(...p);const [x,y]=p;
-    // Discrete light on nearby paving: no translucent gradient or blurred halo.
-    for(let yy=y-4;yy<=y+6;yy++)for(let xx=x-11;xx<=x+11;xx++){
-      const d=((xx-x)/11)**2+((yy-y-1)/5)**2;
-      if(d<.40)R(xx,yy,1,1,'#766052');
-      else if(d<.75)R(xx,yy,1,1,'#5e5150');
-      else if(d<1&&(xx+yy)%3===0)R(xx,yy,1,1,'#685756');
-    }
+    // Broken local reflections, preserving paving texture and avoiding hard luminous rings.
+    const img=g.getImageData(x-13,y-6,27,14);for(let v=0;v<14;v++)for(let u=0;u<27;u++){
+      const d=Math.hypot((u-13)/13,(v-7)/6),i=(v*27+u)*4;
+      const strength=Math.max(0,1-d),pattern=((Math.imul(x+u,374761393)^Math.imul(y+v,668265263))>>>0)%101/101;
+      if(pattern>strength*.72)continue;
+      img.data[i]=Math.min(255,img.data[i]+Math.round(12*strength));
+      img.data[i+1]=Math.min(255,img.data[i+1]+Math.round(8*strength));
+      img.data[i+2]=Math.min(255,img.data[i+2]+Math.round(3*strength));
+    }g.putImageData(img,x-13,y-6);
   }
 }
 function drawTitle(g){paintEstateTitle(g);}
