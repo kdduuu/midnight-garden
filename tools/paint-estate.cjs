@@ -290,6 +290,15 @@ function gateStatue(a,x,y){
   function gateLantern(a,x,y){
    const {poly,line,dot,rect}=a;
    const t=y-30;
+   // Local reflected lamplight, on existing meadow pixels only. Dithered falloff preserves the grass texture.
+   const light={17:18,18:80,19:81,20:69,21:70,80:81};
+   const warm={17:80,18:81,19:69,20:70,21:71,80:81};
+   for(let v=-21;v<=20;v++)for(let u=-29;u<=29;u++){
+    const q=x+u,z=y+v,k=z*a.w+q,c=a.p[k];if(light[c]===undefined)continue;
+    const d=Math.hypot(u/29,(v+3)/19),edge=.04*Math.sin(u*.7+v*.8),strength=Math.max(0,1-d+edge);
+    const pattern=((Math.imul(q>>1,374761393)^Math.imul(z>>1,668265263))>>>0)%101/101;
+    if(strength>.52&&pattern<strength*.70)a.p[k]=warm[c];else if(pattern<strength*.60)a.p[k]=light[c];
+   }
    // Small, broken pool of reflected light on the grass, not a luminous circle in the air.
    a.ell(x+1,y+1,12,4,18);a.ell(x+1,y,8,2,19);
    for(const [u,v,w] of [[-7,0,3],[-2,2,4],[5,-1,3]])rect(x+u,y+v,w,1,20);
@@ -313,15 +322,22 @@ function gates(){seed=111;const a=art(384,272,2);gateBackground(a);gateMeadow(a)
  gateWall(a,-6,141,113);gateWall(a,247,390,113);
  gateTower(a,8,113,26,62,28);gateTower(a,105,113,19,32,14);gateTower(a,263,113,22,37,17);gateTower(a,349,113,25,62,27);
  railing(a,121,150,112,30);railing(a,234,266,112,30);pillar(a,149,113,72,12);pillar(a,235,113,72,12);
- // Existing gate silhouette and opening: an additional dark iron edge and rose crest tie it to the title.
- for(const x of [155,228])a.rect(x,70,2,42,30);
- const iron=art(384,272);ironGate(iron,192,112,73,74);
- // Dark iron silhouette under warm metallic edge pixels, distinct from the architecture behind it.
- for(let y=32;y<=112;y++)for(let x=155;x<=229;x++){const c=iron.p[y*384+x];if(c&&c!==78)a.dot(x+1,y+1,30);}
+ // Gate-only ironwork: keep the opening and crest, simplify the scrolls and strengthen contrast.
+ const iron=art(384,272), {line,rect,dot}=iron;
+ const l=156,r=228,b=112,top=38,contour=x=>top+Math.round(74*.47*Math.pow(Math.abs(x-192)/36,.72));
+ for(let x=l;x<=r;x++){const y=contour(x);dot(x,y,77);dot(x,y+1,75);dot(x,y+4,75);}
+ for(let x=l;x<=r;x+=6){const y=contour(x);line(x,y+5,x,b,74,2);line(x,y+5,x,b,76);dot(x,y-2,77);}
+ line(l,b-3,r,b-3,76,2);line(l,b-12,r,b-12,75);line(192,top,192,b,76,2);dot(192,34,77);
+ for(const side of [-1,1]){const curve=(pts,c)=>{for(let i=1;i<pts.length;i++)line(192+side*pts[i-1][0],b-pts[i-1][1],192+side*pts[i][0],b-pts[i][1],c);};
+  curve([[3,22],[11,30],[17,36],[23,38],[28,34],[28,29],[24,26],[20,28],[21,32]],77);
+  curve([[4,24],[10,18],[16,17],[20,20],[19,23]],76);
+  curve([[3,48],[9,53],[14,55],[17,51],[15,47],[12,48]],76);
+ }
+ // Offset dark backing isolates the iron from the distant landscape; highlights stay on the scrolls.
+ for(let y=32;y<=112;y++)for(let x=155;x<=229;x++){const c=iron.p[y*384+x];if(c){a.dot(x+1,y,30);a.dot(x,y+1,30);}}
  for(let i=0;i<iron.p.length;i++){const c=iron.p[i];if(c)a.p[i]=c;}
  a.line(155,111,229,111,35);a.dot(192,32,37);
- for(const x of [160,170,180,204,214,224]){a.line(x,102,x,110,30);a.dot(x,102,76);a.dot(x+1,104,77);}
- a.line(192,48,192,91,74);a.line(193,48,193,85,76);a.ell(192,94,6,6,74);a.ell(192,94,5,5,78);rose(a,192,94);
+ a.ell(192,94,6,6,74);a.ell(192,94,5,5,78);rose(a,192,94);
  a.poly([[153,113],[231,113],[221,130],[220,157],[222,183],[224,208],[224,246],[227,272],[159,272],[162,241],[164,207],[162,181],[164,157],[164,130]],17);a.poly([[155,114],[229,114],[218,130],[217,157],[219,184],[221,210],[221,246],[224,272],[162,272],[165,241],[167,207],[165,181],[167,157],[167,130]],32);a.poly([[155,114],[229,114],[225,119],[159,119]],35);a.rect(159,120,66,3,33);a.rect(162,124,60,2,34);for(let y=130;y<272;y+=7){for(let x=145;x<239;x++){if(a.p[y*384+x]===32){a.dot(x,y,31);if(x%5!==0&&y%3===0)a.dot(x,y+1,33);}}for(let x=149+(y%3)*6;x<238;x+=17)for(let j=1;j<7;j++)if(a.p[(y+j)*384+x]===32)a.dot(x,y+j,31);}
  // Keep the central walkway clear and the old object footprints and interaction coordinates.
  // Irregular ribbons, not a row of identical islands. Dark foliage, sparse bright rose heads.
