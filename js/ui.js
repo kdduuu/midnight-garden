@@ -1,13 +1,11 @@
 'use strict';
-// Native language selection: no network, no automatic translation, no story changes.
+// Native language selection and bilingual invitation copy; no network or automatic translation.
 let language='en';
 try{if(localStorage.getItem('midnight-garden-language')==='pt')language='pt';}catch{}
 const portuguese={
  'PLAY':'JOGAR','BACK':'VOLTAR','CONTINUE':'CONTINUAR','RESET':'REINICIAR','INTERACT':'INTERAGIR',
  'Choose your outfit.':'Escolha seu vestido.','BLACK DRESS':'VESTIDO PRETO','WHITE DRESS':'VESTIDO BRANCO',
- 'Break the seal':'Rompa o selo','Dear Little Menace,':'Querida pestinha,',
- 'The night is beautiful, the garden is waiting, and something is probably missing.':'A noite está linda, o jardim espera, e provavelmente algo está faltando.',
- 'Try not to cause too much trouble.':'Tente não causar muita confusão.',
+ 'Break the seal':'Rompa o selo',
  'THE CASTLE GATES':'OS PORTÕES DO CASTELO','THE SILENT GRAVES':'OS TÚMULOS SILENCIOSOS','THE ROSE COURTYARD':'O JARDIM DAS ROSAS','THE MUSIC ROOM':'A SALA DE MÚSICA','PROLOGUE':'PRÓLOGO',
  'Find the missing record.':'Encontre o disco perdido.','Approach the iron gate.':'Aproxime-se do portão de ferro.','Move closer to a shining object.':'Aproxime-se de um objeto brilhante.',
  'Recover the four pieces of the cover.':'Recupere as quatro partes da capa.','Find the record in the chapel.':'Encontre o disco na capela.','Follow the path to the garden.':'Siga o caminho até o jardim.',
@@ -44,7 +42,85 @@ for(const [letter,base,accent] of [['á','a','00100'],['à','a','01000'],['â','
  const rows=inkGlyphs[base].slice();rows[0]=accent; if(base==='i')rows[1]='010';inkGlyphs[letter]=rows;
 }
 inkGlyphs['ç']=[...inkGlyphs.c,'0010','0100'];
+// The nickname and the message are drawn independently once per loaded game.
+const invitationNames=[
+ {
+  "en": "To my little menace,",
+  "pt": "Para a minha malvadeza,"
+ },
+ {
+  "en": "To my nheco nheco,",
+  "pt": "Para o meu nheco nheco,"
+ }
+];
+const invitationLetters=[
+ {
+  "pt": [
+   "A noite está linda. A vida é estranha. Nada faz muito sentido.",
+   "Enfim, temos um castelo. Tente demonstrar surpresa."
+  ],
+  "en": [
+   "The night is beautiful. Life is strange. Nothing makes much sense.",
+   "Anyway, we have a castle. Try to look surprised."
+  ]
+ },
+ {
+  "pt": [
+   "A noite está linda. Você foi oficialmente convocada para uma aventura. Qualificações: nenhuma.",
+   "Sua presença é obrigatória. Seu entusiasmo é opcional."
+  ],
+  "en": [
+   "The night is beautiful. You've been officially summoned for an adventure. Qualifications: none.",
+   "Attendance is mandatory. Enthusiasm is optional."
+  ]
+ },
+ {
+  "pt": [
+   "A noite está linda. Nem tudo está no seu devido lugar.",
+   "Mas seria um jogo bastante ruim se estivesse."
+  ],
+  "en": [
+   "The night is beautiful. Not everything is where it belongs.",
+   "But it would be a pretty bad game if it were."
+  ]
+ },
+ {
+  "pt": [
+   "A noite está linda. A vida é estranha. Nada faz muito sentido.",
+   "Mas você está bem vestida e temos um castelo. Já é alguma coisa."
+  ],
+  "en": [
+   "The night is beautiful. Life is strange. Nothing makes much sense.",
+   "But you're well dressed and we have a castle. That's something."
+  ]
+ },
+ {
+  "pt": [
+   "A noite está linda. Temos um castelo.",
+   "Felizmente, não exigimos sanidade. Nenhuma avaliação psicológica será necessária."
+  ],
+  "en": [
+   "The night is beautiful. We have a castle.",
+   "Fortunately, sanity isn't required. No psychological evaluation will be necessary."
+  ]
+ }
+];
+function chooseInvitationLetter(){
+ let previous=-1;
+ try{const saved=localStorage.getItem('midnight-garden-last-letter');if(saved!==null&&/^[0-4]$/.test(saved))previous=Number(saved);}catch{}
+ const count=invitationLetters.length;
+ const index=previous<0?Math.floor(Math.random()*count):(previous+1+Math.floor(Math.random()*(count-1)))%count;
+ try{localStorage.setItem('midnight-garden-last-letter',String(index));}catch{}
+ return index;
+}
+const invitationNameIndex=Math.floor(Math.random()*invitationNames.length);
+const invitationLetterIndex=chooseInvitationLetter();
+function applyInvitationCopy(){
+ document.getElementById('letter-heading').textContent=invitationNames[invitationNameIndex][language];
+ document.querySelectorAll('#letter .letter-body').forEach((p,i)=>{p.textContent=invitationLetters[invitationLetterIndex][language][i];});
+}
 function applyLanguage(){
+ applyInvitationCopy();
  document.documentElement.lang=language==='pt'?'pt-BR':'en';
  for(const e of document.querySelectorAll('[data-copy]'))e.textContent=tr(e.dataset.copy);
  for(const e of document.querySelectorAll('[data-label]')){e.setAttribute('aria-label',tr(e.dataset.label));if(e.hasAttribute('title'))e.title=tr(e.dataset.label);}
