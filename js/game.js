@@ -56,7 +56,7 @@ let openingStage='title';
 const gateTarget={x:192,y:116,range:25},gateBlocks=[{x:101,y:142,w:10,h:7},{x:273,y:142,w:10,h:7},{x:50,y:135,w:40,h:12},{x:294,y:135,w:40,h:12},{x:121,y:201,w:8,h:8},{x:255,y:201,w:8,h:8},{x:16,y:155,w:12,h:8},{x:356,y:164,w:12,h:8}];
 function sceneLayer(draw){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;draw(g);return c;}
 const musicLayer=sceneLayer(paintMusicRoom);
-const cemeteryLayer=sceneLayer(g=>paintEstateAsset(g,'cemetery')),gateLayer=sceneLayer(paintCastleGates),deskLayer=sceneLayer(g=>paintInvitationDesk(g,false)),paperLayer=sceneLayer(g=>paintInvitationDesk(g,true));
+const cemeteryLayer=sceneLayer(g=>paintEstateAsset(g,'cemetery')),gateLayer=sceneLayer(paintRefinedCastleGates),deskLayer=sceneLayer(g=>paintInvitationDesk(g,false)),paperLayer=sceneLayer(g=>paintInvitationDesk(g,true));
 // Show each frame in sequence, even when reduced motion is requested.
 let sealTimer=null,sealOpening=false;
 function resetSeal(){clearTimeout(sealTimer);sealTimer=null;sealOpening=false;el('open-envelope').disabled=false;paintInvitationEnvelope(el('letter-icon').getContext('2d'));}
