@@ -163,3 +163,27 @@ button:active,button.held{background:#602b39}
 #album-panel[hidden]{display:none}#recovered-cover{float:none;display:block;width:100%;height:auto;aspect-ratio:1;margin:0;border:0;box-shadow:0 0 0 1px #191b29;image-rendering:pixelated}
 #recovered-cover[hidden]{display:none}#album-name{font:bold clamp(9px,1.3cqw,13px)/1.2 Consolas,monospace;color:#d7bda3;text-align:center;overflow-wrap:anywhere}
 @media(max-width:600px){.dialog,.prologue-box{font-size:clamp(11px,2.8cqw,14px);padding:9px}.dialog{gap:8px;bottom:25px}.dialog #close,[data-nav]{min-height:26px;padding:4px 6px}.hero-select{gap:8px}#album-panel{width:clamp(84px,20cqw,100px)}.language-menu{gap:3px}.language-menu button{padding:3px 6px}}
+
+/* Final UI pass: the menu, navigation and dialogue share the estate's ink and brass. */
+.title-copy{width:43%;transform:translate(6.5cqw,-5.6cqw)}
+.language-menu{left:5px;gap:clamp(5px,1cqw,11px);margin-top:3px}
+.language-menu button,.language-menu button[aria-pressed="true"]{background:transparent;box-shadow:none;border:0;border-bottom:1px solid transparent;min-height:30px;padding:4px 5px;text-shadow:1px 2px #151827}
+.language-menu button[aria-pressed="true"]{color:#f0dfbe;border-bottom-color:#c29881}
+.envelope .quiet,.letter-actions button,.letter-actions #letter-back,.prologue-actions button,.dialog #close{background:transparent!important;border:0;border-bottom:1px solid #997665;box-shadow:none;color:#ecd8b4;padding:5px 8px;text-shadow:1px 2px #151827;letter-spacing:.09em}
+[data-nav]:hover{background:#382337!important;color:#fff1ce;border-bottom-color:#e0b69a}
+.nav-arrow{width:10px;height:10px;clip-path:polygon(20% 0,40% 0,40% 20%,60% 20%,60% 40%,80% 40%,80% 60%,60% 60%,60% 80%,40% 80%,40% 100%,20% 100%,20% 80%,40% 80%,40% 60%,60% 60%,60% 40%,40% 40%,40% 20%,20% 20%)}
+.dialog,.prologue-box{position:absolute;background-color:#171b2a;background-image:linear-gradient(#b99a80,#b99a80),linear-gradient(#b99a80,#b99a80),linear-gradient(#b99a80,#b99a80),linear-gradient(#b99a80,#b99a80),linear-gradient(#b99a80,#b99a80),linear-gradient(#b99a80,#b99a80),linear-gradient(#b99a80,#b99a80),linear-gradient(#b99a80,#b99a80);background-size:9px 2px,2px 9px,9px 2px,2px 9px,9px 2px,2px 9px,9px 2px,2px 9px;background-position:5px 5px,5px 5px,right 5px top 5px,right 5px top 5px,left 5px bottom 5px,left 5px bottom 5px,right 5px bottom 5px,right 5px bottom 5px;background-repeat:no-repeat;border-color:#8f716d;box-shadow:inset 0 0 0 2px #302838,3px 3px #11131f;padding:clamp(12px,2.1cqw,23px)}
+.dialog{left:12%;right:12%;gap:clamp(12px,2.2cqw,24px);align-items:center}
+.dialog:has(#album-panel:not([hidden])){left:7%;right:7%}
+.dialog-copy{gap:clamp(5px,.8cqw,10px)}
+.dialog strong::after{width:40px;background:#a47b79}
+.dialog #close{margin:4px 0 0;align-self:flex-end}
+.prologue-box{left:16%;right:16%;bottom:3%;pointer-events:auto}
+.prologue-box .hero-select{gap:clamp(10px,2cqw,24px);justify-content:center}
+.prologue-box #skin-preview{width:clamp(36px,9cqw,84px)}
+.prologue-box .hero-copy{gap:5px;align-items:flex-start}
+.prologue-box .skin{background:transparent;box-shadow:none;border:0;border-bottom:1px solid #997665;padding:5px 4px;letter-spacing:.06em}
+.prologue-actions{margin-top:clamp(7px,1.2cqw,14px)}
+#album-panel{width:clamp(65px,15cqw,132px);padding:4px;gap:0;background:#302838;border:1px solid #9b7a70;box-shadow:inset 0 0 0 1px #1a1b29,2px 2px #10131f}
+#recovered-cover{border:0;box-shadow:none}
+@media(max-width:600px){.title-copy{transform:translate(6.5cqw,-5.6cqw)}.language-menu button{min-height:28px;padding:3px 5px}.dialog,.dialog:has(#album-panel:not([hidden])){left:3%;right:3%;gap:9px;padding:10px}.prologue-box{left:5%;right:5%;padding:10px}.prologue-box #skin-preview{width:36px}#album-panel{width:clamp(64px,20cqw,84px)}.dialog #close,[data-nav]{min-height:28px}}
