@@ -31,7 +31,9 @@ function buildCourtyard(){
   road([[53,118],[89,118],[126,137],[184,145],[246,128],[311,128],[344,157]],28);
   road([[65,247],[91,223],[131,211],[192,205],[252,223],[322,212],[344,157]],32);
   ellipse(g,184,164,55,43,'#131c28');ellipse(g,184,162,53,40,'#746675');ellipse(g,184,162,50,38,'#484451');
-  const ground=g.getImageData(0,0,W,H).data;for(let y=86;y<H;y+=7)for(let x=4;x<W-3;x+=12){let red=ground[(y*W+x)*4];if(red===64||red===72){R(x,y,6+Math.floor(rand()*5),1,'#625c66');R(x+2,y+2,2,1,'#302f3d');if(x%3===1)R(x+7,y+1,1,3,'#302f3d');}}
+  const ground=g.getImageData(0,0,W,H).data;
+  // Staggered masonry, clipped to the approved paths. Preserve the original random draws.
+  for(let y=86;y<H;y+=7)for(let x=4;x<W-3;x+=12){const red=ground[(y*W+x)*4];if(red===64||red===72){const n=rand(),row=Math.floor((y-86)/7),offset=row%2?5:0;const stonePixel=(xx,yy)=>xx>=0&&xx<W&&yy>=85&&yy<H&&[64,72].includes(ground[(yy*W+xx)*4]);const xx=x+offset;for(let i=0;i<11;i++){if(stonePixel(xx+i,y))R(xx+i,y,1,1,'#34313f');if(i<5+Math.floor(n*4)&&stonePixel(xx+i,y+1))R(xx+i,y+1,1,1,'#514c5b');}for(let j=1;j<6;j++)if(stonePixel(xx,y+j))R(xx,y+j,1,1,'#34313f');if(n>.55&&stonePixel(xx+4,y+4)&&stonePixel(xx+5,y+4))R(xx+4,y+4,2,1,'#5b5361');}}
   for(let k=0;k<12;k++){let a=k*Math.PI/6,x=Math.round(184+43*Math.cos(a)),y=Math.round(162+32*Math.sin(a));poly(g,[[x,y-3],[x+3,y],[x,y+3],[x-3,y]],'#b29a80');R(x,y,1,1,'#e0c5a4');}
   // Keep the established bed centers, but break the oval silhouettes into planted foliage masses.
   // The existing paths and fountain court remain the geometry and gameplay anchors.
@@ -81,7 +83,9 @@ function buildCourtyard(){
     });
   }
   statue(78,204);statue(307,113);
-  block(164,154,40,20);object(177,g=>{ellipse(g,184,174,29,13,'#151d2b');ellipse(g,184,169,28,12,'#625769');for(let x=162;x<=206;x+=7){rect(g,x,169,2,5,'#383849');rect(g,x+2,169,1,4,'#91808a');}ellipse(g,184,166,28,11,'#b1a2a0');ellipse(g,184,165,24,8,'#23384b');ellipse(g,184,165,21,6,'#3e6371');rect(g,180,139,8,24,'#625769');rect(g,181,139,2,24,'#b1a2a0');rect(g,185,140,2,23,'#383849');ellipse(g,184,161,6,2,'#91808a');ellipse(g,184,151,5,2,'#91808a');ellipse(g,184,139,12,4,stone[3]);ellipse(g,184,137,10,3,stone[4]);ellipse(g,184,137,7,2,'#4d7480');rect(g,183,130,3,8,stone[4]);let q=Math.floor(anim*12)%14;for(let j=0;j<6;j++){let d=(q+j*3)%18;rect(g,184+(j%2?1:-1)*(5+Math.floor(d/3)),141+d,1,2,'#bad5c5');}rect(g,169+q,165,5,1,'#a4b9b1');},true);
+  block(164,154,40,20);object(177,g=>{ellipse(g,184,174,29,13,'#151d2b');ellipse(g,184,169,28,12,'#625769');for(let x=162;x<=206;x+=7){rect(g,x,169,2,5,'#383849');rect(g,x+2,169,1,4,'#91808a');}ellipse(g,184,166,28,11,'#b1a2a0');ellipse(g,184,165,24,8,'#23384b');ellipse(g,184,165,21,6,'#3e6371');rect(g,180,139,8,24,'#625769');rect(g,181,139,2,24,'#b1a2a0');rect(g,185,140,2,23,'#383849');ellipse(g,184,161,6,2,'#91808a');ellipse(g,184,151,5,2,'#91808a');ellipse(g,184,139,12,4,stone[3]);ellipse(g,184,137,10,3,stone[4]);ellipse(g,184,137,7,2,'#4d7480');rect(g,183,130,3,8,stone[4]);let q=Math.floor(anim*12)%14;for(let j=0;j<6;j++){let d=(q+j*3)%18;rect(g,184+(j%2?1:-1)*(5+Math.floor(d/3)),141+d,1,2,'#bad5c5');}rect(g,169+q,165,5,1,'#a4b9b1');
+    // Broken rings and drifting glints within the existing basin.
+    for(const [u,v,w] of [[168,163,4],[192,164,5],[176,168,7],[194,168,4]]){const d=Math.floor(anim*3+u)%3;rect(g,u+d-1,v,w,1,'#6c9297');if(d===1)rect(g,u+1,v,w-2,1,'#b0c7bb');}rect(g,180,136,3,1,'#9ab7b4');},true);
   function lamp(x,y){
     lamps.push([x,y-24]);block(x-3,y-3,6,6);
     object(y,g=>{const t=y-26,R=(u,v,w,h,c)=>rect(g,x+u,t+v,w,h,c);ellipse(g,x,y,6,3,'#142a2e');
@@ -110,4 +114,16 @@ function buildCourtyard(){
 
   }
 }
-function drawTitle(g){paintEstateTitle(g);}
+// Native-pixel finishing touches on indexed art, preserving every silhouette.
+function drawTitle(g){paintEstateTitle(g);const img=g.getImageData(0,0,384,272),d=img.data,base=d.slice();
+ const match=(i,r,b,c)=>base[i]===r&&base[i+1]===b&&base[i+2]===c;
+ for(let y=102;y<246;y++)for(let x=0;x<384;x++){const i=(y*384+x)*4;
+  // Sparse contours in nearer hills, leaving distant planes subdued.
+  if(match(i,60,77,87)||match(i,48,61,75)){const ridge=Math.floor(Math.sin(x*.058)*3+Math.sin(x*.025)*7),pattern=(y+ridge)%23;const k=pattern===0&&((x+Math.floor(y/23)*9)%37)<15?5:0;d[i]+=k;d[i+1]+=k+Math.floor(k/2);d[i+2]+=k;}
+  if(y>153&&match(i,99,119,121)&&((x*7+y*13)%53)<4){d[i]+=5;d[i+1]+=5;d[i+2]+=3;}
+ }g.putImageData(img,0,0);
+}
+function paintRefinedCastleGates(g){paintCastleGates(g);const img=g.getImageData(0,0,384,272),d=img.data;
+ for(let y=150;y<237;y++)for(let x=165;x<220;x++){const i=(y*384+x)*4;if(!((d[i]===78&&d[i+1]===71)||(d[i]===59&&d[i+1]===53)||(d[i]===101&&d[i+1]===93)))continue;const distance=Math.min(Math.hypot((x-128)/70,(y-200)/28),Math.hypot((x-256)/70,(y-200)/28));const n=Math.floor(Math.max(0,1-distance)*9);d[i]+=n*4;d[i+1]+=n*2;d[i+2]+=n;}
+ g.putImageData(img,0,0);
+}
