@@ -101,3 +101,7 @@ button:active,button.held{background:#602b39}
 .letter-actions button,.letter-actions #letter-back{background:#4d293e;border:1px solid #a17e72;color:#eed9b8;box-shadow:2px 2px #211b29;padding:4px 9px;font-size:clamp(9px,1.65cqw,15px)}
 .letter button:focus-visible{outline-color:#f4d5a4}
 @media(max-width:420px){.envelope{gap:1cqw}.letter-actions button,.letter-actions #letter-back{padding:3px 6px;font-size:9px}}
+
+/* The interactive seal retains a keyboard focus ring, but pointer hover no longer frames the wax as a web input. */
+#open-envelope:hover:not(:focus-visible){outline:none;filter:none;}
+#open-envelope:focus-visible{outline:1px dashed #e9d9b9;outline-offset:1px;}

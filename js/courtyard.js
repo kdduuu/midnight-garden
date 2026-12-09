@@ -29,12 +29,11 @@ function buildCourtyard(){
   // Preserve the placement and volume of every bed. Group pixels into leaf sprites, not random grain.
   function thicket(x,y,rx,ry,palette){
     ellipse(g,x,y,rx+2,ry+2,'#0e1b23');ellipse(g,x,y,rx,ry,palette[0]);
-    for(let n=0;n<rx*ry/3;n++){
-      let a=Math.floor(rand()*rx*2)-rx,b=Math.floor(rand()*ry*2)-ry;
-      if((a/rx)**2+(b/ry)**2>1)continue;
-      const w=2+Math.floor(rand()*3),tone=Math.floor(rand()*(palette.length-1));
-      if(n%2===0&&((a/rx)**2+(b/ry)**2<.72))stamp(g,'foliage',x+a-3,y+b-3,tone===1);
-      else R(x+a,y+b,w,2,palette[1+tone]);
+    for(let v=-ry+3;v<ry-1;v+=5)for(let u=-rx+3;u<rx-1;u+=7){
+      const a=u+Math.floor(rand()*5)-2,b=v+Math.floor(rand()*3)-1;
+      if((a/rx)**2+(b/ry)**2>.83)continue;
+      stamp(g,'foliage',x+a-3,y+b-3,(u+v)%2===0);
+      if((a/rx)**2+(b/ry)**2<.55)R(x+a-1,y+b-2,2,1,palette[2]);
     }
     for(let i=0;i<rx/2;i++){
       let a=Math.floor(rand()*rx*2)-rx,b=Math.floor(rand()*ry*2)-ry;
