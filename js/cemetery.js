@@ -11,7 +11,7 @@ function interactCemetery(){
  const target=cemeteryTarget();if(!target){el('status').textContent='Move closer to a shining object.';return;}
  const index=cemeteryFragments.indexOf(target);
  if(index>=0){recoveredPieces.add(index);cemeteryStatus();if(recoveredPieces.size===4){openDialog('Emily','All four pieces! Now where did the record go? The chapel, perhaps.');showRecoveredCover();}else{openDialog('Emily',`A piece of the album cover. ${recoveredPieces.size} of 4 found.`);showRecoveredCover();}return;}
- if(target===cemeteryRecord){if(recoveredPieces.size<4){openDialog('Emily','The record is here, but its cover is scattered through the cemetery.');return;}cemeteryRecovered=true;cemeteryStatus();openDialog('Emily','Avenged Sevenfold (2007). Found it! One album down. The rose garden is just ahead.');showRecoveredCover();return;}
+ if(target===cemeteryRecord){if(recoveredPieces.size<4){openDialog('Emily','The record is here, but its cover is scattered through the cemetery.');return;}cemeteryRecovered=true;cemeteryStatus();openDialog('Emily','Avenged Sevenfold. Found it! One album down. The rose garden is just ahead.');showRecoveredCover();return;}
  if(cemeteryRecovered)enterGarden();else openDialog('Emily','Not yet. I still have an album to find.');
 }
 // Offline placeholder retained from the previous version; the label artwork is loaded separately.
@@ -29,7 +29,7 @@ function coverPixel(g,index,x,y,size=32){
  const ox=(index%2)*12,oy=Math.floor(index/2)*12;
  for(let v=0;v<size;v++)for(let u=0;u<size;u++)rect(g,x+u,y+v,1,1,coverMotif[oy+Math.floor(v*12/size)]?.[ox+Math.floor(u*12/size)]==='#'?'#302c38':'#e3d9ca');
 }
-function showRecoveredCover(){const c=el('recovered-cover'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);rect(g,0,0,c.width,c.height,'#34313e');for(let i=0;i<4;i++){const x=2+i%2*32,y=2+Math.floor(i/2)*32;if(recoveredPieces.has(i))coverPixel(g,i,x,y);else{rect(g,x+1,y+1,30,30,'#514451');rect(g,x+12,y+12,8,8,'#6b5a68');}}c.dataset.coverSource=coverSource;c.setAttribute('aria-label',`Avenged Sevenfold (2007), ${recoveredPieces.size} of 4 cover fragments${coverSource==='original'?'':' (placeholder)'}`);c.hidden=false;}
+function showRecoveredCover(){const c=el('recovered-cover'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);rect(g,0,0,c.width,c.height,'#34313e');for(let i=0;i<4;i++){const x=2+i%2*32,y=2+Math.floor(i/2)*32;if(recoveredPieces.has(i))coverPixel(g,i,x,y);else{rect(g,x+1,y+1,30,30,'#514451');rect(g,x+12,y+12,8,8,'#6b5a68');}}c.dataset.coverSource=coverSource;c.setAttribute('aria-label',`Avenged Sevenfold, ${recoveredPieces.size} of 4 cover fragments${coverSource==='original'?'':' (placeholder)'}`);c.hidden=false;}
 function drawCemetery(g){g.drawImage(cemeteryLayer,0,0);char(g,P);for(let i=0;i<4;i++){if(recoveredPieces.has(i))continue;const f=cemeteryFragments[i],y=f.y+Math.round(Math.sin(anim*2.8+i)*1.5);rect(g,f.x-5,y-5,11,11,'#292634');rect(g,f.x-4,y-4,9,9,'#b7a795');if(coverSource==='original')coverPixel(g,i,f.x-4,y-4,9);else{rect(g,f.x-3,y-3,7,7,'#e9d9b9');rect(g,f.x-2,y-1,4,2,'#45404b');}if(Math.sin(anim*3+i)>0){rect(g,f.x+7,y-9,1,5,'#e9d9b9');rect(g,f.x+5,y-7,5,1,'#e9d9b9');}}
  if(recoveredPieces.size===4&&!cemeteryRecovered){const {x,y}=cemeteryRecord;rect(g,x-6,y-6,13,13,'#b7a795');ellipse(g,x,y,5,5,'#292533');ellipse(g,x,y,2,2,'#92705f');rect(g,x,y,1,1,'#e9d9b9');}
  if(cemeteryRecovered){const {x,y}=cemeteryExit;rect(g,x,y-9,1,5,'#e9d9b9');rect(g,x-2,y-7,5,1,'#e9d9b9');}
