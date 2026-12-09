@@ -53,7 +53,7 @@ window.addEventListener('keyup',e=>keys.delete(keyMap[e.key.length===1?e.key.toL
 for(let b of document.querySelectorAll('[data-dir]')){b.addEventListener('pointerdown',e=>{e.preventDefault();if(!started||dialogue)return;b.setPointerCapture(e.pointerId);held.set(e.pointerId,b.dataset.dir);b.classList.add('held');});for(let type of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(type,e=>{held.delete(e.pointerId);b.classList.remove('held');});b.addEventListener('contextmenu',e=>e.preventDefault());}
 // A short playable prologue reuses the same movement, interaction and dialogue system.
 let openingStage='title';
-const gateTarget={x:192,y:116,range:25},gateBlocks=[{x:50,y:135,w:40,h:12},{x:294,y:135,w:40,h:12},{x:121,y:201,w:8,h:8},{x:255,y:201,w:8,h:8},{x:16,y:155,w:12,h:8},{x:356,y:164,w:12,h:8}];
+const gateTarget={x:192,y:116,range:25},gateBlocks=[{x:101,y:142,w:10,h:7},{x:273,y:142,w:10,h:7},{x:50,y:135,w:40,h:12},{x:294,y:135,w:40,h:12},{x:121,y:201,w:8,h:8},{x:255,y:201,w:8,h:8},{x:16,y:155,w:12,h:8},{x:356,y:164,w:12,h:8}];
 function sceneLayer(draw){const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingEnabled=false;draw(g);return c;}
 const gateLayer=sceneLayer(paintCastleGates),deskLayer=sceneLayer(g=>paintInvitationDesk(g,false)),paperLayer=sceneLayer(g=>paintInvitationDesk(g,true));
 // Show each frame in sequence, even when reduced motion is requested.

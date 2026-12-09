@@ -212,15 +212,18 @@ function ground(a){for(let y=113;y<272;y++)for(let x=0;x<384;x++)a.dot(x,y,18);
 // Castle entrance only: the approved manor and its same slate, rose and brass vocabulary.
 function gateBackground(a){
  sky(a,294,32,23,115);
- // Low mountain ridges and sparse distant outbuildings, with open air between silhouettes.
- hills(a,65,23,62,2.0);hills(a,80,16,61,3.4);
- skyline(a,-17,96,.55,46,61,62);skyline(a,309,101,.43,46,61,62);
- for(let x=0;x<384;x+=5){const y=94+Math.round(3*Math.sin(x*.06));fir(a,x,y,ir(6,17),46,61);}
- // Render the very same manor master used on the opening screen, from the axial approach.
+ // Separate distant mountain planes, village roofs and woodland from the actual manor.
+ hills(a,61,22,62,1.4);hills(a,77,20,61,3.2);
+ a.poly([[0,88],[27,76],[45,74],[64,83],[90,79],[117,87],[146,80],[172,89],[202,75],[224,78],[249,91],[269,82],[291,83],[322,70],[350,67],[384,77],[384,113],[0,113]],46);
+ skyline(a,244,96,.63,62,61,62);
+ for(let x=0;x<384;x+=4){const y=100+Math.round(4*Math.sin(x*.054));fir(a,x,y,ir(7,18),3,46);}
+ // The same manor as the opening, shifted to the left of the gate sightline.
+ // Keep the moonlit slate silhouette, recognizable roof dormers, balcony and warm windows.
  const m=art(150,112);manor(m,7,108);
- const shade={30:42,31:46,32:47,33:48,34:53,35:54,36:55,37:72,38:73,42:61};
- for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++){const c=m.p[y*m.w+x];if(c)a.dot(118+x,2+y,shade[c]??c);}
- // The long wall sits in front of the house: depth is architectural, not repeated castle shapes.
+ const shade={30:42,31:47,32:48,33:53,34:54,35:55,36:55,37:72,38:73,42:46};
+ for(let y=0;y<m.h;y++)for(let x=0;x<m.w;x++){const c=m.p[y*m.w+x];if(c)a.dot(39+x,1+y,shade[c]??c);}
+ // Near woodland at the perimeter is darker than the ridge, with broken, varied silhouettes.
+ for(const [x,y,h] of [[9,105,22],[40,106,17],[170,110,24],[181,108,17],[210,109,22],[224,108,28],[237,108,18],[253,107,23],[277,105,15],[303,106,19],[318,107,23],[337,109,17],[376,106,24]])fir(a,x,y,h,3,46);
 }
 function gateMeadow(a){
  const {rect,poly,line,dot}=a;rect(0,113,384,159,18);
@@ -261,6 +264,21 @@ function gateRoseBed(a,cx,cy,w,h,flowers){
  for(let i=0;i<w*3;i++){const u=ir(-w+2,w-2),v=ir(-h+2,h-2);if((u/w)**2+(v/h)**2>.78)continue;sprite(cx+u-3,cy+v-2,i%3?leaf2:leaf,[17,18,19,i%6===0?21:20]);}
  for(let i=0;i<flowers;i++){const t=i*2.399+cx*.1,r=.35+.4*(i%3)/2,x=Math.round(cx+Math.cos(t)*w*r),y=Math.round(cy+Math.sin(t)*h*r);line(x,y+2,x-1,y+5,19);if(i%3===0)rose(a,x,y);else if(i%3===1)sprite(x-2,y-2,['.111.','12221','12321','.121.','..1..'],[23,24,26,28]);else sprite(x-1,y-1,['.1.','121','.1.'],[23,25,27]);}
 }
+function gateCypress(a,x,y,h){
+ const {poly,rect,line}=a;a.ell(x+3,y,10,4,17);rect(x-2,y-h+9,4,h-8,31);
+ poly([[x,y-h],[x-8,y-h/2],[x-9,y-7],[x,y-2],[x+9,y-7],[x+8,y-h/2]],17);
+ poly([[x-1,y-h+4],[x-6,y-h/2],[x-6,y-9],[x,y-5],[x+3,y-12],[x+2,y-h/2]],19);
+ for(let k=8;k<h-7;k+=5)rect(x-3,y-h+k,3,2,21);
+ line(x+2,y-5,x+2,y-2,18);
+}
+// Low, asymmetric rose borders knit the freestanding beds together, while leaving walking space.
+function gateBorder(a,centers){
+ for(const [x,y,w,h] of centers){
+  a.poly([[x-w,y+2],[x-w+4,y-h*.5],[x-w*.45,y-h],[x+2,y-h+2],[x+w*.55,y-h*.75],[x+w,y],[x+w*.6,y+4],[x-w*.5,y+5]],17);
+  for(let i=0;i<w*2;i++){const u=ir(-w+2,w-2),v=ir(-h+2,3);if((u/w)**2+((v+h*.25)/(h*.8))**2>1)continue;a.sprite(x+u-3,y+v-2,i%3===0?leaf2:leaf,[17,18,19,i%6===0?21:20]);}
+  for(let i=0;i<Math.floor(w/4);i++){const u=ir(-w+4,w-4),v=ir(-h+2,0);if((u/w)**2+((v+h*.25)/(h*.8))**2>.92)continue;a.line(x+u,y+v+2,x+u-1,y+v+6,19);if(i%3===0)rose(a,x+u,y+v);else a.sprite(x+u-2,y+v-2,['.111.','12221','12321','.121.','..1..'],[23,24,26,28]);}
+ }
+}
 function gateStatue(a,x,y){
  const {rect,poly,line}=a;a.ell(x,y,13,4,17);rect(x-11,y-5,22,5,31);rect(x-10,y-7,20,2,35);rect(x-7,y-17,14,10,33);rect(x-5,y-16,2,8,35);rect(x+5,y-16,1,8,32);rect(x-8,y-18,16,2,35);
  // Small winged stone figure: distinct wings, head, robe and light-facing folds.
@@ -293,18 +311,24 @@ function gateStatue(a,x,y){
 
 function gates(){seed=111;const a=art(384,272,2);gateBackground(a);gateMeadow(a);
  gateWall(a,-6,141,113);gateWall(a,247,390,113);
- gateTower(a,8,113,26,62,28);gateTower(a,105,113,19,47,19);gateTower(a,263,113,22,47,20);gateTower(a,349,113,25,62,27);
+ gateTower(a,8,113,26,62,28);gateTower(a,105,113,19,32,14);gateTower(a,263,113,22,37,17);gateTower(a,349,113,25,62,27);
  railing(a,121,150,112,30);railing(a,234,266,112,30);pillar(a,149,113,72,12);pillar(a,235,113,72,12);
  // Existing gate silhouette and opening: an additional dark iron edge and rose crest tie it to the title.
  for(const x of [155,228])a.rect(x,70,2,42,30);
- ironGate(a,192,112,73,74);a.line(155,111,229,111,35);a.dot(192,32,37);
+ const iron=art(384,272);ironGate(iron,192,112,73,74);
+ // Dark iron silhouette under warm metallic edge pixels, distinct from the architecture behind it.
+ for(let y=32;y<=112;y++)for(let x=155;x<=229;x++){const c=iron.p[y*384+x];if(c&&c!==78)a.dot(x+1,y+1,30);}
+ for(let i=0;i<iron.p.length;i++){const c=iron.p[i];if(c)a.p[i]=c;}
+ a.line(155,111,229,111,35);a.dot(192,32,37);
  for(const x of [160,170,180,204,214,224]){a.line(x,102,x,110,30);a.dot(x,102,76);a.dot(x+1,104,77);}
  a.line(192,48,192,91,74);a.line(193,48,193,85,76);a.ell(192,94,6,6,74);a.ell(192,94,5,5,78);rose(a,192,94);
  a.poly([[153,113],[231,113],[221,130],[220,157],[222,183],[224,208],[224,246],[227,272],[159,272],[162,241],[164,207],[162,181],[164,157],[164,130]],17);a.poly([[155,114],[229,114],[218,130],[217,157],[219,184],[221,210],[221,246],[224,272],[162,272],[165,241],[167,207],[165,181],[167,157],[167,130]],32);a.poly([[155,114],[229,114],[225,119],[159,119]],35);a.rect(159,120,66,3,33);a.rect(162,124,60,2,34);for(let y=130;y<272;y+=7){for(let x=145;x<239;x++){if(a.p[y*384+x]===32){a.dot(x,y,31);if(x%5!==0&&y%3===0)a.dot(x,y+1,33);}}for(let x=149+(y%3)*6;x<238;x+=17)for(let j=1;j<7;j++)if(a.p[(y+j)*384+x]===32)a.dot(x,y+j,31);}
  // Keep the central walkway clear and the old object footprints and interaction coordinates.
+ // Irregular ribbons, not a row of identical islands. Dark foliage, sparse bright rose heads.
+ gateBorder(a,[[10,127,19,9],[42,132,20,10],[91,137,21,11],[121,134,21,8],[141,145,12,9],[17,197,17,12],[44,189,23,11],[65,199,15,10],[80,214,18,10],[117,235,15,9],[23,258,22,13],[63,258,22,10],[96,264,20,10],[241,140,12,9],[260,132,20,8],[295,137,21,10],[338,135,21,11],[372,147,19,10],[359,205,19,10],[331,214,23,10],[310,221,18,10],[274,239,13,9],[293,260,20,10],[335,255,21,10],[380,251,22,12]]);
  for(const [x,y,w,h,n] of [[27,138,22,12,7],[108,137,18,8,5],[65,172,26,14,8],[94,218,23,16,9],[34,241,22,13,7],[316,144,26,14,8],[276,137,18,8,5],[350,191,28,17,9],[296,226,24,15,8],[367,259,25,14,8]])gateRoseBed(a,x,y,w,h,n);
  gateOak(a,22,162,.94);gateOak(a,362,171,.94,true);gateOak(a,37,271,.76,true);gateOak(a,373,273,.78);
- gateStatue(a,70,145);gateStatue(a,314,145);gateLantern(a,125,207);gateLantern(a,259,207);
+ gateCypress(a,106,147,38);gateCypress(a,278,147,40);gateStatue(a,70,145);gateStatue(a,314,145);gateLantern(a,125,207);gateLantern(a,259,207);
  return a;}
 function horizon(){seed=52;const a=art(384,85,2);sky(a,226,28,17,85);farLandscape(a,"garden");arcade(a,-8,116,83,25);arcade(a,307,392,83,25);tower(a,3,83,18,42,20,0);tower(a,87,83,17,30,16,1);tower(a,358,83,20,42,20,0);railing(a,113,137,82,22);railing(a,196,308,82,22);pillar(a,136,82,42,9);pillar(a,196,82,42,9);pillar(a,245,82,26,8);pillar(a,306,82,32,9);ironGate(a,166,82,47,50);a.rect(0,82,384,3,34);for(let i=0;i<8;i++){let x=[5,37,79,115,209,294,328,378][i];a.line(x,80,x+ir(-4,4),60+i%3*4,19);for(let j=0;j<8;j++){let y=ir(61,80);a.sprite(x+ir(-4,2),y,leaf2,[17,19,20,21]);if(j%3===0)rose(a,x+ir(-4,4),y);}}return a;}
 function treeAsset(seed0){seed=seed0;const a=art(76,78);a.ell(42,74,25,4,17);tree(a,37,73,seed0===243?.77:1.0);return a;}
