@@ -63,13 +63,21 @@ function buildCourtyard(){
   for(let [x,y,h] of [[10,133,43],[69,106,32],[125,108,31],[218,110,39],[327,112,38],[375,149,42],[15,261,39],[369,266,45]])cypress(x,y,h);
   function autumn(x,y){block(x-6,y-5,12,8);object(y,g=>paintRosewood(g,x<200?'treeWest':'treeEast',x-37,y-73));}
   autumn(40,173);autumn(343,195);
+  // Same native-grid winged statue as the entrance and cemetery.
   function statue(x,y){
     block(x-9,y-7,18,10);
     object(y,g=>{
-      ellipse(g,x+5,y+1,15,5,'#10202a');
-      rect(g,x-12,y-8,24,8,stone[0]);rect(g,x-13,y-9,26,3,stone[3]);
-      rect(g,x-9,y-16,18,8,stone[2]);rect(g,x-7,y-14,1,5,stone[4]);
-      stamp(g,'angel',x-11,y-47,x>200);
+      const pal={17:'#142a2e',31:'#3b3545',32:'#4e4757',33:'#655d69',34:'#857b82',35:'#a19a94',36:'#c7b4a0',55:'#a28e84'};
+      const a={rect:(x,y,w,h,c)=>rect(g,x,y,w,h,pal[c]),poly:(pts,c)=>poly(g,pts,pal[c]),line:(x,y,u,v,c)=>line(g,x,y,u,v,pal[c]),ell:(x,y,rx,ry,c)=>ellipse(g,x,y,rx,ry,pal[c])};
+      // Scope aliases so the adapter above continues to use the global drawing primitives.
+      {
+ const {rect,poly,line}=a;a.ell(x,y,13,4,17);rect(x-11,y-5,22,5,31);rect(x-10,y-7,20,2,35);rect(x-7,y-17,14,10,33);rect(x-5,y-16,2,8,35);rect(x+5,y-16,1,8,32);rect(x-8,y-18,16,2,35);
+ // Small winged stone figure: distinct wings, head, robe and light-facing folds.
+ poly([[x-2,y-20],[x-9,y-22],[x-13,y-29],[x-12,y-36],[x-7,y-32],[x-2,y-26]],34);
+ poly([[x+2,y-20],[x+9,y-23],[x+13,y-30],[x+11,y-35],[x+6,y-31],[x+2,y-26]],33);
+ line(x-11,y-34,x-5,y-24,35);line(x+11,y-32,x+6,y-24,34);
+ poly([[x-4,y-18],[x-4,y-25],[x-2,y-31],[x+3,y-31],[x+5,y-24],[x+6,y-18]],35);poly([[x+1,y-29],[x+4,y-24],[x+5,y-18],[x+1,y-18]],34);line(x-2,y-27,x-3,y-20,36);a.ell(x,y-34,3,4,36);rect(x-2,y-37,3,1,55);line(x-3,y-27,x+3,y-25,36);
+      }
     });
   }
   statue(78,204);statue(307,113);
