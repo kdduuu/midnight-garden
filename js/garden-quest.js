@@ -20,7 +20,7 @@ function resetGarden(){gardenPieces.clear();gardenComplete=false;found=false;gar
 function gardenTarget(){return gardenFragments.find((f,i)=>!gardenPieces.has(i)&&near(f))||(!found&&gardenPieces.size===4&&near(disc)?disc:near(gardenExit)?gardenExit:near(sign)?sign:null);}
 function interactGarden(){const t=gardenTarget();if(!t){el('status').textContent='Move closer to a shining object.';return;}const i=gardenFragments.indexOf(t);
  if(i>=0){gardenPieces.add(i);gardenStatus();openDialog('Emily',gardenPieces.size===4?'All four pieces. I think the record is near the roses on the east side.':`Another piece among the roses. ${gardenPieces.size} of 4 found.`);showGardenCover();return;}
- if(t===disc){found=true;gardenStatus();openDialog('Emily','Ultraviolence by Lana Del Rey. Found it! Both albums are safe. Time to head inside.');showGardenCover();return;}
+ if(t===disc){found=true;gardenStatus();openDialog('Emily','Ultraviolence. Found it! Both albums are safe. Time to head inside.');showGardenCover();return;}
  if(t===gardenExit){if(gardenComplete){openDialog('Emily','Both albums are safe. The castle awaits.');return;}if(!found){openDialog('Emily','Not yet. There is still a record to find.');return;}gardenComplete=true;gardenStatus();openDialog('Emily','Both albums, finally. Let’s go inside.');return;}
  openDialog('Courtyard inscription',found?'The castle awaits beyond the iron gate.':gardenPieces.size===4?'Look among the roses to the east.':'Four pieces lie among the paths and roses.');
 }
