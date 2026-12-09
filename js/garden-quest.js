@@ -14,11 +14,11 @@ function gardenCoverPixel(g,i,x,y,size=32){
  if(lanaSource==='original'){g.save();g.imageSmoothingEnabled=false;g.drawImage(lanaRaster,i%2*32,Math.floor(i/2)*32,32,32,x,y,size,size);g.restore();}
  else{rect(g,x,y,size,size,'#b7b0a7');rect(g,x+Math.floor(size/4),y+Math.floor(size/4),Math.ceil(size/2),Math.ceil(size/2),'#57545b');}
 }
-function showGardenCover(){const c=el('recovered-cover'),g=c.getContext('2d');g.clearRect(0,0,c.width,c.height);rect(g,0,0,c.width,c.height,'#34313e');for(let i=0;i<4;i++){const x=2+i%2*32,y=2+Math.floor(i/2)*32;if(gardenPieces.has(i))gardenCoverPixel(g,i,x,y);else{rect(g,x+1,y+1,30,30,'#514451');rect(g,x+12,y+12,8,8,'#6b5a68');}}c.dataset.coverSource=lanaSource;c.setAttribute('aria-label',`Ultraviolence, ${gardenPieces.size} of 4 cover fragments`);c.hidden=false;}
-function gardenStatus(){el('objective').textContent=`COVER ${gardenPieces.size}/4 · RECORD ${found?1:0}/1`;el('status').textContent=gardenComplete?'Both albums recovered.':found?'Follow the path to the castle.':gardenPieces.size===4?'Look near the eastern rose bed.':'Recover the four pieces of the cover.';}
+function showGardenCover(){showAlbumPanel('lana',gardenPieces);}
+function gardenStatus(){setText('objective',`COVER ${gardenPieces.size}/4 · RECORD ${found?1:0}/1`);setText('status',gardenComplete?'Both albums recovered.':found?'Follow the path to the castle.':gardenPieces.size===4?'Look near the eastern rose bed.':'Recover the four pieces of the cover.');}
 function resetGarden(){gardenPieces.clear();gardenComplete=false;found=false;gardenStatus();}
 function gardenTarget(){return gardenFragments.find((f,i)=>!gardenPieces.has(i)&&near(f))||(!found&&gardenPieces.size===4&&near(disc)?disc:near(gardenExit)?gardenExit:near(sign)?sign:null);}
-function interactGarden(){const t=gardenTarget();if(!t){el('status').textContent='Move closer to a shining object.';return;}const i=gardenFragments.indexOf(t);
+function interactGarden(){const t=gardenTarget();if(!t){setText('status','Move closer to a shining object.');return;}const i=gardenFragments.indexOf(t);
  if(i>=0){gardenPieces.add(i);gardenStatus();openDialog('Emily',gardenPieces.size===4?'All four pieces. I think the record is near the roses on the east side.':`Another piece among the roses. ${gardenPieces.size} of 4 found.`);showGardenCover();return;}
  if(t===disc){found=true;gardenStatus();openDialog('Emily','Ultraviolence. Found it! Both albums are safe. Time to head inside.');showGardenCover();return;}
  if(t===gardenExit){if(!found){openDialog('Emily','Not yet. There is still a record to find.');return;}gardenComplete=true;enterMusicRoom();return;}
