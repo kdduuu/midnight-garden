@@ -110,6 +110,8 @@ function drawEnding(dt){
  finale.time+=dt;const t=finale.time,canvas=el('ending-canvas'),g=canvas.getContext('2d');
  // Fade out the music room, hold black briefly, then reveal the reward directly.
  canvas.style.opacity=String(ease(t/1.2));
+ // Once the fade is opaque, remove the old scene from compositing (keep its layout).
+ if(t>=1.2&&cv.style.visibility!=='hidden')cv.style.visibility='hidden';
  if(t<2.1){g.fillStyle='#000';g.fillRect(0,0,canvas.width,canvas.height);return;}
  if(!finale.rewardSoundPlayed){finale.rewardSoundPlayed=true;gardenSound.play('reward');}
  if(!keepsakeCanvas){keepsakeCanvas=document.createElement('canvas');keepsakeCanvas.width=384;keepsakeCanvas.height=272;}

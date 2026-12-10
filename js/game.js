@@ -54,6 +54,9 @@ function loop(t){let dt=last===null?0:Math.min((t-last)/1000,.04);last=t;anim+=d
 const keyMap={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right'};
 window.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||finale.active)return;let k=e.key.length===1?e.key.toLowerCase():e.key;let dir=keyMap[k];if(dir){e.preventDefault();if(started&&!dialogue)keys.add(dir);}else if(['e',' ','Enter','Escape'].includes(k)){if(e.target.tagName==='BUTTON'&&(k===' '||k==='Enter'))return;e.preventDefault();if(!e.repeat){if(!started){if(k==='Escape')openingBack();else if(k==='Enter'||k===' ')openingNext();return;}if(k==='Escape')closeDialog();else interact();}}});
 window.addEventListener('keyup',e=>keys.delete(keyMap[e.key.length===1?e.key.toLowerCase():e.key]));window.addEventListener('blur',()=>{keys.clear();clearHeld();last=null;});document.addEventListener('visibilitychange',()=>{keys.clear();clearHeld();last=null;});
+// Suppress browser tap gestures on the game surface and pointer-driven controls.
+// Keep native clicks on menu/dialogue buttons and zoom outside the game intact.
+document.querySelector('.screen').addEventListener('touchend',e=>{if(e.cancelable&&!e.target.closest('button:not(#interact)'))e.preventDefault();},{capture:true,passive:false});
 // Pointer capture isolates the left thumb from the interaction button.
 const joystick=el('joystick');
 function moveStick(e){if(e.pointerId!==stickPointer)return;const r=joystick.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,limit=r.width*.31,d=Math.hypot(x,y),scale=d?Math.min(1,limit/d):0;
