@@ -9,7 +9,11 @@ const sub=(a,b)=>a.map((x,i)=>x-b[i]);
 const red=[[22,3,8],[42,5,13],[67,8,19],[94,12,24],[123,18,31],[151,25,39],[181,38,49]];
 const wine=[[20,3,10],[35,5,16],[55,8,23],[80,12,30],[108,18,39],[138,24,46],[164,34,55]];
 const antique=red; // No beige, pink or skin-coloured blooms.
-const woody=[[19,9,7],[36,17,11],[55,29,17],[76,42,25],[96,56,35],[119,73,45]];
+// Cinematic-only botanical colours, separate from the approved reward.
+const cinemaRed=[[18,4,9],[36,7,15],[59,12,23],[87,19,32],[114,28,42],[139,40,52],[164,55,66]];
+const cinemaWine=[[16,4,11],[31,8,19],[50,13,29],[72,20,38],[96,29,50],[120,41,63],[145,55,75]];
+const woody=[[16,12,9],[29,22,15],[43,33,22],[61,46,30],[81,60,39],[101,77,50]];
+const cinemaLeaf=[[9,17,13],[16,27,20],[27,40,29],[39,54,36],[53,69,46],[70,86,59]];
 const green=[[8,16,13],[13,27,20],[22,39,29],[31,51,36],[41,64,43],[55,78,52]];
 const wrapColors=[[19,15,21],[29,23,32],[42,32,42],[59,43,52],[80,57,64],[105,76,79]];
 const ribbon=[[33,10,21],[58,17,31],[89,24,43],[128,37,54],[157,55,69]];
@@ -22,7 +26,7 @@ function bouquetPoints(cinematic=false){
   }
  }
  function stem(a,b,r,delay,palette=cinematic?woody:green){const d=sub(b,a),u=norm(cross(d,[0,0,1])),v=norm(cross(d,u));surface((t,s)=>a.map((x,k)=>x+d[k]*t+r*(u[k]*Math.cos(s*6.283185)+v[k]*Math.sin(s*6.283185))),36,8,palette,delay,-.3);}
- function leaf(a,b,w,twist,delay){const d=sub(b,a),side=norm(cross(d,[Math.sin(twist),.1,Math.cos(twist)]));surface((t,s)=>a.map((x,k)=>x+d[k]*t+side[k]*(s*2-1)*w*Math.pow(Math.max(0,Math.sin(t*Math.PI)),.85)*(1+.045*Math.cos(t*62))+(k===1?Math.sin(t*Math.PI)*(1-Math.abs(s*2-1))*4:0)),cinematic?35:19,cinematic?23:12,green,delay,-.25);stem(a,b,.38,delay+.15,green);}
+ function leaf(a,b,w,twist,delay){const d=sub(b,a),side=norm(cross(d,[Math.sin(twist),.1,Math.cos(twist)]));surface((t,s)=>a.map((x,k)=>x+d[k]*t+side[k]*(s*2-1)*w*Math.pow(Math.max(0,Math.sin(t*Math.PI)),.85)*(1+.045*Math.cos(t*62))+(k===1?Math.sin(t*Math.PI)*(1-Math.abs(s*2-1))*4:0)),cinematic?35:19,cinematic?23:12,cinematic?cinemaLeaf:green,delay,cinematic?(t,s)=>-.58+.62*(1-Math.abs(2*s-1))-.25*Math.cos(t*28+Math.abs(2*s-1)*4):-.25);stem(a,b,.38,delay+.15,cinematic?cinemaLeaf:green);}
  function rose(c,size,axis,phase,delay,palette,form=0){
   const n=norm(axis),u=norm(cross([0,1,.1],n)),v=cross(n,u);
   const rings=form===1?[[4,.015,.25,.18,.65],[6,.10,.52,.13,.51],[8,.25,.79,.06,.38],[10,.40,1,0,.22]]:form===2?[[3,.01,.22,.35,.87],[4,.05,.45,.24,.73],[5,.14,.72,.10,.55]]:[[3,.015,.24,.40,.88],[5,.08,.43,.30,.74],[6,.19,.67,.20,.57],[7,.31,.87,.10,.43],[9,.45,1,.02,.29]];
@@ -41,7 +45,7 @@ function bouquetPoints(cinematic=false){
  }
  // Independent cinematic sculpture: three blossoms growing from one branching cluster.
  if(cinematic){
-  const grove=[[-51,5,97,31,wine],[-8,30,73,39,red],[43,1,106,33,red]];
+  const grove=[[-52,7,112,33,cinemaWine],[-8,30,68,38,cinemaRed],[47,3,118,34,cinemaRed]];
   const branch=[-3,-120,100];
   function curve(a,b,bend,t){return a.map((v,i)=>v+(b[i]-v)*t+bend[i]*Math.sin(Math.PI*t));}
   grove.forEach(([x,y,z,size,palette],i)=>{
@@ -57,23 +61,23 @@ function bouquetPoints(cinematic=false){
    for(let j=0;j<5;j++){const a=j*6.283185/5+i;const end=c.map((p,k)=>p+(u[k]*Math.cos(a)+v[k]*Math.sin(a))*size*.25+n[k]*size*.10);leaf(c.map((p,k)=>p-n[k]*7),end,5,a,.35);}
    // Broad individual petals with curled tips; each point has a closed-bud position
    // and an open position. Unfolding moves the geometry, not just its opacity.
-   const rings=[[5,.035,.34,.50,.89],[6,.09,.56,.35,.72],[7,.15,.77,.21,.54],[8,.23,.96,.07,.35]];
+   const rings=[[4,.025,.30,.44,.91],[5,.07,.48,.32,.78],[6,.13,.67,.20,.63],[7,.21,.83,.10,.48],[8,.32,.98,.02,.33]];
    rings.forEach(([count,root,extent,base,lip],r)=>{
     for(let j=0;j<count;j++){
      const a=j*6.283185/count+r*.59+i*.93+(rand()-.5)*.14,variation=.90+rand()*.20;
      const radial=u.map((p,k)=>p*Math.cos(a)+v[k]*Math.sin(a)),sideways=u.map((p,k)=>-p*Math.sin(a)+v[k]*Math.cos(a));
      const from=points.length;
      surface((t,s)=>{
-      const q=s*2-1,fan=Math.pow(Math.max(0,Math.sin(Math.PI*t*.90)),.78),length=size*(root+(extent-root)*t)*variation;
-      const breadth=size*(extent-root)*(.64+.11*Math.sin(a*3))*fan*q;
-      const height=size*(base*(1-t)+lip*t+.27*Math.sin(Math.PI*t)-.20*q*q*fan-.085*Math.pow(t,5)+.065*Math.sin(q*5+a)*t*t);
+      const q=s*2-1,fan=Math.pow(Math.max(0,Math.sin(Math.PI*t*.86)),.76),length=size*(root+(extent-root)*t)*variation;
+      const breadth=size*(extent-root)*(.70+.08*Math.sin(a*3))*fan*q;
+      const height=size*(base*(1-t)+lip*t+.22*Math.sin(Math.PI*t)-.16*q*q*fan-.13*Math.pow(t,6)+.035*Math.sin(q*5+a)*t*t);
       return c.map((p,k)=>p+radial[k]*(length-.09*size*q*q*t*t)+sideways[k]*breadth+n[k]*height);
-     },40,32,palette,.32+i*.25,(t,s)=>-1.18+1.72*t-.32*Math.abs(s*2-1));
+     },40,32,palette,.10+i*.12,(t,s)=>-1.05+1.45*t-.22*Math.abs(s*2-1)+(r===0?-.30:0));
      for(let k=from;k<points.length;k++){
       const d=points[k],q=sub(d.p,c),ax=q.reduce((sum,p,j)=>sum+p*n[j],0),rv=q.map((p,j)=>p-ax*n[j]);
       const radius=Math.hypot(...rv),closedHeight=size*.18+radius*.85+ax*.30;
-      d.closed=c.map((p,j)=>p+rv[j]*.21+n[j]*closedHeight);
-      d.bloom=.28+i*.16+(3-r)*.12+j*.013;
+      d.closed=c.map((p,j)=>p+rv[j]*.27+n[j]*closedHeight);
+      d.bloom=.52+i*.25+(4-r)*.14+j*.012;
      }
     }
    });
@@ -119,7 +123,7 @@ function paintPoint(d,w,h,X,Y,z,size,light,alpha,soft){
 }
 // One continuous arc: low opening, rising macro view, lateral parallax, and pullback.
 // [time, camera x,y,z, look-at x,y,z, focal scale]. Never enter the flower cluster.
-const gardenShots=[[0,-89,-6,-114,-32,10,86,.96],[1.8,-72,8,-74,-36,13,81,1.12],[3.5,-42,46,-49,-18,25,77,1.18],[5.3,8,62,-57,1,24,84,1.13],[7.1,76,27,-47,26,12,92,1.08],[8.6,109,-7,-11,32,9,99,1.04],[10.3,76,16,-115,0,9,90,.92]];
+const gardenShots=[[0,-112,8,-111,-27,16,91,.95],[1.4,-91,24,-79,-37,20,93,1.03],[3.2,-50,44,-42,-19,28,69,1.10],[5.1,9,68,-29,-6,28,73,1.06],[6.9,83,39,-9,38,19,104,1.12],[8.5,126,3,31,45,8,116,1.02],[10.3,88,25,-113,7,16,91,.92]];
 function gardenView(t){
  let i=0;while(i<gardenShots.length-2&&t>gardenShots[i+1][0])i++;
  const a=gardenShots[i],b=gardenShots[i+1],u=clamp01((t-a[0])/(b[0]-a[0]));
@@ -141,21 +145,20 @@ function paintGarden(ctx,w,h,t){
  }
  for(let i=0;i<finale.garden.length;i++){
   const d=finale.garden[i];
-  // Stable, fine point gaps rather than flickering random holes.
-  if(d.closed&&i%11===0)continue;
-  const f=ease((t-d.delay)/.95);if(f<=.015)continue;
-  const opening=d.closed?ease((t-d.bloom)/1.65):1;
+  // Preserve petal surfaces; sparse digital texture is added after projection.
+  const f=ease((t-d.delay)/.65);if(f<=.015)continue;
+  const opening=d.closed?ease((t-d.bloom)/2.05):1;
   const p=d.p.map((x,i)=>(d.closed?d.closed[i]+(x-d.closed[i])*opening:x)+d.drift[i]*(1-f)*.08),[X,Y,dist]=project(p);
   if(dist<55||dist>460)continue;
   const alpha=f*(.50+.50*ease((390-dist)/270));
-  const light=.20+.73*Math.abs(d.n[0]*-.48+d.n[1]*.67-d.n[2]*.56);
-  const size=d.closed?(i%17===0?3:1+(i%3===0?1:0)):Math.max(1,Math.min(3,Math.round(1.5*focal/dist)));
+  const light=.16+.79*Math.abs(d.n[0]*-.48+d.n[1]*.67-d.n[2]*.56);
+  const size=d.closed?Math.max(2,Math.min(3,Math.round(.90*focal/dist))):Math.max(1,Math.min(3,Math.round(1.5*focal/dist)));
   paintPoint(d,w,h,X,Y,-dist,size,light,alpha,true);
  }
  // Screen-space microtexture: restrained broken pixel rows and luminous grain,
  // only on the geometry; empty black background and parallax dust remain clean.
  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x;if(depth[i]===-Infinity)continue;const j=i*4;
-  const grain=((x*13+y*29)^(x*y))&15;const dim=y%3===2?.60:grain<3?.43:grain>13?1.10:1;
+  const grain=((x*13+y*29)^(x*y))&31;const dim=grain===0?.45:grain<4?.76:y%4===3?.88:1;
   pixels[j]*=dim;pixels[j+1]*=dim;pixels[j+2]*=dim;
  }
  ctx.putImageData(raster,0,0);
