@@ -21,7 +21,7 @@ function bouquetPoints(cinematic=false){
   }
  }
  function stem(a,b,r,delay){const d=sub(b,a),u=norm(cross(d,[0,0,1])),v=norm(cross(d,u));surface((t,s)=>a.map((x,k)=>x+d[k]*t+r*(u[k]*Math.cos(s*6.283185)+v[k]*Math.sin(s*6.283185))),36,8,green,delay,-.3);}
- function leaf(a,b,w,twist,delay){const d=sub(b,a),side=norm(cross(d,[Math.sin(twist),.1,Math.cos(twist)]));surface((t,s)=>a.map((x,k)=>x+d[k]*t+side[k]*(s*2-1)*w*Math.pow(Math.max(0,Math.sin(t*Math.PI)),.85)*(1+.045*Math.cos(t*62))+(k===1?Math.sin(t*Math.PI)*(1-Math.abs(s*2-1))*4:0)),19,12,green,delay,-.25);stem(a,b,.38,delay+.15);}
+ function leaf(a,b,w,twist,delay){const d=sub(b,a),side=norm(cross(d,[Math.sin(twist),.1,Math.cos(twist)]));surface((t,s)=>a.map((x,k)=>x+d[k]*t+side[k]*(s*2-1)*w*Math.pow(Math.max(0,Math.sin(t*Math.PI)),.85)*(1+.045*Math.cos(t*62))+(k===1?Math.sin(t*Math.PI)*(1-Math.abs(s*2-1))*4:0)),cinematic?35:19,cinematic?23:12,green,delay,-.25);stem(a,b,.38,delay+.15);}
  function rose(c,size,axis,phase,delay,palette,form=0){
   const n=norm(axis),u=norm(cross([0,1,.1],n)),v=cross(n,u);
   const rings=form===1?[[4,.015,.25,.18,.65],[6,.10,.52,.13,.51],[8,.25,.79,.06,.38],[10,.40,1,0,.22]]:form===2?[[3,.01,.22,.35,.87],[4,.05,.45,.24,.73],[5,.14,.72,.10,.55]]:[[3,.015,.24,.40,.88],[5,.08,.43,.30,.74],[6,.19,.67,.20,.57],[7,.31,.87,.10,.43],[9,.45,1,.02,.29]];
@@ -38,16 +38,46 @@ function bouquetPoints(cinematic=false){
    }
   }
  }
- // The cinematic garden is a separate world, not an enlarged trophy.
+ // Independent cinematic sculpture: three blossoms growing from one branching cluster.
  if(cinematic){
-  const grove=[[-67,5,48,39,red,0],[-8,31,101,36,wine,1],[55,-8,64,41,red,0],[95,35,126,31,red,1]];
-  grove.forEach(([x,y,z,size,palette,form],i)=>{
-   group=i;const c=[x,y,z],a=[x*.86,-82,z+8],m=[x*.95,y-43,z+3],side=i%2?1:-1;
-   stem(a,m,1.8,.10+i*.18);stem(m,c,1.65,.2+i*.18);
-   leaf(m,[x+side*26,y-19,z-10],12,i*.8,.4+i*.16);
-   leaf([x,y-26,z],[x-side*23,y-9,z+12],10,i*.9,.65+i*.16);
-   rose(c,size,[-x*.003,.47,-.88],i*1.31,.35+i*.65,palette,form);
-  });return points;
+  const grove=[[-51,5,97,31,wine],[-8,30,73,39,red],[43,1,106,33,red]];
+  const branch=[-3,-120,100];
+  function curve(a,b,bend,t){return a.map((v,i)=>v+(b[i]-v)*t+bend[i]*Math.sin(Math.PI*t));}
+  grove.forEach(([x,y,z,size,palette],i)=>{
+   group=i;const c=[x,y,z],bend=[i===0?-13:i===2?15:5,-4,i===1?9:-8],side=i===0?-1:1;
+   // Continuous curved stems share a root, with staggered leaves and fine branches.
+   for(let j=0;j<12;j++)stem(curve(branch,c,bend,j/12),curve(branch,c,bend,(j+1)/12),1.6-j*.045,.12+j*.025);
+   for(let j=0;j<5;j++){
+    const t=.39+j*.105,p=curve(branch,c,bend,t),sgn=j%2?-side:side;
+    leaf(p,[p[0]+sgn*(21+j*2),p[1]+13+j*1.8,p[2]+(j%2?17:-16)],9+j*.75,i*.65+j*.38,.25+j*.12);
+   }
+   // Three-dimensional sepals wrap the base instead of a bare stalk meeting a disk.
+   const n=norm([-x*.003,.43,-.91]),u=norm(cross([0,1,.1],n)),v=cross(n,u);
+   for(let j=0;j<5;j++){const a=j*6.283185/5+i;const end=c.map((p,k)=>p+(u[k]*Math.cos(a)+v[k]*Math.sin(a))*size*.25+n[k]*size*.10);leaf(c.map((p,k)=>p-n[k]*7),end,5,a,.35);}
+   // Broad individual petals with curled tips; each point has a closed-bud position
+   // and an open position. Unfolding moves the geometry, not just its opacity.
+   const rings=[[5,.04,.37,.46,.82],[6,.10,.63,.28,.62],[7,.17,.86,.13,.42],[8,.24,1.07,.03,.20]];
+   rings.forEach(([count,root,extent,base,lip],r)=>{
+    for(let j=0;j<count;j++){
+     const a=j*6.283185/count+r*.59+i*.93+(rand()-.5)*.14,variation=.90+rand()*.20;
+     const radial=u.map((p,k)=>p*Math.cos(a)+v[k]*Math.sin(a)),sideways=u.map((p,k)=>-p*Math.sin(a)+v[k]*Math.cos(a));
+     const from=points.length;
+     surface((t,s)=>{
+      const q=s*2-1,fan=Math.pow(Math.max(0,Math.sin(Math.PI*t*.90)),.78),length=size*(root+(extent-root)*t)*variation;
+      const breadth=size*(extent-root)*(.64+.11*Math.sin(a*3))*fan*q;
+      const height=size*(base*(1-t)+lip*t+.23*Math.sin(Math.PI*t)-.17*q*q*fan-.18*Math.pow(t,5)+.045*Math.sin(q*5+a)*t*t);
+      return c.map((p,k)=>p+radial[k]*(length-.09*size*q*q*t*t)+sideways[k]*breadth+n[k]*height);
+     },40,32,palette,.32+i*.25,(t,s)=>-1.18+1.72*t-.32*Math.abs(s*2-1));
+     for(let k=from;k<points.length;k++){
+      const d=points[k],q=sub(d.p,c),ax=q.reduce((sum,p,j)=>sum+p*n[j],0),rv=q.map((p,j)=>p-ax*n[j]);
+      const radius=Math.hypot(...rv),closedHeight=size*.18+radius*.85+ax*.30;
+      d.closed=c.map((p,j)=>p+rv[j]*.21+n[j]*closedHeight);
+      d.bloom=.65+i*.42+(3-r)*.24+j*.022;
+     }
+    }
+   });
+  });
+  return points;
  }
  // Rounded, layered silhouette. Tall central rose, outward-facing side blooms,
  // smaller wine rosettes and antique carmine flowers at irregular heights.
@@ -88,7 +118,7 @@ function paintPoint(d,w,h,X,Y,z,size,light,alpha,soft){
 }
 // Dolly-and-pan choreography, with a reserved corridor in front of the four blooms.
 // Each key is [time, camera x,y,z, look-at x,y,z]. The camera never enters the flower bed.
-const gardenShots=[[0,-91,9,-116,-63,12,52],[3,-65,14,-105,-39,16,69],[6,-21,20,-91,-2,15,77],[9,28,12,-96,43,10,79],[12,77,20,-113,52,17,81],[14,82,26,-133,34,14,81]];
+const gardenShots=[[0,-47,9,-120,-19,4,85],[3,-39,15,-88,-20,14,83],[6,-15,21,-65,-10,20,78],[9,23,18,-75,13,13,85],[12,42,17,-93,13,10,91],[14,46,18,-99,8,9,90]];
 function gardenView(t){
  let i=0;while(i<gardenShots.length-2&&t>gardenShots[i+1][0])i++;
  const a=gardenShots[i],b=gardenShots[i+1],u=clamp01((t-a[0])/(b[0]-a[0]));
@@ -109,11 +139,12 @@ function paintGarden(ctx,w,h,t){
   const tone={palette:[[33,18,24],[64,37,39],[91,57,51]],shade:0};paintPoint(tone,w,h,X,Y,-d,size,.5,f,false);
  }
  for(const d of finale.garden){
-  const f=ease((t-d.delay)/2.05);if(f<=.015)continue;
-  const p=d.p.map((x,i)=>x+d.drift[i]*(1-f)*.20),[X,Y,dist]=project(p);
+  const f=ease((t-d.delay)/.95);if(f<=.015)continue;
+  const opening=d.closed?ease((t-d.bloom)/3.8):1;
+  const p=d.p.map((x,i)=>(d.closed?d.closed[i]+(x-d.closed[i])*opening:x)+d.drift[i]*(1-f)*.08),[X,Y,dist]=project(p);
   if(dist<55||dist>460)continue;
   const alpha=f*(.50+.50*ease((390-dist)/270));
-  const light=.24+.66*Math.abs(d.n[0]*-.48+d.n[1]*.67-d.n[2]*.56),size=Math.max(2,Math.min(4,Math.round(1.9*focal/dist)));
+  const light=.24+.66*Math.abs(d.n[0]*-.48+d.n[1]*.67-d.n[2]*.56),size=Math.max(2,Math.min(4,Math.round(1.65*focal/dist)));
   paintPoint(d,w,h,X,Y,-dist,size,light,alpha,true);
  }
  ctx.putImageData(raster,0,0);
