@@ -25,7 +25,7 @@ function vinyl(g){if(found)return;let x=disc.x,y=disc.y+Math.round(Math.sin(anim
 function near(o){return Math.hypot(P.x-o.x,P.y-o.y)<=o.range;}
 let dialogueQueue=[];
 function renderDialogueLine([speaker,pt,en]){setText('speaker',speaker);el('message').textContent=language==='pt'?pt:en;}
-function openStory(id,cover){dialogueQueue=storyScenes[id].slice();dialogue=true;el('recovered-cover').hidden=true;el('album-panel').hidden=true;keys.clear();clearHeld();P.moving=false;renderDialogueLine(dialogueQueue.shift());el('dialog').hidden=false;if(cover)cover();el('close').focus({preventScroll:true});}
+function openStory(id,cover){if(id==='cemeteryRecord'||id==='gardenRecord')gardenSound.play('record');else if(id==='musicAvenged'||id==='musicLana')gardenSound.play('player');dialogueQueue=storyScenes[id].slice();dialogue=true;el('recovered-cover').hidden=true;el('album-panel').hidden=true;keys.clear();clearHeld();P.moving=false;renderDialogueLine(dialogueQueue.shift());el('dialog').hidden=false;if(cover)cover();el('close').focus({preventScroll:true});}
 function dismissDialog(){dialogueQueue=[];dialogue=false;el('dialog').hidden=true;el('recovered-cover').hidden=true;el('album-panel').hidden=true;if(started)cv.focus({preventScroll:true});}
 function closeDialog(){if(dialogueQueue.length){renderDialogueLine(dialogueQueue.shift());return;}const finish=dialogue&&area==='music'&&roomFinished;dismissDialog();if(finish)beginEnding();}
 function interact(){if(!started||finale.active)return;if(dialogue){closeDialog();return;}if(area==='gates'){if(near(gateTarget))enterCemetery();else setText('status','Approach the iron gate.');return;}if(area==='cemetery'){interactCemetery();return;}if(area==='music'){interactMusic();return;}interactGarden();}
@@ -66,7 +66,7 @@ let sealTimer=null,sealAutoTimer=null,sealOpening=false;
 function resetSeal(){clearTimeout(sealTimer);clearTimeout(sealAutoTimer);sealTimer=null;sealAutoTimer=null;sealOpening=false;el('open-envelope').disabled=false;paintInvitationEnvelope(el('letter-icon').getContext('2d'));}
 function breakSeal(){
  if(sealOpening||openingStage!=='envelope')return;
- clearTimeout(sealAutoTimer);sealAutoTimer=null;sealOpening=true;el('open-envelope').disabled=true;
+ clearTimeout(sealAutoTimer);sealAutoTimer=null;sealOpening=true;el('open-envelope').disabled=true;gardenSound.play('letter');
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  const frames=reduced?[[1,320],[2,380]]:[[1,240],[2,240],[3,120],[4,120],[5,150],[6,140],[7,140],[8,300]];
  let i=0;

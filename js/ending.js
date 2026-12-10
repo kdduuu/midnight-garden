@@ -1,6 +1,6 @@
 'use strict';
 // Original point-sculpted botanical model. All geometry lives in three dimensions.
-const finale={active:false,time:0,reduced:false,complete:false,points:[]};
+const finale={active:false,time:0,reduced:false,complete:false,rewardSoundPlayed:false,points:[]};
 const clamp01=x=>Math.max(0,Math.min(1,x));
 const ease=x=>{x=clamp01(x);return x*x*(3-2*x);};
 const norm=a=>{const l=Math.hypot(...a)||1;return a.map(x=>x/l)};
@@ -101,7 +101,7 @@ function paintTrophy(ctx,w,h,t){
  
 }
 function beginEnding(){
- if(finale.active)return;finale.active=true;finale.time=0;finale.complete=false;finale.reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;finale.points=bouquetPoints();keys.clear();clearHeld();P.moving=false;
+ if(finale.active)return;finale.active=true;finale.time=0;finale.complete=false;finale.rewardSoundPlayed=false;finale.reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;finale.points=bouquetPoints();keys.clear();clearHeld();P.moving=false;
  const canvas=el('ending-canvas');canvas.style.opacity='0';const g=canvas.getContext('2d');g.fillStyle='#000';g.fillRect(0,0,canvas.width,canvas.height);
  document.querySelector('.cartridge').classList.add('ending','menu');el('ending').hidden=false;el('ending-copy').hidden=true;cv.blur();
 }
@@ -111,6 +111,7 @@ function drawEnding(dt){
  // Fade out the music room, hold black briefly, then reveal the reward directly.
  canvas.style.opacity=String(ease(t/1.2));
  if(t<2.1){g.fillStyle='#000';g.fillRect(0,0,canvas.width,canvas.height);return;}
+ if(!finale.rewardSoundPlayed){finale.rewardSoundPlayed=true;gardenSound.play('reward');}
  if(!keepsakeCanvas){keepsakeCanvas=document.createElement('canvas');keepsakeCanvas.width=384;keepsakeCanvas.height=272;}
  paintTrophy(keepsakeCanvas.getContext('2d'),384,272,t-2.1);g.imageSmoothingEnabled=false;g.fillStyle='#000';g.fillRect(0,0,canvas.width,canvas.height);g.globalAlpha=ease((t-2.1)/.9);g.drawImage(keepsakeCanvas,0,0,canvas.width,canvas.height);g.globalAlpha=1;
  if(t>=3.0&&!finale.complete){finale.complete=true;el('ending-copy').hidden=false;el('ending-replay').focus({preventScroll:true});}
