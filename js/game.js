@@ -13,8 +13,7 @@ function object(y,draw,dynamic=false){props.push({y,draw,dynamic});}
 const lamps=[];
 buildCourtyard();
 // The only quest objects for this playable foundation.
-const sign={x:133,y:225,range:27}, disc={x:308,y:147,range:23};
-block(sign.x-5,sign.y-3,10,5);object(sign.y,g=>stamp(g,'sign',sign.x-7,sign.y-12));
+const disc={x:308,y:147,range:23};
 // Character sprite drawn on the actual pixel grid, not scaled vector shapes.
 const P={x:192,y:243,dir:'down',walk:0,moving:false};let found=false,anim=0,last=null,dialogue=false,started=false,outfit=0,area="garden";
 const keys=new Set(), held=new Map(),dirs={up:[0,-1],down:[0,1],left:[-1,0],right:[1,0]};
@@ -84,7 +83,7 @@ function showOpening(stage,focusId){resetSeal();openingStage=stage;document.quer
 function openingNext(){if(started)return;switch(openingStage){case 'title':showOpening('envelope','open-envelope');break;case 'envelope':breakSeal();break;case 'letter':showOpening('outfit','skin');break;case 'outfit':startGame();break;}}
 function openingBack(){if(started)return;switch(openingStage){case 'envelope':showOpening('title','start');break;case 'letter':showOpening('envelope','open-envelope');break;case 'outfit':showOpening('letter','letter-begin');break;}}
 function startGame(){if(started||openingStage!=='outfit')return;started=true;area='gates';el('title-screen').hidden=true;document.querySelector('.cartridge').classList.remove('menu');reset();openStory('gates');}
-function enterCemetery(){area='cemetery';reset();openStory('cemeteryEnter');}
+function enterCemetery(){gardenSound.play('gate');area='cemetery';reset();openStory('cemeteryEnter');}
 function enterGarden(){area='garden';reset();openStory('gardenEnter');}
 for(const id of ['start','open-envelope','letter-begin','prologue-next'])el(id).addEventListener('click',openingNext);
 for(const id of ['envelope-back','letter-back','prologue-back'])el(id).addEventListener('click',openingBack);

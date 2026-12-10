@@ -146,7 +146,7 @@ function drawRecordCabinet(g){
 }
 function musicStatus(){setText('objective',`RECORDS ${roomPlayed}/2`);setText('status',roomPlayed===2?'Both records returned.':roomPlayed===1?'Place the second record.':'Approach the record player.');}
 function resetMusic(){roomPlayed=0;roomRecord=-1;roomFinished=false;P.x=192;P.y=249;P.dir='up';setText('area-name','THE MUSIC ROOM');musicStatus();}
-function enterMusicRoom(){if(!cemeteryRecovered||!found)return;area='music';reset();openStory('musicEnter');}
+function enterMusicRoom(){if(!cemeteryRecovered||!found)return;gardenSound.play('gate');area='music';reset();openStory('musicEnter');}
 function showRoomCover(i){showAlbumPanel(i===0?'avenged':'lana',new Set([0,1,2,3]));}
 function interactMusic(){if(!near(musicTarget)){setText('status','Approach the record player.');return;}if(roomPlayed<2){roomRecord=roomPlayed++;roomFinished=roomPlayed===2;musicStatus();openStory(roomRecord===0?'musicAvenged':'musicLana',()=>showRoomCover(roomRecord));return;}musicStatus();}
 function drawMusicRoom(g){g.drawImage(musicLayer,0,0);

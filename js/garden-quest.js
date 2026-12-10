@@ -17,7 +17,7 @@ function gardenCoverPixel(g,i,x,y,size=32){
 function showGardenCover(){showAlbumPanel('lana',gardenPieces);}
 function gardenStatus(){setText('objective',`COVER ${gardenPieces.size}/4 · RECORD ${found?1:0}/1`);setText('status',gardenComplete?'Both albums recovered.':found?'Follow the path to the castle.':gardenPieces.size===4?'Look near the eastern rose bed.':'Recover the four pieces of the cover.');}
 function resetGarden(){gardenPieces.clear();gardenComplete=false;found=false;gardenStatus();}
-function gardenTarget(){return gardenFragments.find((f,i)=>!gardenPieces.has(i)&&near(f))||(!found&&gardenPieces.size===4&&near(disc)?disc:near(gardenExit)?gardenExit:near(sign)?sign:null);}
+function gardenTarget(){return gardenFragments.find((f,i)=>!gardenPieces.has(i)&&near(f))||(!found&&gardenPieces.size===4&&near(disc)?disc:near(gardenExit)?gardenExit:null);}
 function interactGarden(){const t=gardenTarget();if(!t){setText('status','Move closer to a shining object.');return;}const i=gardenFragments.indexOf(t);
  if(i>=0){gardenPieces.add(i);gardenStatus();if(gardenPieces.size===4)openStory('gardenCover',showGardenCover);return;}
  if(t===disc){found=true;gardenStatus();openStory('gardenRecord',showGardenCover);return;}
