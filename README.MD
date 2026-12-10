@@ -1,36 +1,55 @@
 # The Midnight Garden
 
-A small browser-based adventure combining music, exploration and puzzles in a gothic-inspired, pixel-art nocturnal world.
+A short, gothic-romantic pixel-art adventure set on a moonlit estate. Explore its grounds, recover two lost albums and discover a final surprise.
+
+**[Play The Midnight Garden](https://kdduuu.github.io/midnight-garden/)**
+
+Free to play in your browser. No installation or account required.
 
 ## About
 
-The Midnight Garden is an independent creative coding project built with vanilla JavaScript and Canvas 2D. Its focus is responsive controls, atmospheric visuals and a short, accessible gameplay experience.
+An independent creative coding project inspired by classic 2D games, gothic architecture and music. Built from scratch with vanilla JavaScript and Canvas 2D, with a focus on atmospheric pixel art, simple exploration and a personal story.
 
-**Status:** Feature-complete; final device testing and publication pending. Explore the castle gates, cemetery, rose courtyard and music room, recover two albums, and unlock the final reward. Original procedural sound effects accompany key interactions.
+**Status:** Completed and published. Tested on desktop and a physical iPhone.
 
-## Run locally
-
-Open `index.html` in a modern browser, or serve the project with a local static server (such as VS Code Live Server). No build step or dependencies are required.
+- Four explorable areas: castle gates, cemetery, rose courtyard and music room.
+- Collectible album fragments and records.
+- English and Brazilian Portuguese dialogue.
+- Two selectable outfits.
+- Original procedural sound effects.
+- Desktop keyboard controls and a translucent mobile joystick.
 
 ## Controls
 
 | Action | Desktop | Mobile |
 | --- | --- | --- |
-| Move | WASD / arrow keys | Direction buttons |
-| Interact | E / Space | Interact button |
-| Close dialogue | Esc | Continue button |
+| Move | WASD / arrow keys | Virtual joystick |
+| Interact | E / Space | E button |
+| Advance dialogue | E / Space / Enter | Continue button |
+
+On mobile, landscape orientation is recommended. The game preserves its native 384 × 272 aspect ratio without cropping the artwork.
 
 ## Technology
 
-- HTML and CSS
+- HTML5 and CSS
 - Vanilla JavaScript
 - Canvas 2D
-- Web Audio API (optional sound effects)
+- Web Audio API
+- GitHub Pages
+
+No framework, backend, package installation or build step is required.
+
+## Run locally
+
+Clone the repository and open `index.html` in a modern browser. You can also use a local static server, such as VS Code Live Server.
 
 ## Project structure
 
-- `index.html` — entry point and game interface
-- `css/` — interface styles
-- `js/` — game logic and rendering
-- `assets/` — pixel-art maps and sprites
+- `index.html` — entry point and interface
+- `css/` — styling and responsive layout
+- `js/` — game logic, dialogue, rendering and sound
+- `assets/` — pixel-art resources
 
+---
+
+Created as a personal gift.
