@@ -204,8 +204,9 @@ button:active,button.held{background:#602b39}
  .hud,.statusbar{font-size:clamp(10px,1.8cqw,13px)}
  .dialog,.prologue-box{font-size:clamp(12px,2.45cqw,15px)}
 }
-@media(pointer:coarse) and (orientation:portrait){
- .rotate-hint{position:absolute;bottom:calc(100% + 20px);left:0;right:0;display:flex;align-items:center;justify-content:center;gap:10px;color:#c8b19a;font:12px/1.4 Consolas,'Courier New',monospace;text-align:center;pointer-events:none}
+@media(pointer:coarse) and (orientation:portrait),(max-width:600px) and (orientation:portrait){
+ .cartridge{position:relative}
+ .cartridge.menu:has(.title-screen:not([hidden]) .title-copy:not([hidden])) .rotate-hint{position:absolute;top:calc(100% + 16px);left:0;right:0;display:flex;align-items:center;justify-content:center;gap:9px;color:#c8b19a;font:12px/1.4 Consolas,'Courier New',monospace;text-align:center;pointer-events:none}
  .rotate-phone{display:inline-block;width:13px;height:21px;transform:rotate(55deg);border:1px solid currentColor;border-radius:3px;position:relative}
  .rotate-phone::after{content:"";position:absolute;bottom:2px;left:4px;width:3px;height:1px;background:currentColor}
 }
