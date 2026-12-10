@@ -3,6 +3,7 @@
 let language='en';
 try{if(localStorage.getItem('midnight-garden-language')==='pt')language='pt';}catch{}
 const portuguese={
+ 'Rotate your phone to play.':'Gire o celular para jogar.',
  'For Emily':'Para Emily','MENU':'MENU','Reward unlocked':'Recompensa desbloqueada',
  'PLAY':'JOGAR','BACK':'VOLTAR','CONTINUE':'CONTINUAR','RESET':'REINICIAR','INTERACT':'INTERAGIR',
  'Choose your outfit.':'Escolha seu vestido.','BLACK DRESS':'VESTIDO PRETO','WHITE DRESS':'VESTIDO BRANCO',
