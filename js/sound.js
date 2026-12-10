@@ -1,5 +1,5 @@
 'use strict';
-// Five short, original procedural effects. No recordings, music or network requests.
+// Four short, original procedural effects. No recordings, music or network requests.
 const gardenSound=(()=>{
  let ctx=null,master=null,resuming=null;
  function unlock(){
@@ -27,7 +27,6 @@ const gardenSound=(()=>{
     case 'letter':rustle(t,.19,.23,1250);note(t+.035,330,.12,.075,'sine',246);break;
     case 'record':note(t,523.25,.20,.23,'triangle');note(t+.12,659.25,.30,.15,'sine');break;
     case 'player':rustle(t,.17,.16,900);note(t+.065,196,.28,.14,'triangle');note(t+.12,392,.22,.07,'sine');break;
-    case 'gate':rustle(t,.38,.19,510);note(t+.025,145,.32,.15,'triangle',82);note(t+.09,287,.27,.065,'triangle',173);rustle(t+.28,.16,.12,1250);note(t+.34,97,.14,.11,'sine',66);break;
     case 'reward':note(t,392,.43,.16,'triangle');note(t+.13,523.25,.45,.18,'triangle');note(t+.27,659.25,.60,.18,'sine');note(t+.27,261.63,.64,.09,'sine');break;
    }
   }catch{}

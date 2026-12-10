@@ -83,7 +83,7 @@ function showOpening(stage,focusId){resetSeal();openingStage=stage;document.quer
 function openingNext(){if(started)return;switch(openingStage){case 'title':showOpening('envelope','open-envelope');break;case 'envelope':breakSeal();break;case 'letter':showOpening('outfit','skin');break;case 'outfit':startGame();break;}}
 function openingBack(){if(started)return;switch(openingStage){case 'envelope':showOpening('title','start');break;case 'letter':showOpening('envelope','open-envelope');break;case 'outfit':showOpening('letter','letter-begin');break;}}
 function startGame(){if(started||openingStage!=='outfit')return;started=true;area='gates';el('title-screen').hidden=true;document.querySelector('.cartridge').classList.remove('menu');reset();openStory('gates');}
-function enterCemetery(){gardenSound.play('gate');area='cemetery';reset();openStory('cemeteryEnter');}
+function enterCemetery(){area='cemetery';reset();openStory('cemeteryEnter');}
 function enterGarden(){area='garden';reset();openStory('gardenEnter');}
 for(const id of ['start','open-envelope','letter-begin','prologue-next'])el(id).addEventListener('click',openingNext);
 for(const id of ['envelope-back','letter-back','prologue-back'])el(id).addEventListener('click',openingBack);
